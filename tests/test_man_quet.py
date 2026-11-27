@@ -109,6 +109,18 @@ with sync_playwright() as p:
     check('[quét lần 2] khoá đã nhả, quét chạy lại được', pg.evaluate(PROBE)['st'] == 'scanning')
     pg.wait_for_function("S.scanState==='done'", timeout=8000)
     check('[quét lần 2] xong, finishConsult = 2 lần tổng cộng', pg.evaluate('window.__fc') == 2, pg.evaluate('window.__fc'))
+    # ---- 27/11/2026 (chị Yến: Bản đồ dinh dưỡng "Không di chuyển được"): CHẠM THẬT vào ô vùng ở màn kết quả phải mở trang sản phẩm.
+    # TỪNG SAI: .scan-hud-svg có pointer-events:none truyền xuống <g class="rz"> -> chạm trúng ảnh bên dưới, onclick không bao giờ chạy.
+    # Gọi thẳng onclick thì vẫn "chạy" -> phải bấm bằng chuột theo toạ độ (đi qua elementFromPoint như ngón tay).
+    pg.evaluate("S.tab='tuvan';render()"); pg.wait_for_timeout(300)
+    pg.evaluate("()=>{const p=document.querySelector('.scan-panel');if(p)p.scrollIntoView({block:'center'});}"); pg.wait_for_timeout(300)
+    box = pg.evaluate("""()=>{const g=document.querySelector('.scan-panel g.rz');if(!g)return null;const r=g.getBoundingClientRect();
+      return {x:r.left+r.width*0.7,y:r.top+r.height/2,h:r.height,pid:(g.getAttribute('onclick').match(/openProd='(\\w+)'/)||[])[1]}}""")
+    check('[bản đồ dinh dưỡng] có ô vùng bấm được, cao >= 30px (vùng chạm)', box and box['h'] >= 30, box)
+    if box:
+        pg.mouse.click(box['x'], box['y']); pg.wait_for_timeout(400)
+        st = pg.evaluate("({tab:S.tab,open:S.openProd})")
+        check('[bản đồ dinh dưỡng] chạm ô vùng -> mở đúng trang sản phẩm', st['tab'] == 'sanpham' and st['open'] == box['pid'], (st, box))
     ctx.close()
 
     # ---- giảm chuyển động ----
