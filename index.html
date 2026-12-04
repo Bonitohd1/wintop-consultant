@@ -652,7 +652,7 @@ var QA = [
  { q:"Dòng nào phù hợp để hỗ trợ tiêu hóa? Tư vấn khách thế nào?", tags:"tiêu hóa wintop buralac maxwel chất xơ hương vị so sánh",
    a:"Mỗi dòng (Wintop, Buralac, Maxwel) đều được xây dựng & bổ sung chất xơ hòa tan hỗ trợ tiêu hóa cho trẻ. Hương vị và cảm quan mỗi dòng có tông vị khác nhau → tùy khẩu vị của từng trẻ để chọn dòng phù hợp (không dòng nào tốt nhất tuyệt đối)." },
  { q:"Dòng nào hỗ trợ tăng cân mạnh nhất? So sánh sữa bột và sữa nước?", tags:"tăng cân pedia năng lượng mct sữa bột sữa nước enzyme",
-   a:"Dòng đậm độ năng lượng cao (như Wintop BA, 1,2 kcal/ml) hỗ trợ tăng cân: cách pha cao năng lượng, tỷ lệ đạm & chất béo dễ hấp thu (như MCT), thêm enzyme hỗ trợ tiêu hóa.\nSo sánh:\n• Sữa bột: năng lượng thường cao hơn, dễ bảo quản lâu.\n• Sữa nước: tiện lợi, pha sẵn đúng tỷ lệ nên đôi khi hấp thu tốt hơn.\nGiá trị dinh dưỡng xem trên nhãn (theo 100g/100ml: năng lượng, đạm, béo, vitamin, khoáng)." },
+   a:"Dòng đậm độ năng lượng cao (như Wintop BA, 1,2 kcal/ml) hỗ trợ tăng cân: cách pha cao năng lượng, tỷ lệ đạm & chất béo dễ hấp thu, thêm enzyme hỗ trợ tiêu hóa.\nSo sánh:\n• Sữa bột: năng lượng thường cao hơn, dễ bảo quản lâu.\n• Sữa nước: tiện lợi, pha sẵn đúng tỷ lệ nên đôi khi hấp thu tốt hơn.\nGiá trị dinh dưỡng xem trên nhãn (theo 100g/100ml: năng lượng, đạm, béo, vitamin, khoáng)." },
  { q:"Bé không chịu uống sữa mới, làm sao để bé hợp tác?", tags:"đổi sữa bé kén làm quen chuyển từ từ",
    a:"• Chuyển từ từ: pha trộn sữa cũ và mới trong 3–7 ngày.\n• Cho uống lúc bé đói nhất trong ngày.\n• Không tạo áp lực, chia nhỏ nhiều lần uống.\n• Đổi bình bú hoặc cốc nếu bé đang kén.\n→ Kiên nhẫn và theo dõi phản ứng của bé từng bước." },
  { q:"Kết hợp sữa thế nào cho phù hợp từng giai đoạn của bé?", tags:"kết hợp sữa giai đoạn độ tuổi ăn dặm sữa tươi",
@@ -995,6 +995,7 @@ function gMetric(b,ms,x){ var ty=gT(x), tbl=gTbl(b,ty), out=[];
   if(ty==="b"){ var w=+m.canNang, h=+m.chieuCao; if(!isFinite(w)||w<=0||!isFinite(h)||h<=0) return; v=w/((h/100)*(h/100)); }
   else { v=ty==="w"?m.canNang:m.chieuCao; if(v==null||v==="") return; v=+v; if(!isFinite(v)||v<=0) return; }
   var am=gAgeMo(b,m.ngayDo); if(am==null||am<0) return; if(ty==="b"&&am<=60&&!G_EXT) return;   /* G_EXT: BMI 0–60 tháng theo WHO 2006 */
+  var mx=gMax(ty); if(am>mx&&am<=mx+0.04) am=mx;   /* tuổi NHẬP tròn "10" / "19" (không ngày sinh) suy ra ngày sinh lệch tới 1 ngày -> 120,016 / 228,016 tháng: vẫn là tròn 10 / 19 tuổi, còn trong bảng chuẩn (04/12/2026) */
   out.push({m:m,v:v,am:am,z:(am<=gMax(ty)?zFrom(lmsAt(tbl,am),v):null),me:m.ng==="me"}); });
  return out; }
 /* Nhịp tăng: so lần đo mới nhất với lần đo gần nhất cách ít nhất 21 ngày (cách quá gần thì sai số cân lấn hết).
@@ -1413,7 +1414,7 @@ function consultChartBlock(b,ms,ty,first,tip){ var am=gAgeMo(b,nowISO()), seq=++
  var name=ty==="b"?"BMI theo tuổi":(ty==="w"?"Cân nặng theo tuổi":((am!=null&&am<24)?"Chiều dài theo tuổi":"Chiều cao theo tuổi"));
  var src=(am!=null&&am<=60)?"WHO 2006 (0–5 tuổi)":(ty==="w"?"WHO 2007 (5–10 tuổi)":"WHO 2007 (5–19 tuổi)");
  var h='<div class="gr-blk" data-ty="'+ty+'" style="'+(first?'':'margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)')+'"><div class="gr-cap" style="font-size:12.5px;font-weight:700;color:var(--on-var);margin:0 2px 6px">'+name+' · '+(b.gioiTinh==="Gái"?"Bé gái":"Bé trai")+' · '+src+'</div>';
- if(ty==="w"&&am!=null&&am>gMax("w")){ var wl=ms.filter(function(m){ return m.canNang!=null&&m.canNang!==""&&+m.canNang>0; }), lw=wl.length?wl[wl.length-1]:null;
+ if(ty==="w"&&am!=null&&am>gMax("w")+0.04){ /* +0,04 tháng ≈ 1 ngày: tuổi nhập "10" suy ra ngày sinh lệch tới 1 ngày (04/12/2026) */ var wl=ms.filter(function(m){ return m.canNang!=null&&m.canNang!==""&&+m.canNang>0; }), lw=wl.length?wl[wl.length-1]:null;
   return h+(lw?'<div class="gr-top"><div><span class="gr-big">'+gNum(+lw.canNang)+'</span> <span class="gr-u">kg</span>'+(lw.ng==="me"?' <span class="gr-me">mẹ nhớ lại</span>':'')+'</div></div>':'')
    +'<div class="gr-empty" data-nochuan="1">WHO không có chuẩn cân nặng theo tuổi cho trẻ trên 10 tuổi (tuổi dậy thì cân nặng thay đổi nhiều theo chiều cao) — đánh giá bằng BMI theo tuổi ở trên.</div></div>'; }
  if(!gMetric(b,ms,ty).length) return h+'<div class="gr-empty">'+(ty==="b"?"Chưa tính được BMI: cần cả cân nặng và chiều cao trong cùng một lần đo.":"Chưa có số đo "+GN[ty]+" của bé.")+'</div></div>';
@@ -1562,7 +1563,7 @@ function applyCur(prods,b){ var cur=(S.user.cur||"").trim(); if(!cur) return {pr
 function decorateRec(prods,b){ var r=applyCsection(prods,b); return applyCur(r.prods,r.b); }
 /* ===== TƯ VẤN KHOA HỌC (KHÔNG nhắc tên sản phẩm) ===== */
 var SCI={
- energy:"Thâm hụt năng lượng là nguyên nhân gốc rễ — cơ thể cần thặng dư 300–500 kcal/ngày để phục hồi thể trọng. Ưu tiên nguồn đậm độ năng lượng cao (1.2 kcal/ml) và chất béo MCT hấp thu trực tiếp không qua dịch mật (phù hợp khi tiêu hoá kém); chia nhỏ 5–6 bữa/ngày. Có thể kết hợp men tiêu hoá để tăng khả năng hấp thu.",
+ energy:"Thâm hụt năng lượng là nguyên nhân gốc rễ — cơ thể cần thặng dư 300–500 kcal/ngày để phục hồi thể trọng. Ưu tiên nguồn đậm độ năng lượng cao (1.2 kcal/ml), đạm và chất béo dễ hấp thu (phù hợp khi tiêu hoá kém); chia nhỏ 5–6 bữa/ngày. Có thể kết hợp men tiêu hoá để tăng khả năng hấp thu.",
  infant:"Trẻ 0–12 tháng cần đáp ứng 60–70 kcal/kg/ngày. Ưu tiên DHA + ARA và tỷ lệ omega 3 – omega 6 cân đối cho phát triển não bộ và thị giác; 2'-FL HMO hỗ trợ hệ vi sinh đường ruột; Lactoferrin tăng cường miễn dịch bẩm sinh; Taurine cho hệ thần kinh – thị giác; L-Carnitine hỗ trợ chuyển hoá acid béo.",
  height:"Đã đạt chuẩn cân nặng và cần tăng chiều cao: bổ sung Canxi + Vitamin D3 + Vitamin K2 (MK7) để khoáng hoá và đưa canxi vào xương; DHA cho trí não; Lysine hỗ trợ tổng hợp collagen xương; đảm bảo đủ protein và Kẽm cho phát triển chiều cao.",
  brain:"Phát triển trí não: DHA + ARA hàm lượng cao cho não bộ và thị giác; Choline và Taurine hỗ trợ dẫn truyền thần kinh và ghi nhớ.",
