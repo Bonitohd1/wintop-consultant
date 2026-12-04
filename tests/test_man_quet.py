@@ -11,6 +11,11 @@ for it in os.listdir(SRC):
         continue
     sp = os.path.join(SRC, it)
     (shutil.copytree if os.path.isdir(sp) else shutil.copy)(sp, os.path.join(d, it))
+# Kiểm ngược (phải ĐỎ): MUT=keo_chan -> cài lại kiểu lỗi "ngón tay đặt lên Bản đồ dinh dưỡng thì trang không cuộn" (touch-action:none trên khung ảnh)
+if os.environ.get('MUT') == 'keo_chan':
+    _ip = os.path.join(d, 'index.html'); _t = open(_ip, encoding='utf-8').read()
+    assert _t.count('</style>') >= 1, 'không cài được lỗi'
+    open(_ip, 'w', encoding='utf-8').write(_t.replace('</style>', '.scan-frame,.scan-frame *{touch-action:none!important}</style>', 1))
 
 
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -121,6 +126,30 @@ with sync_playwright() as p:
         pg.mouse.click(box['x'], box['y']); pg.wait_for_timeout(400)
         st = pg.evaluate("({tab:S.tab,open:S.openProd})")
         check('[bản đồ dinh dưỡng] chạm ô vùng -> mở đúng trang sản phẩm', st['tab'] == 'sanpham' and st['open'] == box['pid'], (st, box))
+    # ---- 04/12/2026 (rà lại góp ý "Không di chuyển được" — cách hiểu thứ 2): đặt ngón tay lên ẢNH bản đồ rồi VUỐT thì trang phải cuộn,
+    # kể cả khi ngón tay bắt đầu ngay trên một ô vùng; vuốt không được mở nhầm trang sản phẩm. Vuốt bằng sự kiện chạm thật (CDP), không cuộn bằng JS.
+    pg.evaluate("S.tab='tuvan';S.openProd=null;render()"); pg.wait_for_timeout(400)
+    pg.evaluate("()=>{const f=document.querySelector('.scan-panel .scan-frame');if(f)f.scrollIntoView({block:'center'});}"); pg.wait_for_timeout(500)
+    fr = pg.evaluate("""()=>{const f=document.querySelector('.scan-panel .scan-frame');if(!f)return null;const r=f.getBoundingClientRect();
+      const g=document.querySelector('.scan-panel g.rz'),b=g&&g.getBoundingClientRect();
+      return {x:r.left+r.width/2,t:r.top,b:r.bottom,rx:b?b.left+b.width*0.7:null,ry:b?b.top+b.height/2:null}}""")
+    check('[bản đồ dinh dưỡng] có khung ảnh để thử vuốt', fr, fr)
+    if fr:
+        cdp = ctx.new_cdp_session(pg)
+        def swipe(x, y0, y1):
+            cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y0}]})
+            for k in range(1, 13):
+                cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x, 'y': y0 + (y1 - y0) * k / 12}]})
+            cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); pg.wait_for_timeout(900)
+        y0 = pg.evaluate('scrollY'); swipe(fr['x'], fr['b'] - 25, fr['t'] + 25); y1 = pg.evaluate('scrollY')
+        check('[bản đồ dinh dưỡng] vuốt lên trên ảnh -> trang cuộn xuống (không bị kẹt)', y1 - y0 > 100, (y0, y1))
+        swipe(fr['x'], 150, 450); y2 = pg.evaluate('scrollY')
+        check('[bản đồ dinh dưỡng] vuốt xuống trên ảnh -> trang cuộn ngược lên', y1 - y2 > 100, (y1, y2))
+        if fr['rx']:
+            pg.evaluate("()=>{const f=document.querySelector('.scan-panel .scan-frame');f.scrollIntoView({block:'center'});}"); pg.wait_for_timeout(500)
+            g = pg.evaluate("()=>{const b=document.querySelector('.scan-panel g.rz').getBoundingClientRect();return {x:b.left+b.width*0.7,y:b.top+b.height/2}}")
+            y0 = pg.evaluate('scrollY'); swipe(g['x'], g['y'], g['y'] - 250); y1 = pg.evaluate('scrollY'); st = pg.evaluate('({tab:S.tab,open:S.openProd})')
+            check('[bản đồ dinh dưỡng] vuốt bắt đầu ngay trên ô vùng -> trang cuộn, KHÔNG mở nhầm sản phẩm', y1 - y0 > 100 and st['tab'] == 'tuvan', (y0, y1, st))
     ctx.close()
 
     # ---- giảm chuyển động ----
