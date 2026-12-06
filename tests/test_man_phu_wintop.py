@@ -92,7 +92,7 @@ with sync_playwright() as p:
         check(T('NPP cấp dưới: 200 + danh sách rỗng → mới hiện "Chưa có NPP cấp dưới nào"'), 'Chưa có NPP cấp dưới nào' in ovl(), ovl()[:200])
         API.clear(); API['/npp/create-child'] = (422, {'detail': [{'loc': ['body', 'tenant'], 'msg': 'Mã không hợp lệ', 'type': 'x'}]})
         pg.evaluate("document.getElementById('ch_code').value='abc'; createChild()"); pg.wait_for_timeout(700)
-        t = pg.evaluate("(document.getElementById('toast')||document.querySelector('.toast')||{}).innerText||''")
+        t = pg.evaluate("(document.querySelector('.toast.show')||document.getElementById('toast')||document.querySelector('.toast')||{}).innerText||''")  # lời báo ĐANG hiện (06/12: lời báo đơn lỗi trước đó còn nằm ẩn trong DOM)
         check(T('tạo mã cấp dưới lỗi 422 (detail là mảng): hiện "Mã không hợp lệ", không hiện [object Object]'), 'Mã không hợp lệ' in t and 'object' not in t, t)
         pg.evaluate("closeOvl()"); pg.wait_for_timeout(600)
 

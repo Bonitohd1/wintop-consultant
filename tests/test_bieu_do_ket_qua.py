@@ -99,7 +99,7 @@ with sync_playwright() as p:
               r['nochuan'] == ['w'] and r['charts'] == 2 and 'WHO không có chuẩn cân nặng theo tuổi' in r['txt'], (r['nochuan'], r['charts']))
         check(T('15 tuổi: KHÔNG gợi ý BA / Kao IQ (nhãn 1–10 tuổi) — không SP nào'), r['prods'] == [], r['prods'])
         check(T('15 tuổi: thẻ nói rõ chưa có SP đúng lứa tuổi'), r['noprod'] and '11–17' in r['noprodTxt'] and 'chưa có sản phẩm dành riêng cho lứa tuổi này' in r['noprodTxt'], r['noprodTxt'][:300])
-        check(T('15 tuổi: bản đồ dinh dưỡng không chỉ SP nào'), r['rz'] == 0 and 'KaoIQ' not in r['scanTxt'] and 'Wintop BA' not in r['scanTxt'], (r['rz'], r['scanTxt'][:200]))
+        check(T('15 tuổi: bản đồ dinh dưỡng không chỉ SP nào'), r['rz'] == 0 and 'Kao IQ' not in r['scanTxt'] and 'KaoIQ' not in r['scanTxt'] and 'Wintop BA' not in r['scanTxt'], (r['rz'], r['scanTxt'][:200]))
         check(T('15 tuổi: không tràn ngang'), r['sw'] <= r['iw'], (r['sw'], r['iw']))
 
         r = run(pg, 'tre_1_10', 'Nữ', {'age': 18.5, 'w': 50, 'h': 160, 'ng': 'do'})

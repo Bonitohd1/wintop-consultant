@@ -255,6 +255,15 @@
 .qg.qg-hot .qg-ic{animation:badgePop 2s ease-in-out infinite}
 @keyframes ctaGlowB{0%,100%{box-shadow:0 6px 16px rgba(15,154,106,.30)}50%{box-shadow:0 9px 26px rgba(15,154,106,.6)}}
 .btn.cta-pulse{animation:ctaGlowB 1.9s ease-in-out infinite}
+
+/* VÙNG CHẠM ≥ 44 px (rà soát 06/12/2026, đo bằng getBoundingClientRect: nút −/+ lên đơn 32 px, chip lon/thùng 22 px, nút Trợ lý 23–34 px,
+   "6 tháng / 1 năm", Hồ sơ trợ lý 22 px). Giữ NGUYÊN hình, chỉ nới vùng bấm bằng lớp ::after canh giữa — không đẩy bố cục. */
+.backbtn{ min-height:44px; }
+[onclick^="setOrderUnit"],[onclick^="cartStep"],.asst-prod button,.asst-prod a,.btn.ghost[onclick="asstNew()"],.btn.ghost[onclick="closeAsst()"],
+.gr-chips button,#wtho button,#wtho [onclick],[onclick="goRank()"],[onclick="submitOrder()"]{ position:relative; }
+[onclick^="setOrderUnit"]::after,[onclick^="cartStep"]::after,.asst-prod button::after,.asst-prod a::after,.btn.ghost[onclick="asstNew()"]::after,
+.btn.ghost[onclick="closeAsst()"]::after,.gr-chips button::after,#wtho button::after,#wtho [onclick]::after,[onclick="goRank()"]::after,[onclick="submitOrder()"]::after{
+ content:""; position:absolute; left:50%; top:50%; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%); }
 </style>
 <style>
  body{ background:linear-gradient(180deg,#EAF4FF,#F4FBFF 26%,#F6FAFC); background-attachment:fixed; padding-bottom:98px; }
@@ -621,7 +630,7 @@ var PRODUCTS = [
  { id:"colostrum", name:"Wintop Colostrum Gain", tpImgs:["tpdd_110.jpg","tpdd_180.jpg"], grad:"linear-gradient(135deg,#FFF3CD,#FFBE76)", tag:"Sức đề kháng vàng — Năng lượng vững chắc",
    audience:"Phù hợp cho trẻ từ 1 tuổi trở lên", energyDense:false, kcalml:null,
    claims:["Sữa non giàu kháng thể","Hỗ trợ tăng cân, bổ sung năng lượng","HMO tốt cho hệ vi sinh","DHA cho trẻ nhỏ"],
-   facts:"Dạng lỏng pha sẵn uống liền. Dùng 2–3 hộp/ngày theo nhu cầu năng lượng của trẻ.",
+   facts:"Dạng lỏng pha sẵn uống liền. Nên dùng 3–4 hộp 110ml hoặc 2–3 hộp 180ml mỗi ngày; không dùng cho trẻ dưới 1 tuổi.",
    ingr:"Nước, Sữa bột gầy (7,8%), Đường, Dầu thực vật, Chất xơ hòa tan (FOS/Inulin), L-Lysine HCl, Chất ổn định (460(i), 466, 407, 339(iii)), Chất nhũ hóa (471), Canxi Photphat, Hỗn hợp Vitamin và Khoáng chất (Vitamin A, D3, E, B1, B2, B6, Niacin, Canxi - D - Pantothenat, Axit Folic, Biotin, Magie Oxid, Sắt (III) Pyrophotphat, Kẽm Oxid, Đồng Sulphat Monohydrat, Kali Iodid, Mangan Sulphat, Natri Selenit), Sữa non (156 mg/L), Bột béo DHA (125 mg/L), 2’-Fucosyllactose (2’-FL HMO), Hương liệu tổng hợp dùng cho thực phẩm, Chất chống oxy hóa (307b). Có chứa sữa, đậu nành, dầu cá.",
    usage:"Ngon hơn khi uống lạnh. Dùng theo hướng dẫn trên nhãn hoặc của cán bộ y tế. Không dùng cho trẻ dưới 1 tuổi. Có thể gặp sự lắng đọng tự nhiên. Lắc kĩ trước khi sử dụng.",
    storage:"Bảo quản nơi khô ráo và thoáng mát, tránh ánh nắng trực tiếp.",
@@ -645,7 +654,7 @@ var PRODUCTS = [
    storage:"Bảo quản ở nhiệt độ phòng, nơi khô ráo, sạch sẽ, thoáng mát, tránh ánh nắng trực tiếp. Lon đã mở phải được đóng kín và sử dụng hết trong vòng 3 tuần. Không bảo quản trong tủ lạnh.",
    gold:"Lactoferrin 4.4mg + Sữa non 50mg/100g: bộ đôi miễn dịch tự nhiên cho trẻ hay ốm vặt." },
 
- { id:"kaoiq", name:"Wintop KaoIQ", grad:"linear-gradient(135deg,#E8DAEF,#2471A3)", tag:"DHA · Canxi · D3 · MK7",
+ { id:"kaoiq", name:"Wintop Kao IQ", grad:"linear-gradient(135deg,#E8DAEF,#2471A3)", tag:"DHA · Canxi · D3 · MK7",
    audience:"Trẻ từ 1-10 tuổi", energyDense:false, kcalml:0.802,
    claims:["Phát triển trí não (DHA 30.8mg)","Tăng chiều cao (Canxi 783mg + D3 + MK7)","Tăng đề kháng","Choline hỗ trợ trí nhớ"],
    facts:"Trên 100g bột / 220ml pha chuẩn: Năng lượng 441/176.4 kcal · Protein 14.6g · DHA 30.8mg · Choline 28.8mg · MK7 16µg · Lysine 415mg · Canxi 783mg · Sắt 5.2mg · Kẽm 3.1mg · Vit A 1470IU · D3 248IU.",
@@ -670,7 +679,7 @@ var PRODUCTS = [
    ingr:"Bột béo thực vật, Sữa bột (20-35%), Maltodextrin, Sucrose, Chất xơ hòa tan (FOS/Inulin), Đạm đậu nành phân lập, Khoáng chất (Canxi, Magie, Sắt, Kẽm, Đồng, Selen), Whey protein, Bột béo MCT, Hương liệu tổng hợp dùng cho thực phẩm, Chiết xuất hạt óc chó (100mg/100g), Nattokinase (1307FU/100g), Vitamin (Vitamin A, Vitamin D3, Vitamin K1, Vitamin C, Vitamin B1, Vitamin B2, Vitamin B6, Vitamin B12, Axit Pantothenic, Axit Folic, Biotin), Sữa non (50mg/100g), Enzyme tiêu hóa (Protease, Amylase, Cellulase, Lipase, Lactase), Bột Canxi Nano (30mg/100g), Lactium (10mg/100g), Lactoferrin (4,4mg/100g), Chiết xuất tổ yến (1mg/100g). Có chứa sữa, đậu nành, hạt óc chó.",
    usage:"Pha 5 muỗng gạt (tương đương 51 g) với 190 ml nước chín ấm (50°C) được 1 ly khoảng 225 ml, cung cấp 229 kcal (đậm độ năng lượng 1,0 kcal/ml). Uống 3 ly mỗi ngày hoặc theo hướng dẫn của cán bộ y tế. Chú ý: Sản phẩm sau khi pha nên sử dụng hết trong vòng 1 giờ.",
    storage:"Bảo quản ở nhiệt độ phòng, nơi khô ráo, sạch sẽ, thoáng mát, tránh ánh nắng trực tiếp. Lon đã mở phải được đóng kín và sử dụng hết trong vòng 3 tuần. Không bảo quản trong tủ lạnh.",
-   gold:"Phục hồi sức khỏe nhanh, dễ hấp thu cho người mới ốm dậy/hậu phẫu. Mỗi ly pha chuẩn 225ml cung cấp 666,57 FU Nattokinase — 3 ly/ngày ≈ 2000 FU, đủ liều JNKA khuyến cáo hỗ trợ tim mạch." },
+   gold:"Phục hồi sức khỏe nhanh, dễ hấp thu cho người mới ốm dậy/hậu phẫu. Mỗi ly pha chuẩn 225ml cung cấp 666,57 FU Nattokinase — 3 ly/ngày ≈ 2000 FU Nattokinase." },
 
  { id:"mama", name:"Wintop Mama", grad:"linear-gradient(135deg,#FDEDEC,#C39BD3)", tag:"Đủ dưỡng chất cho mẹ — Bé lớn khỏe từ trong bụng",
    audience:"Bà mẹ mang thai hoặc cho con bú", energyDense:false, kcalml:0.847,
@@ -681,17 +690,17 @@ var PRODUCTS = [
    storage:"Bảo quản ở nhiệt độ phòng, nơi khô ráo, sạch sẽ, thoáng mát, tránh ánh nắng trực tiếp. Lon đã mở phải được đóng kín và sử dụng hết trong vòng 3 tuần. Không bảo quản trong tủ lạnh.",
    gold:"Lysine 600mg/100g." },
 
- { id:"canxinano", name:"Wintop Canxi Nano", grad:"linear-gradient(135deg,#EBF5FB,#85C1E9)", tag:"Canxi Nano siêu hấp thu — Xương chắc — Khớp linh hoạt",
+ { id:"canxinano", name:"Wintop Canxi Nano", grad:"linear-gradient(135deg,#EBF5FB,#85C1E9)", tag:"Canxi Nano hấp thu tốt — Xương chắc — Khớp linh hoạt",
    audience:"Người trưởng thành, người cần bổ sung Canxi và người cần tăng cường sức khỏe xương khớp.", energyDense:false, kcalml:1.0,
    claims:["Canxi tổng 615mg/100g (Canxi Nano 100mg)","Glucosamine hỗ trợ sụn khớp","MK7 đưa Canxi vào xương","D3 tăng hấp thu Ca"],
    facts:"Trên 100g bột / 200ml pha chuẩn: Năng lượng 443/200 kcal · Protein 10g · MK7 16µg · Glucosamine 206mg · Canxi tổng 615mg (Canxi Nano 100mg) · D3 164IU.",
    ingr:"Bột béo thực vật, Sữa bột (20-35%), Maltodextrin, Sucrose, Chất xơ hòa tan (FOS/Inulin), Đạm đậu nành phân lập, Whey protein, Khoáng chất (Canxi, Magie, Sắt, Kẽm, Đồng, Iot, Selen), Hương liệu tổng hợp dùng cho thực phẩm, Glucosamine Sulphate, Bột Canxi Nano (100mg/100g), Chiết xuất hạt óc chó (100mg/100g), Vitamin (Vitamin A, Vitamin D3, Vitamin K1, Vitamin C, Vitamin B1, Vitamin B2, Vitamin B6, Vitamin B12, Axit Pantothenic, Axit Folic, Biotin), Sữa non (40mg/100g), MK-7 (Menaquinone-7), Lactoferrin (4,4mg/100g). Có chứa sữa, đậu nành, hạt óc chó.",
    usage:"Pha 4 muỗng gạt (tương đương 45,2 g) với 170 ml nước chín ấm (50°C) được 1 ly khoảng 200 ml, cung cấp 200 kcal (đậm độ năng lượng 1,0 kcal/ml). Uống 3 ly mỗi ngày hoặc theo hướng dẫn của cán bộ y tế. Chú ý: Sản phẩm sau khi pha nên sử dụng hết trong vòng 1 giờ.",
    storage:"Bảo quản ở nhiệt độ phòng, nơi khô ráo, sạch sẽ, thoáng mát, tránh ánh nắng trực tiếp. Lon đã mở phải được đóng kín và sử dụng hết trong vòng 3 tuần. Không bảo quản trong tủ lạnh.",
-   gold:"Canxi Nano hạt siêu nhỏ — hấp thu cao hơn canxi thường 2–3 lần." },
+   gold:"Canxi Nano hạt siêu nhỏ — hấp thu tốt hơn canxi thường." },
 
- { id:"diabet", name:"Wintop Diabet", grad:"linear-gradient(135deg,#E9F7EF,#1E8449)", tag:"Kiểm soát đường huyết thông minh — Dinh dưỡng đầy đủ",
-   audience:"Người trưởng thành cần kiểm soát đường huyết, người tiểu đường và tiền tiểu đường (type 1 & 2). KHÔNG tự ý dùng cho tiểu đường thai kỳ.", energyDense:false, kcalml:0.92,
+ { id:"diabet", name:"Wintop Diabet", grad:"linear-gradient(135deg,#E9F7EF,#1E8449)", tag:"Hỗ trợ ổn định đường huyết — Dinh dưỡng đầy đủ",
+   audience:"Người trưởng thành cần kiểm soát đường huyết, người tiểu đường và tiền tiểu đường.\nLưu ý: tiểu đường thai kỳ không tự ý dùng — hỏi bác sĩ sản khoa.",   /* 06/12/2026: dòng Đối tượng theo góp ý 10/7 của chị Yến (bỏ "type 1 & 2"); cảnh báo thai kỳ (TuVan_2) chuyển thành dòng Lưu ý. */ energyDense:false, kcalml:0.92,
    claims:["Isomalt 15g/100g & Fructose GI thấp","Beta-glucan làm chậm hấp thu đường","Protein bảo tồn khối cơ","Sữa non + Lactoferrin tăng miễn dịch"],
    facts:"Trên 100g bột / 200ml pha chuẩn: Năng lượng 418.5/184 kcal · Protein 16.3g · Isomalt 15g · Fructose 3.9g · Beta-glucan 20mg · Lactoferrin 4.4mg · Canxi 827mg.",
    ingr:"Sữa bột (45-60%), Dầu thực vật, Isomalt, Fructose, Chất xơ hòa tan (FOS/Inulin), Soy Protein, Khoáng chất (Canxi, Magie, Sắt, Kẽm, Đồng, Iot, Mangan, Selen), L-Lysine, Whey Protein, Chiết xuất hạt óc chó (100mg/100g), Vitamin (Vitamin A, Vitamin D3, Vitamin E, Vitamin K1, Vitamin C, Vitamin B1, Vitamin B2, Vitamin B6, Vitamin B12, Axit Folic, Axit Pantothenic, Biotin), Beta Glucan, Sữa non, Choline, Bột Canxi Nano (30mg/100g), Lactoferrin, Hương liệu tổng hợp dùng cho thực phẩm. Có chứa sữa, đậu nành, hạt óc chó.",
@@ -702,12 +711,12 @@ var PRODUCTS = [
 
 /* GHI CHÚ QUAN TRỌNG KHI TƯ VẤN — trích đúng nguyên văn file khách note (WINTOP_ISOPHARMA_TuVan_2.xlsx). */
 var PROD_WARN = {
- colostrum:"⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG tư vấn cho người dị ứng đạm bò hoặc không dung nạp Lactose.\n✅ Thể tích thực có 2 quy cách: 180ml/hộp = 143kcal/hộp; 110ml/hộp = 87,7 kcal.\n📦 Đơn vị bán: Vỉ và Thùng (1 thùng = 12 vỉ = 48 hộp).\n📌 Thường kết hợp khi tư vấn BA hoặc KaoIQ cho trẻ từ 1 tuổi trở lên, và hay ốm.",
+ colostrum:"⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG tư vấn cho người dị ứng đạm bò hoặc không dung nạp Lactose.\n✅ Thể tích thực có 2 quy cách: 180ml/hộp = 143kcal/hộp; 110ml/hộp = 87,7 kcal.\n📦 Đơn vị bán: Vỉ và Thùng (1 thùng = 12 vỉ = 48 hộp).\n📌 Thường kết hợp khi tư vấn BA hoặc Kao IQ cho trẻ từ 1 tuổi trở lên, và hay ốm.",
  baby:"⚠️ LUÔN kèm khuyến cáo: 'Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ' khi tư vấn cho trẻ dưới 24 tháng.\n⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n📌 Trẻ sinh non: dùng tuổi hiệu chỉnh (tuổi thực − số tuần sinh non) để xác định còn trong đối tượng Baby không.\n📌 Khi đủ 12 tháng (tuổi hiệu chỉnh) mới chuyển sang BA.",
  ba:"🎯 ƯU TIÊN #1 khi Z-score/BMI < chuẩn (Luật 1).\n⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n⚠️ Chứa hạt óc chó — cẩn thận người dị ứng hạt.\n📌 KHÔNG dùng cho trẻ dưới 12 tháng (dùng Baby) hoặc trên 10 tuổi.\n📌 Kết hợp Colostrum Gain khi trẻ đồng thời hay ốm.",
  kaoiq:"📌 CHỈ tư vấn khi BMI/Z-score đạt chuẩn (Luật 2).\n📌 KHÔNG tư vấn cho trẻ trên 10 tuổi — nhãn ghi rõ đối tượng 1-10 tuổi.\n⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n📌 Kết hợp Colostrum Gain nếu trẻ đồng thời hay ốm.\n✅ SKU có DHA 30.8mg và Canxi 783mg trong 100g.",
  gainpro:"⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n📌 KHÔNG dùng cho trẻ em (chỉ dành cho người trưởng thành).\n📌 Tư vấn khi BMI người lớn thấp hơn chuẩn IDI&WPRO (< 18.5).\n📌 Kết hợp Sure Gold khi vừa phẫu thuật để tăng tốc phục hồi.",
- suregold:"⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n📌 CHỈ dành cho người từ 18 tuổi trở lên — KHÔNG tư vấn cho trẻ em hoặc thanh thiếu niên dưới 18 tuổi.\n📌 Trẻ 10–18 tuổi cần hồi phục sức khỏe: KHÔNG dùng Sure Gold — hướng dẫn đi khám bác sĩ nhi/dinh dưỡng để được tư vấn phù hợp.\n📌 3 ly/ngày = ~2000FU Nattokinase/ngày — đủ liều JNKA.\n⚠️ Người đang dùng thuốc kháng đông: tham khảo bác sĩ về Nattokinase.\n📌 Kết hợp Gain Pro khi cần tăng cơ phục hồi sau phẫu thuật.",
+ suregold:"⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n📌 CHỈ dành cho người từ 18 tuổi trở lên — KHÔNG tư vấn cho trẻ em hoặc thanh thiếu niên dưới 18 tuổi.\n📌 Trẻ 10–18 tuổi cần hồi phục sức khỏe: KHÔNG dùng Sure Gold — hướng dẫn đi khám bác sĩ nhi/dinh dưỡng để được tư vấn phù hợp.\n📌 3 ly/ngày = ~2000FU Nattokinase/ngày.\n⚠️ Người đang dùng thuốc kháng đông: tham khảo bác sĩ về Nattokinase.\n📌 Kết hợp Gain Pro khi cần tăng cơ phục hồi sau phẫu thuật.",
  mama:"⚠️ TIỂU ĐƯỜNG THAI KỲ: KHÔNG tư vấn Mama — phải đi khám bác sĩ chuyên khoa dinh dưỡng thai kỳ.\n⚠️ TIỀN SẢN GIẬT: tư vấn Mama + yêu cầu khám bác sĩ chuyên khoa ngay.\n⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n📌 3 ly/ngày đáp ứng nhu cầu tăng thêm theo Quyết định 776/QĐ-BYT.\n📌 Phụ nữ sau sinh cho con bú: tiếp tục dùng Mama 6 tháng đầu.",
  canxinano:"⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n📌 KHÔNG dùng cho trẻ em (chỉ dành cho người trưởng thành theo nhãn).\n📌 Uống sau bữa ăn; KHÔNG uống cùng lúc với Sắt/Kẽm liều cao (cạnh tranh hấp thu).\n📌 Phụ nữ sau sinh bị chuột rút: kết hợp với Mama.",
  diabet:"⚠️ THÀNH PHẦN CÓ 'SỮA BỘT' → KHÔNG dùng khi dị ứng đạm bò/không dung nạp lactose.\n⚠️ KHÔNG dùng cho trẻ em.\n⚠️ TIỂU ĐƯỜNG THAI KỲ: KHÔNG dùng Diabet — phải đi khám bác sĩ.\n⚠️ Tiểu đường typ 1: bắt buộc tham khảo bác sĩ về liều dùng và điều chỉnh insulin.\n📌 Có thể tư vấn cho người không bị tiểu đường nhưng đang ăn kiêng/kiểm soát cân nặng."
@@ -1103,23 +1112,16 @@ var QA = [
 ];
 /* QA-CSKH: KET THUC */
 
+/* 06/12/2026: tên chương trình theo THỂ LỆ thật (2025 + 2026: "Mua sữa ngay – Nhận quà liền tay"; 2027 "Rinh Wintop – Rước Thần Tài – Trúng
+   Vàng Lấp Lánh" bắt đầu 01/01/2027). TỪNG SAI: "Mua Wintop Trúng Vàng" không khớp năm nào; danh sách người trúng giải trong mã KHÔNG có nguồn -> đã gỡ. */
 var PROMO = {
- "2025":{ name:'Chiến dịch "Mua Wintop Trúng Vàng"', time:"01/01/2025 – 31/12/2025",
-   rule:"Mỗi vỉ sữa Wintop có thẻ nhân vật Biệt đội anh Hùng Wintop — cào thẻ khám phá quà tặng từ Tập Sự đến Đại sứ Wintop.",
-   winners:[ {n:"Nguyễn Thị Mai (Q.3, TP.HCM)", g:"01 Chỉ Vàng SJC", e:"👩", s:"Đại lý Sữa Mẹ & Bé Bé Ngoan (Q.3)"},
-             {n:"Trần Minh Hải (Đống Đa, Hà Nội)", g:"Thẻ quà mua sắm 1.000.000đ", e:"👨", s:"Siêu thị Sữa & Bỉm TutiMart (Đống Đa)"} ] },
- "2026":{ name:'Chiến dịch "Mua Wintop Ngay — Nhận Quà Liền Tay 2026"', time:"01/01/2026 – 31/12/2026",
-   rule:"Mỗi thùng sữa Wintop có thẻ cào — tỷ lệ trúng quà 100% — từ quà nhỏ đến phần thưởng lớn.",
-   winners:[ {n:"Vũ Hoàng Long (Thanh Xuân, Hà Nội)", g:"Xe máy điện VinFast Evo200", e:"👨‍🦱", s:"Siêu thị Con Cưng (Thanh Xuân)"},
-             {n:"Đỗ Thùy Linh (Bình Thạnh, TP.HCM)", g:"iPad 10.2 inch", e:"👩‍🦰", s:"Đại lý Sữa bột Minh Thư (Bình Thạnh)"} ] }
+ "2025":{ name:'Chương trình "Mua sữa ngay – Nhận quà liền tay" 2025', time:"01/01/2025 – 31/12/2025",
+   rule:"Mỗi vỉ sữa Wintop có thẻ nhân vật Biệt đội anh Hùng Wintop — cào thẻ khám phá quà tặng từ Tập Sự đến Đại sứ Wintop." },
+ "2026":{ name:'Chương trình "Mua sữa ngay – Nhận quà liền tay" 2026', time:"01/01/2026 – 31/12/2026",
+   rule:"Mỗi thùng sữa Wintop có thẻ cào — tỷ lệ trúng quà 100% — từ quà nhỏ đến phần thưởng lớn." }
 };
 
-var CSR = [
- { e:"🏫", t:"Tặng sữa trẻ em vùng cao Sơn La (9/2024)", d:"500 hộp Wintop BA tặng 3 trường tiểu học huyện Mộc Châu." },
- { e:"🏥", t:"Hỗ trợ dinh dưỡng bệnh nhi ung thư (3/2025)", d:"Đồng hành BV Nhi Đồng 1, tặng 200 thùng Colostrum Gain cho bệnh nhi." },
- { e:"🌊", t:"Cứu trợ thiên tai Quảng Nam (10/2024)", d:"Hỗ trợ khẩn cấp 1.000 lon sữa cho gia đình vùng lũ miền Trung." },
- { e:"🎒", t:"Học bổng dinh dưỡng học sinh nghèo (6/2025)", d:"Trao 100 suất học bổng cho học sinh giỏi khó khăn tỉnh Quảng Ngãi." }
-];
+var CSR = [];   /* 06/12/2026: gỡ 4 hoạt động không có nguồn (Sơn La, BV Nhi Đồng 1, Quảng Nam, học bổng); giữ các mục có ảnh thật bên dưới. */
 
 var QUIZ = [
  { lv:"Cơ bản", qs:[
@@ -1141,7 +1143,7 @@ var QUIZ = [
    {q:"Canxi Nano trong Wintop có ưu điểm gì so với Canxi vô cơ thông thường?", o:["Có vị ngọt tự nhiên, giúp kích thích vị giác.", "Kích thước siêu nhỏ, thẩm thấu nhanh.", "Giá thành rẻ, dễ bảo quản ở nhiệt độ cao."], c:1, e:"Được bào chế với kích thước nanomet, Canxi Nano hòa tan và thẩm thấu qua màng ruột thẳng vào máu, không để lại cặn lắng ở ruột gây táo bón hay sỏi thận."},
    {q:"Trẻ sơ sinh thường bị nôn trớ sinh lý là do cấu tạo giải phẫu nào?", o:["Dạ dày nằm ngang, cơ thắt tâm vị yếu.", "Dạ dày quá lớn so với thể tích cơ thể.", "Dạ dày nằm dọc và thẳng như người lớn."], c:0, e:"Dạ dày trẻ sơ sinh tròn, nhỏ và nằm ngang. Van cơ thắt giữa thực quản và dạ dày còn lỏng lẻo, nên khi bé bú no hoặc vặn mình, sữa rất dễ bị trào ngược lên."},
    {q:"Sự khác biệt lớn nhất về an toàn khi mẹ dùng Sữa pha sẵn Wintop so với tự pha là gì?", o:["Sữa pha sẵn để được ngoài không khí lâu hơn.", "Pha sẵn đúng tỷ lệ theo nhà sản xuất.", "Sữa pha sẵn có lượng đường cao hơn để ép cân."], c:1, e:"Sữa pha sẵn được sản xuất tại nhà máy Nutribiz đảm bảo vi chất luôn ở mức lý tưởng. Mẹ không lo sai số như khi tự pha (đong thiếu/thừa bột, nước quá nóng/nguội)."},
-   {q:"Sữa Wintop sau khi pha nhưng bé chưa uống, để ở nhiệt độ phòng an toàn được bao lâu?", o:["Tối đa 2 giờ.", "Tối đa 5 giờ.", "Có thể để qua đêm."], c:0, e:"Sữa là môi trường lý tưởng cho vi khuẩn sinh sôi. Ở nhiệt độ phòng, vi khuẩn từ không khí sẽ nhân lên rất nhanh. Nếu bé đã ngậm núm ty, sữa thừa phải bỏ đi trong 1 giờ."},
+   {q:"Sữa Wintop sau khi pha nhưng bé chưa uống, nên dùng hết trong bao lâu?", o:["Trong vòng 1 giờ.", "Trong vòng 5 giờ.", "Có thể để qua đêm."], c:0, e:"Theo hướng dẫn trên nhãn: sản phẩm sau khi pha nên dùng ngay và dùng hết trong vòng 1 giờ, không dùng lại phần thừa của bữa trước. Sữa là môi trường vi khuẩn sinh sôi rất nhanh ở nhiệt độ phòng."},
    {q:"Tuần đầu đổi sang Wintop, \"tín hiệu vàng\" nào chứng tỏ bé hấp thu tốt dòng sữa này?", o:["Phân vàng xốp dẻo, bụng mềm không trướng.", "Phân sống lợn cợn, xì hơi có mùi rất chua.", "Vài ngày mới đi tiêu một lần nhưng vẫn ăn tốt."], c:0, e:"Phân vàng, xốp dẻo chứng tỏ hệ vi sinh đường ruột đã làm quen và xử lý trọn vẹn các dưỡng chất, đặc biệt là sự kết hợp của đạm Whey và chất xơ FOS."},
    {q:"Thương hiệu sữa Wintop đã vinh dự được nhận giải thưởng quốc tế nào vào năm 2024?", o:["Giải “Asia’s Top Brands” 2024 (Top 5 thương hiệu).", "Cúp vàng y tế chuyên khoa nhi thế giới.", "Hàng Việt Nam chất lượng cao chuẩn quốc tế."], c:0, e:"Wintop được xướng tên \"Asia Top Brand Awards 2024\" tại Diễn đàn hội nhập kinh tế quốc tế. Đây là minh chứng rõ ràng cho chất lượng sản phẩm chuẩn quốc tế của nhãn hàng."} ]},
  { lv:"Nâng cao", qs:[
@@ -1208,7 +1210,6 @@ function stockLine(id){ var q=stockLevel(id); if(q==null) return '';
 function stockDec(id,qty){ var s=stockData(); if(!s||!s.items||s.items[id]==null) return false; s.items[id]=Math.max(0,s.items[id]-qty); s.at=Date.now(); try{ localStorage.setItem(STOCK_KEY,JSON.stringify(s)); }catch(e){} return true; }
 function pullStockAuto(){ if(typeof wtTenant!=="function")return; var tn=wtTenant(); if(!tn)return; if(!navigator.onLine)return;
   fetch(WT_DEF.stock+"?tenant="+encodeURIComponent(tn),{headers:wtHeaders(false)}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(!d||!d.items)return; var s=stockData()||{items:{}}; if(!s.items)s.items={}; Object.keys(d.items).forEach(function(k){ s.items[k]=d.items[k]; }); if(d.area)s.area=d.area; s.at=Date.now(); try{localStorage.setItem(STOCK_KEY,JSON.stringify(s));}catch(e){} }).catch(function(){}); }
-var PRIZES=[ {n:"Giải Vàng ĐB",v:"1 Chỉ Vàng",c:"5 giải"},{n:"Giải Vàng MM",v:"0,5 Chỉ Vàng",c:"10 giải"},{n:"Giải Nhất",v:"100.000đ",c:"1.080 giải"},{n:"Giải Nhì",v:"50.000đ",c:"1.920 giải"},{n:"Giải Ba",v:"20.000đ",c:"2.160 giải"},{n:"Giải KK",v:"10.000đ",c:"23.520 giải"} ];
 CSR.push(
  {e:"🎁",t:"Tặng quà Tết Trung tâm Bảo trợ xã hội 3 (Tết 2025 · Hà Nội)",d:"Mang hương vị Tết đến các cụ cao tuổi & trẻ mồ côi."},
  {e:"🌿",t:"Tặng quà nạn nhân chất độc da cam (Tết 2025 · Hà Nội)",d:"Thăm hỏi, tặng sữa cho nạn nhân nhiễm dioxin."},
@@ -1286,6 +1287,19 @@ function showLoader(msg){ var l=el("loader"); if(!l)return; l.innerHTML='<div cl
 function hideLoader(){ var l=el("loader"); if(l) l.classList.remove("show"); }
 /* Lịch sử trình duyệt: không có thì nút Back / vuốt lại của Zalo-iPhone THOÁT hẳn app (chị Thúy 13/10/2026: bấm Xem PDF rồi "ko back lại dc"; đo thật: Back -> about:blank). */
 var _navPop=false,_lastTab="home";
+/* Back trong CÙNG tab (06/12/2026, góp ý rà soát): mỗi bước tư vấn tiến lên / mỗi lần mở chi tiết SP = 1 mục lịch sử.
+   TỪNG SAI: Back ở bước 4 thoát hẳn khỏi Tư vấn, Back ở chi tiết SP về Trang chủ. Lùi bằng nút trong app thì ĐỔI mục hiện tại
+   (replaceState) — các mục cũ phía trên thành "cũ", popstate gặp mục cũ thì tự lùi tiếp (navPopSame trả false). */
+var _navSeen={tab:null,step:0,prod:null};
+function navTrack(){ var t=S.tab, st=(t==="tuvan")?(S.step||1):0, pr=(t==="sanpham")?(S.openProd||null):null, L=_navSeen;
+ _navSeen={tab:t,step:st,prod:pr}; if(_navPop||L.tab!==t) return;
+ try{ if(t==="tuvan"&&st!==L.step){ if(st>L.step) history.pushState({tab:t,step:st},""); else history.replaceState({tab:t,step:st},""); }
+  else if(t==="sanpham"&&pr!==L.prod){ if(pr&&!L.prod) history.pushState({tab:t,prod:pr},""); else history.replaceState(pr?{tab:t,prod:pr}:{tab:t},""); } }catch(e){} }
+function navPopSame(st){ var t=S.tab;
+ if(t==="tuvan"){ var ws=(st&&st.step)||1; if(ws>=(S.step||1)) return false; S.step=ws; }
+ else if(t==="sanpham"){ if(!S.openProd) return false; if(st&&st.prod) return true; S.openProd=null; }
+ else return true;
+ _navPop=true; try{ render(); window.scrollTo(0,0); }finally{ _navPop=false; } return true; }
 /* tabTo: đổi tab + đẩy 1 mục lịch sử (để Back lùi đúng). TỪNG SAI: nút "+" (newConsult), Chi tiết SP, Đăng xuất gán S.tab thẳng -> Back THOÁT app. */
 function tabTo(t){ if(!_navPop&&t!==_lastTab){ try{ history.pushState({tab:t},""); }catch(e){} } _lastTab=t; S.tab=t; }
 function setTab(t){ tabTo(t); if(t==="quiz")S.quiz=null; window.scrollTo(0,0); try{ render(); }finally{ hideLoader(); } pageFade(); }
@@ -1315,8 +1329,13 @@ var WHO={
  for(var i=0;i<=60;i++){ WHO.bmiB[i]=BB[i]; WHO.bmiG[i]=BG[i]; } WHO.wfaB=WHO.wfaB.concat(WB); WHO.wfaG=WHO.wfaG.concat(WG); })();
 function lmsAt(tbl,age){var n=tbl.length-1,lo=tbl.lo;if(lo==null){lo=0;while(lo<n&&!tbl[lo])lo++;tbl.lo=lo;}
  if(age<=lo)return tbl[lo];if(age>=n)return tbl[n];var i=Math.floor(age),f=age-i,a=tbl[i],b=tbl[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
-function zFrom(lms,x){var L=lms[0],M=lms[1],Sd=lms[2];return L===0?Math.log(x/M)/Sd:((Math.pow(x/M,L)-1)/(L*Sd));}
-function xAtZ(lms,z){var L=lms[0],M=lms[1],Sd=lms[2];return L===0?M*Math.exp(Sd*z):M*Math.pow(1+L*Sd*z,1/L);}
+function zFrom(lms,x){var L=lms[0],M=lms[1],Sd=lms[2],z=L===0?Math.log(x/M)/Sd:((Math.pow(x/M,L)-1)/(L*Sd));
+ /* WHO: ngoài ±3 SD tính theo khoảng SD2–SD3 (cùng luật với xAtZ — điểm của bé phải rơi đúng vùng đã vẽ). */
+ if(z>3){ var p3=xAtZ0(lms,3),p2=xAtZ0(lms,2); return 3+(x-p3)/(p3-p2); } if(z<-3){ var n3=xAtZ0(lms,-3),n2=xAtZ0(lms,-2); return -3+(x-n3)/(n2-n3); } return z;}
+/* Ngoài ±3 SD: theo WHO (restricted LMS) kéo dài THẲNG bằng khoảng SD2–SD3. TỪNG SAI tới 06/12/2026: dùng thẳng công thức LMS tới
+   ±6 SD -> bảng BMI 5–19 tuổi có L âm, 1+L·S·z < 0 -> NaN / −49268 -> vùng "Béo phì" trên biểu đồ trẻ 10–17 tuổi không vẽ được. */
+function xAtZ0(lms,z){var L=lms[0],M=lms[1],Sd=lms[2];return L===0?M*Math.exp(Sd*z):M*Math.pow(1+L*Sd*z,1/L);}
+function xAtZ(lms,z){ if(z>3){ var p3=xAtZ0(lms,3); return p3+(z-3)*(p3-xAtZ0(lms,2)); } if(z<-3){ var n3=xAtZ0(lms,-3); return n3-(-3-z)*(xAtZ0(lms,-2)-n3); } return xAtZ0(lms,z); }
 var MS_MONTH=30.4375*86400000;
 function parseD(iso){if(!iso)return null;var d=new Date(iso);return isNaN(d.getTime())?null:d;}
 function dobMinISO(){var d=new Date();return (d.getFullYear()-19)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
@@ -1726,7 +1745,7 @@ function growthErrText(e){ if(e&&e.name==="AbortError") return "quá thời gian
  if(e&&e.status===404) return "hệ thống chưa bật lưu hồ sơ bé";   /* App Sale lên trước, máy chủ cập nhật sau → đường dẫn chưa có */
  if(e&&e.status===403) return "máy này chưa có mã kích hoạt NPP hợp lệ";
  if(e&&e.status===401) return "mã kích hoạt NPP không đúng hoặc đã bị thu hồi";
- if(e&&e.status) return e.message; return "không kết nối được máy chủ"; }
+ return srvErrText(e); }
 
 /* ---- Trộn dữ liệu máy chủ vào máy ---- */
 /* full=true: danh sách `kids` là TOÀN BỘ bé của SĐT này trên máy chủ → bé đã đồng bộ mà máy chủ không còn nghĩa là máy khác đã xoá. */
@@ -1898,7 +1917,7 @@ function growthOnEditBaby(id,oldKey){ var bs=babies(),ms=measures(),hit=false; b
   if(b.sv&&kidKey(b.ten)!==oldKey){ var t=lsGet(GR_TOMB_KEY,[]); if(t.indexOf(b.sv)<0) t.push(b.sv); lsSet(GR_TOMB_KEY,t); b.sv=""; b.del=[]; ms.forEach(function(m){ if(m.babyId===id) m.sv=0; }); } });
  if(hit){ saveBabies(bs); saveMeasures(ms); } }
 
-function render(){ try{ document.body.classList.toggle("on-hoidap",S.tab==="hoidap"); document.body.classList.toggle("fab-an",S.tab==="tuvan"||S.tab==="makeorder"); }catch(e){} el("topmascot").innerHTML=curMascot(); var tb=el("topbar"); if(tb) tb.style.display=(S.tab==="home"?"none":"flex"); var ta=el("topactions"); if(ta) ta.innerHTML=topActions(true); var hb=document.querySelector(".top .hbtn"); if(hb&&!hb.innerHTML) hb.innerHTML=ic("menu",20); renderTabbar(); var v=el("view");
+function render(){ navTrack(); try{ document.body.classList.toggle("on-hoidap",S.tab==="hoidap"); document.body.classList.toggle("fab-an",S.tab==="tuvan"||S.tab==="makeorder"); }catch(e){} el("topmascot").innerHTML=curMascot(); var tb=el("topbar"); if(tb) tb.style.display=(S.tab==="home"?"none":"flex"); var ta=el("topactions"); if(ta) ta.innerHTML=topActions(true); var hb=document.querySelector(".top .hbtn"); if(hb&&!hb.innerHTML) hb.innerHTML=ic("menu",20); renderTabbar(); var v=el("view");
  v.innerHTML = S.tab==="home"?renderHome(): S.tab==="profile"?renderProfile(): S.tab==="stats"?renderStats(): S.tab==="orders"?renderOrders(): S.tab==="makeorder"?renderMakeOrder(): S.tab==="rank"?renderRank(): S.tab==="tuvan"?renderTuVan(): S.tab==="sanpham"?renderProducts(): S.tab==="hoidap"?renderQA(): S.tab==="quiz"?renderQuiz(): S.tab==="km"?renderPromo(): S.tab==="feedback"?renderFeedback(): S.tab==="docs"?renderDocs(): S.tab==="growth"?renderGrowth():renderCSR(); v.style.animation='none';void v.offsetHeight;v.style.animation=''; if(S.tab==="tuvan"){try{saveDraft();}catch(e){}} }
 
 /* ===== TAB 1: WIZARD ===== */
@@ -2059,7 +2078,7 @@ function dynWarn(prods,b){ var h=S.user.hist||[],add="";
  if(prods.length&&h.indexOf("Đang dùng thuốc kháng đông")>=0) add+=" ⚠️ Khách đang dùng thuốc kháng đông: sản phẩm có Vitamin K (K1, K2/MK7)"+(prods.indexOf("suregold")>=0?" và Nattokinase (Sure Gold)":"")+" có thể ảnh hưởng tác dụng của thuốc — hỏi bác sĩ hoặc dược sĩ trước khi dùng.";
  if(prods.indexOf("canxinano")>=0) add+=" 📌 Uống Canxi Nano sau bữa ăn; cách xa Sắt/Kẽm liều cao ít nhất 2 giờ (tránh cạnh tranh hấp thu).";
  if(prods.indexOf("diabet")>=0) add+=" ⚠️ Nếu khách tiểu đường Typ 1: bắt buộc hỏi bác sĩ về liều dùng & điều chỉnh insulin.";
- if(isChild()){ var young=(S.user.obj==="tre_0_12")||(num("age")!=null&&num("age")<2); if(young) add+=" 👶 Khuyến cáo BẮT BUỘC (trẻ dưới 24 tháng): “Sản phẩm này là thức ăn bổ sung và được ăn thêm cùng với sữa mẹ dùng cho trẻ trên 06 tháng tuổi.” “Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ.”"; }
+ if(isChild()){ var young=(S.user.obj==="tre_0_12")||(num("age")!=null&&num("age")<2); if(young) add+=(S.user.obj==="tre_0_12"?" 👶 Khuyến cáo BẮT BUỘC (trẻ dưới 24 tháng): “Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ.” “Chỉ sử dụng sản phẩm này theo chỉ dẫn của bác sĩ. Pha chế theo đúng hướng dẫn. Cho trẻ ăn bằng cốc, thìa hợp vệ sinh.”":" 👶 Khuyến cáo BẮT BUỘC (trẻ dưới 24 tháng): “Sản phẩm này là thức ăn bổ sung và được ăn thêm cùng với sữa mẹ dùng cho trẻ trên 06 tháng tuổi.” “Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ.”"); /* TỪNG SAI tới 06/12/2026: câu "thức ăn bổ sung… trên 06 tháng" gắn cả cho bé 0–12 tháng dùng Wintop Baby (sữa công thức từ 0 tháng) — sai với bé 0–6 tháng. Nhóm 0–12 dùng câu của SP dinh dưỡng công thức (NĐ 100 Điều 7). */ }
  if(prods.some(function(p){return p!=="colostrum";})) add+=" 📌 Pha xong dùng ngay, dùng hết trong vòng 1 giờ; không dùng lại phần thừa của bữa trước.";
  return b+add; }
 function buildRec(){ var o=S.user.obj,c=S.cls;
@@ -2075,8 +2094,10 @@ function buildRec(){ var o=S.user.obj,c=S.cls;
   return {freeze:true,title:"Mẹ bầu BMI trước thai trên chuẩn — không tư vấn sữa bầu",b:hiMsg,scan:hiMsg,prods:[],warn:"DONG BANG — me bau BMI truoc thai >=25, khong tu van sua bau, chuyen khoa san/dinh duong"}; }
  if(o==="pregnant"&&S.user.hist.indexOf("Tiền sản giật")>=0){ var mp=applyCur(["mama"],"Mẹ bầu có tiền sản giật: có thể dùng Wintop Mama hỗ trợ dinh dưỡng, NHƯNG ⚠️ BẮT BUỘC hướng dẫn khám bác sĩ chuyên khoa sản NGAY (theo dõi huyết áp, đạm niệu). Không tự ý điều chỉnh chế độ ăn/liều lượng."); return {freeze:false,title:"Mẹ bầu tiền sản giật — cần khám sản khoa",b:dynWarn(mp.prods,mp.b),prods:mp.prods}; }
  var severe=c&&(c.label==="Suy dinh dưỡng nặng"||(o==="adult"&&c.val!=null&&c.val<16)||(o==="tre_1_10"&&c.label==="Gầy nặng")); var SEVERE_WARN=" ⚠️ BẮT BUỘC: chỉ số ở mức SUY DINH DƯỠNG NẶNG / BMI rất thấp — hướng dẫn khách đi khám bác sĩ dinh dưỡng/chuyên khoa. Sản phẩm chỉ HỖ TRỢ, không thay thế điều trị y tế.";
- if(o==="tre_0_12"){ var bb0="Trẻ 0–12 tháng: CHỈ dùng Wintop Baby (công thức 0–12 tháng theo nhãn). KHÔNG tư vấn BA/KaoIQ/Colostrum (nhãn ghi từ 1 tuổi trở lên)."+(pretermWeeks()>0?" Trẻ sinh non — tính theo tuổi hiệu chỉnh ≈ "+((correctedMonths()!=null)?correctedMonths().toFixed(0):"?")+" tháng; theo dõi định kỳ với bác sĩ nhi khoa.":"")+(severe?SEVERE_WARN:"")+" Luôn kèm khuyến cáo: Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ."; var cb0=applyCur(["baby"],bb0); return {freeze:false,severe:severe,title:"Khuyến nghị cho trẻ 0–12 tháng",b:cb0.b,prods:cb0.prods}; }
- if(o==="tre_1_10"&&pretermWeeks()>0){ var cm=correctedMonths(); if(cm!=null&&cm<12){ var bbp="Trẻ sinh non — tuổi hiệu chỉnh ≈ "+cm.toFixed(0)+" tháng (< 12 tháng): DÙNG Wintop Baby, CHƯA chuyển BA/KaoIQ dù tuổi thực đã ≥ 1. BẮT BUỘC khám và theo dõi định kỳ với bác sĩ nhi khoa. Luôn kèm khuyến cáo: Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ."; var cbp=applyCur(["baby"],bbp); return {freeze:false,title:"Trẻ sinh non — theo tuổi hiệu chỉnh",b:dynWarn(cbp.prods,cbp.b),prods:cbp.prods}; } }
+ if(o==="tre_0_12"){ var bb0="Trẻ 0–12 tháng: CHỈ dùng Wintop Baby (công thức 0–12 tháng theo nhãn). KHÔNG tư vấn BA/Kao IQ/Colostrum (nhãn ghi từ 1 tuổi trở lên)."+(pretermWeeks()>0?" Trẻ sinh non — tính theo tuổi hiệu chỉnh ≈ "+((correctedMonths()!=null)?correctedMonths().toFixed(0):"?")+" tháng; theo dõi định kỳ với bác sĩ nhi khoa.":"")+(severe?SEVERE_WARN:"")+" 👶 Khuyến cáo BẮT BUỘC (trẻ dưới 24 tháng): “Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ.” “Chỉ sử dụng sản phẩm này theo chỉ dẫn của bác sĩ. Pha chế theo đúng hướng dẫn. Cho trẻ ăn bằng cốc, thìa hợp vệ sinh.”";   /* 👶 = warnBox in ra màn kết quả (câu không có ký hiệu thì KHÔNG hiện) */ /* 06/12/2026: thêm câu bắt buộc của sữa công thức 0–12 tháng (NĐ 100) — trước chỉ có câu sữa mẹ. */ if(severe){ /* 06/12/2026: TuVan_2 mục C (Suy dinh dưỡng nặng) KHÔNG có dòng nào gợi ý sữa cho bé 0–12 tháng — chỉ "BẮT BUỘC khám". TỪNG SAI: gợi ý Baby + nút Lên đơn cạnh câu bắt buộc đi khám. */
+   return {freeze:false,severe:true,title:"Bé cần được bác sĩ khám",b:"Chỉ số của bé ở mức suy dinh dưỡng nặng."+(pretermWeeks()>0?" Trẻ sinh non — tính theo tuổi hiệu chỉnh.":"")+" ⚠️ BẮT BUỘC đi khám bác sĩ nhi khoa / dinh dưỡng NGAY để được chỉ định chế độ ăn phù hợp — không tự chọn sữa cho bé. 👶 Khuyến cáo BẮT BUỘC (trẻ dưới 24 tháng): “Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ.”",prods:[]}; }
+  var cb0=applyCur(["baby"],bb0); return {freeze:false,severe:severe,title:"Khuyến nghị cho trẻ 0–12 tháng",b:cb0.b,prods:cb0.prods}; }
+ if(o==="tre_1_10"&&pretermWeeks()>0){ var cm=correctedMonths(); if(cm!=null&&cm<12){ var bbp="Trẻ sinh non — tuổi hiệu chỉnh ≈ "+cm.toFixed(0)+" tháng (< 12 tháng): DÙNG Wintop Baby, CHƯA chuyển BA/Kao IQ dù tuổi thực đã ≥ 1. BẮT BUỘC khám và theo dõi định kỳ với bác sĩ nhi khoa. Luôn kèm khuyến cáo: Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ."; var cbp=applyCur(["baby"],bbp); return {freeze:false,title:"Trẻ sinh non — theo tuổi hiệu chỉnh",b:dynWarn(cbp.prods,cbp.b),prods:cbp.prods}; } }
  /* Nhóm "Trẻ 1–19 tuổi" theo lứa (childBand, 27/11/2026). Đặt TRƯỚC nhánh nhẹ cân của trẻ (nhánh đó gợi ý BA — nhãn chỉ tới 10 tuổi). */
  var band=childBand();
  /* Câu dưới hiện TRÊN MÀN cho khách xem (Anti rà 27/11: bản đầu viết kiểu ghi chú PG "app CHƯA có…", "KHÔNG tự gợi ý…") — giữ nghĩa, viết cho khách đọc. */
@@ -2094,7 +2115,7 @@ function buildRec(){ var o=S.user.obj,c=S.cls;
  if(o==="adult"){ if(hasDiabetes())map={prods:["diabet"],b:"Khách tiểu đường (không thai kỳ): dòng Isomalt/Fructose GI thấp + Beta-glucan kiểm soát đường huyết, kèm miễn dịch (Lactoferrin)."}; else if(n.indexOf("Ăn kiêng / kiểm soát cân nặng")>=0)map={prods:["diabet"],b:"Người ăn kiêng/kiểm soát cân nặng (không tiểu đường): Wintop Diabet GI thấp, năng lượng kiểm soát mà vẫn đủ vi chất — đây là ngoại lệ được tư vấn Diabet cho người KHÔNG bị tiểu đường."}; else if(n.indexOf("Loãng xương")>=0||S.user.hist.indexOf("Loãng xương")>=0)map={prods:["canxinano"],b:"Bổ sung Canxi nano sinh khả dụng cao + MK7 + D3 cho xương chắc, khớp linh hoạt."}; else if(n.indexOf("Tăng cân / tăng cơ")>=0)map={prods:["gainpro"],b:"Dòng năng lượng cao + glucosamine hỗ trợ khớp để tăng cân, tăng cơ."}; else if(n.indexOf("Phục hồi sau ốm/phẫu thuật")>=0)map={prods:["suregold","gainpro"],b:"Sure Gold (đạm đậu nành dễ hấp thu + FOS cao) phục hồi nhanh; kết hợp Gain Pro khi cần tăng cơ phục hồi."}; else map={prods:["suregold"],b:"Nền dinh dưỡng cân bằng cho người trưởng thành/cao tuổi."}; }
  else if(o==="pregnant"){ var pp=["mama"],pb;
   if(S.user.postpartum){ pb="Mẹ sau sinh / cho con bú: ưu tiên Wintop Mama để phục hồi thể trạng & hỗ trợ chất lượng sữa mẹ (đạm, DHA, canxi, sắt). Tư vấn theo BMI như người trưởng thành. Nên kết hợp tư vấn thêm dinh dưỡng cho bé."; if(n.indexOf("Lợi sữa")>=0)pb+=" Lợi sữa: Mama cung cấp đủ năng lượng, đạm & vi chất — duy trì 3 ly/ngày, uống đủ nước, cho bé bú thường xuyên."; if(n.indexOf("Chuột rút / đau xương khớp")>=0||n.indexOf("Bổ sung Canxi")>=0){pp.push("canxinano");pb+=" Kèm Canxi Nano khi chuột rút/đau xương (bù canxi mất qua sữa mẹ).";} if(n.indexOf("Hay ốm / mệt mỏi")>=0){pp.push("suregold");pb+=" Hay ốm/mệt sau sinh: kết hợp Sure Gold (người ≥18 tuổi) phục hồi thể trạng.";} }
-  else { pb="Dinh dưỡng chuyên biệt cho mẹ: Sắt, Axit Folic, Lysine 600mg, DHA, Canxi + D3. So sánh cân nặng thực tế với khoảng tăng cân chuẩn theo tam cá nguyệt."; if(n.indexOf("Chuột rút / đau xương khớp")>=0||n.indexOf("Bổ sung Canxi")>=0){pb+=" Nhu cầu canxi: Wintop Mama đã có Canxi + D3 + MK7 hấp thu tốt cho mẹ bầu — duy trì 2–3 ly/ngày là đủ, không cần thêm sản phẩm canxi riêng.";} }
+  else { pb="Dinh dưỡng chuyên biệt cho mẹ: Sắt, Axit Folic, Lysine 600mg, DHA, Canxi + D3. So sánh cân nặng thực tế với khoảng tăng cân chuẩn theo tam cá nguyệt."; if(n.indexOf("Chuột rút / đau xương khớp")>=0||n.indexOf("Bổ sung Canxi")>=0){pb+=" Nhu cầu canxi: Wintop Mama đã có Canxi + D3 + MK7 hấp thu tốt cho mẹ bầu — uống đủ 3 ly/ngày theo hướng dẫn trên nhãn là đủ, không cần thêm sản phẩm canxi riêng.";} }
   map={prods:pp,b:pb}; }
  else { var hc=(n.indexOf("Tăng chiều cao")>=0||n.indexOf("Phát triển trí não")>=0), om=n.indexOf("Hay ốm / miễn dịch kém")>=0;
   if(hc)map={prods:["kaoiq","colostrum"],b:"Combo DHA cao + Canxi + D3 + MK7 + Lysine cho chiều cao & trí não, kèm Colostrum Gain tăng đề kháng"+(om?" (trẻ hay ốm — Colostrum càng cần thiết)":"")+"."};
@@ -2137,7 +2158,7 @@ function scanZones(){ var o=S.user.obj,c=S.cls,n=S.needs,z=[];
   ((S.rec&&S.rec.prods)||[]).forEach(function(id){ var r=RZ[id]; if(r&&P(id)) add(r[0],r[1],P(id).name,r[2],r[3]); }); return z.slice(0,4); }
  if(o==="tre_0_12"||(o==="tre_1_10"&&pretermWeeks()>0&&correctedMonths()!=null&&correctedMonths()<12)){ add("Não bộ & thị giác","DHA + ARA + Choline (công thức 0–12 tháng)","Wintop Baby","head","#C9A0FF"); add("Miễn dịch","Lactoferrin + sữa non + 2'-FL HMO","Wintop Baby","chest","#7FB2FF"); add("Xương & tăng trưởng","Canxi + Vitamin D3 + Photpho","Wintop Baby","legs","#7FD0FF"); if(c&&c.status==="low") add("Năng lượng & cân nặng","Theo bảng lượng ăn — khám nhi nếu nhẹ cân","Wintop Baby","whole","#FF8B6E"); return z.slice(0,4); }
  if(c&&c.status==="low"){ if(o==="adult") add("Năng lượng & cơ","Đậm độ cao + đạm phục hồi thể trọng","Wintop Gain Pro","whole","#FF8B6E"); else if(o==="pregnant") add((S.user.postpartum?"Phục hồi sau sinh":"Tăng cân thai kỳ"),"Năng lượng & đạm"+(S.user.postpartum?" phục hồi sau sinh":" cho mẹ gầy"),"Wintop Mama","abdomen","#FF8B6E"); else add("Năng lượng & cân nặng","Đậm độ cao 1.2 kcal/ml — ưu tiên #1","Wintop BA","whole","#FF8B6E"); }
- if(o==="tre_0_12"||o==="tre_1_10"){ if(S.user.deliv==="Sinh mổ") add("Miễn dịch & đường ruột","Sinh mổ — Lactoferrin sữa non + men tiêu hoá cân bằng vi sinh","Wintop Colostrum Gain","chest","#7FB2FF"); if(n.indexOf("Phát triển trí não")>=0||n.indexOf("Tăng chiều cao")>=0){ add("Trí não","DHA cao phát triển não bộ","Wintop KaoIQ","head","#C9A0FF"); add("Xương & chiều cao","Canxi + D3 + MK7 + Lysine","Wintop KaoIQ","legs","#7FD0FF"); } if(n.indexOf("Hay ốm / miễn dịch kém")>=0) add("Đề kháng","Lactoferrin + sữa non + HMO","Wintop Colostrum Gain","chest","#7FB2FF"); if(n.indexOf("Tiêu hóa kém")>=0||c&&c.status==="low") add("Tiêu hóa & hấp thu","5 enzyme + FOS + HMO","Wintop BA","abdomen","#5BE0C4"); }
+ if(o==="tre_0_12"||o==="tre_1_10"){ if(S.user.deliv==="Sinh mổ") add("Miễn dịch & đường ruột",o==="tre_0_12"?"Sinh mổ — sữa non, Lactoferrin, 2'-FL HMO hỗ trợ hệ vi sinh đường ruột":"Sinh mổ — sữa non, 2'-FL HMO, FOS/Inulin hỗ trợ hệ vi sinh đường ruột",o==="tre_0_12"?"Wintop Baby":"Wintop Colostrum Gain","chest","#7FB2FF"); /* TỪNG SAI 06/12: gợi ý Colostrum Gain (từ 1 tuổi) cho bé 0–12 tháng, kèm Lactoferrin + men tiêu hoá mà Colostrum Gain KHÔNG có (HSCB 2004/ISOPHARMA/2023) */ if(n.indexOf("Phát triển trí não")>=0||n.indexOf("Tăng chiều cao")>=0){ add("Trí não","DHA cao phát triển não bộ","Wintop Kao IQ","head","#C9A0FF"); add("Xương & chiều cao","Canxi + D3 + MK7 + Lysine","Wintop Kao IQ","legs","#7FD0FF"); } if(n.indexOf("Hay ốm / miễn dịch kém")>=0) add("Đề kháng","Sữa non + 2'-FL HMO + Kẽm, Selen","Wintop Colostrum Gain","chest","#7FB2FF"); if(n.indexOf("Tiêu hóa kém")>=0||c&&c.status==="low") add("Tiêu hóa & hấp thu","5 enzyme + FOS + HMO","Wintop BA","abdomen","#5BE0C4"); }
  else if(o==="adult"){ if(n.indexOf("Loãng xương")>=0) add("Xương & khớp","Canxi Nano + MK7 + D3","Wintop Canxi Nano","legs","#7FD0FF"); if(n.indexOf("Tiểu đường")>=0) add("Chuyển hóa đường","Isomalt GI thấp + Beta-glucan","Wintop Diabet","abdomen","#5BE0C4"); if(n.indexOf("Tim mạch")>=0) add("Tim mạch","MUFA + MK7 bảo vệ mạch máu","Wintop Gain Pro","chest","#7FB2FF"); if(n.indexOf("Phục hồi sau ốm/phẫu thuật")>=0) add("Phục hồi","Đạm đậu nành dễ hấp thu + FOS","Wintop Sure Gold","chest","#7FB2FF"); }
  else if(o==="pregnant"){ if(S.user.postpartum){ add("Sau sinh khoẻ mạnh","Phục hồi & lợi sữa · Canxi + Sắt + DHA","Wintop Mama","abdomen","#C9A0FF"); } else { add("Thai kỳ khoẻ mạnh","Sắt + Axit Folic + DHA + Canxi","Wintop Mama","abdomen","#C9A0FF"); } }
  if(S.rec&&S.rec.prods&&S.rec.prods.length){ var recSet={}; S.rec.prods.forEach(function(id){ var pp=P(id); if(pp)recSet[pp.name]=1; }); var zf=z.filter(function(zz){ return recSet[zz.prod]; }); if(zf.length) z=zf; }
@@ -2388,12 +2409,14 @@ function stockAdviceCard(r){ var prods=(r&&r.prods)||[]; if(!prods.length)return
 function step4(){ if(S.scanState==='scanning') return stepBar()+scanLoader(); var c=S.cls,r=S.rec,nm=esc(S.user.name||S.buyer.name||"Quý khách"),stcol=c&&(c.status==="low"?"warm":c.status==="high"?"gold":c.status==="pregnant"?"pri":"health");
  // Uu tien SP CON HANG len dau (tranh tu van xong moi biet het hang); SP het hang xuong cuoi
  if(r&&r.prods&&r.prods.length){ r.prods=r.prods.slice().sort(function(a,b){ var la=stockLevel(a),lb=stockLevel(b); var oa=(la!=null&&la<=0)?1:0,ob=(lb!=null&&lb<=0)?1:0; return oa-ob; }); }
- var prodCards=(r.prods||[]).map(function(id,i){ var p=P(id),x=EXTRA[id]||{price:0,dose:"—",pm:1}; var why=(p.claims&&p.claims.length)?p.claims.slice(0,2):[];
+ /* Màn kết quả là màn KHÁCH nhìn: SP dưới 24 tháng (GUEST_HIDE — Baby, Kao IQ) KHÔNG hiện ảnh lon, khẩu hiệu, chip công dụng, nhãn
+    "phù hợp với bạn" (NĐ 100). TỪNG SAI tới 06/12/2026: Trình khách đã ẩn 2 SP này nhưng màn kết quả vẫn hiện đủ. */
+ var prodCards=(r.prods||[]).map(function(id,i){ var p=P(id),x=EXTRA[id]||{price:0,dose:"—",pm:1}, u24=GUEST_HIDE.indexOf(id)>=0; var why=(!u24&&p.claims&&p.claims.length)?p.claims.slice(0,2):[];
   var chips=why.length?'<div style="padding:2px 14px 6px;display:flex;flex-wrap:wrap;gap:6px">'+why.map(function(w){return '<span style="font-size:11px;background:var(--health-soft);color:#0b6e4d;padding:3px 10px;border-radius:999px;font-weight:600">✓ '+esc(w.length>30?w.slice(0,30)+"…":w)+'</span>';}).join("")+'</div>':"";
   return '<div class="card" style="padding:0;overflow:hidden;border-color:#DCE7FF;box-shadow:var(--she);margin-bottom:12px">'+
-   (i===0?'<div style="background:linear-gradient(135deg,#EAF1FF,#DCE9FF);padding:6px 14px;font-size:11px;font-weight:700;color:var(--pri);letter-spacing:.3px">★ SẢN PHẨM PHÙ HỢP VỚI BẠN</div>':"")+
+   (i===0?'<div style="background:linear-gradient(135deg,#EAF1FF,#DCE9FF);padding:6px 14px;font-size:11px;font-weight:700;color:var(--pri);letter-spacing:.3px">'+(u24?'SẢN PHẨM THEO ĐỘ TUỔI':'★ SẢN PHẨM PHÙ HỢP VỚI BẠN')+'</div>':"")+
    (stockBadge(id,true)?'<div style="padding:8px 14px 0">'+stockBadge(id,true)+'</div>':"")+
-   '<div style="display:flex;gap:13px;padding:14px"><div style="width:80px;height:80px;border-radius:14px;flex-shrink:0;border:1px solid var(--line);overflow:hidden;position:relative;background:#fff"><div style="position:absolute;inset:0;background:url('+pimg(id)+') center/cover"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%, rgba(255,255,255,0) 34%, rgba(255,255,255,.92) 80%)"></div></div><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="pill" style="background:var(--pri-soft);color:var(--pri);font-size:10px">'+(i===0?"Ưu tiên 1":"Kết hợp")+'</span>'+stockBadge(id)+'</div><div style="font-weight:700;font-family:var(--fh);font-size:15.5px;margin-top:5px">'+esc(p.name)+'</div><div class="muted" style="font-size:12px;margin-top:2px;line-height:1.4">'+esc(p.tag)+'</div></div></div>'+
+   '<div style="display:flex;gap:13px;padding:14px"><div style="width:80px;height:80px;border-radius:14px;flex-shrink:0;border:1px solid var(--line);overflow:hidden;position:relative;background:#fff">'+(u24?'<div data-u24img="1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--pri)">'+ic("info",30)+'</div>':'<div style="position:absolute;inset:0;background:url('+pimg(id)+') center/cover"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%, rgba(255,255,255,0) 34%, rgba(255,255,255,.92) 80%)"></div>')+'</div><div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="pill" style="background:var(--pri-soft);color:var(--pri);font-size:10px">'+(i===0?"Ưu tiên 1":"Kết hợp")+'</span>'+stockBadge(id)+'</div><div style="font-weight:700;font-family:var(--fh);font-size:15.5px;margin-top:5px">'+esc(p.name)+'</div><div class="muted" style="font-size:12px;margin-top:2px;line-height:1.4">'+(u24?'Dành cho '+esc(id==="baby"?"trẻ 0–12 tháng":"trẻ 1–10 tuổi")+'. '+ASST_SME:esc(p.tag))+'</div></div></div>'+
    chips+
    (i===0?('<div class="qclose"><div class="c"><div class="l">Liều/ngày</div><div class="n">'+x.dose+'</div></div><div class="sep"></div><div class="c"><div class="l">Dùng/tháng</div><div class="n">≈ '+x.pm+' '+unit(id)+'</div></div></div>'):"")+
    '<div style="display:flex;gap:9px;padding:12px 14px"><button class="btn sec" style="flex:1;font-size:13px;padding:11px" onclick="tabTo(\'sanpham\');S.openProd=\''+id+'\';render()">'+ic("info",16)+'Chi tiết</button><button class="btn" style="flex:1;font-size:13px;padding:11px" onclick="orderProduct(\''+id+'\')">'+ic("cart",16)+'Lên đơn</button></div></div>'; }).join("");
@@ -2710,17 +2733,7 @@ function renderLevel(){ var Q=S.quiz;
 }
 
 /* ===== TAB 5: ƯU ĐÃI ===== */
-function renderPromo(){ var y=S.promoYear,pr=PROMO[y]; return '<h2>Chương trình ưu đãi ✨</h2><div class="chips" style="margin-bottom:11px">'+["2025","2026"].map(function(yr){return '<div class="chip '+(y===yr?"on":"")+'" onclick="S.promoYear=\''+yr+'\';render()">Năm '+yr+(yr==="2026"?" · hiện tại":"")+'</div>';}).join("")+'</div><div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(135deg,#F59E0B,#B45309);padding:26px 16px;text-align:center;color:#fff"><div style="font-size:30px">🏅</div><div style="font-weight:700;font-family:var(--fh);font-size:17px;margin-top:6px">'+esc(pr.name.toUpperCase())+'</div></div><div style="padding:14px"><div class="facts"><b>Thời gian:</b> '+esc(pr.time)+'</div><div class="facts" style="margin-top:8px;background:var(--pri-soft);border-radius:12px;padding:11px">'+ic("info",15)+' '+esc(pr.rule)+'</div></div></div>'+
- '<div class="card"><div class="sec-title" style="margin-top:0"><span class="ico" style="background:var(--gold-soft);color:var(--gold)">'+ic("trophy",16)+'</span>Cơ cấu giải thưởng</div><table class="ntable">'+PRIZES.map(function(z){return '<tr><td>'+esc(z.n)+'</td><td class="v" style="color:var(--warm)">'+esc(z.v)+'</td><td class="u">'+esc(z.c)+'</td></tr>';}).join("")+'</table></div>'+
- '<div class="sec-title" style="margin-left:2px"><span class="ico" style="background:var(--gold-soft);color:var(--gold)">'+ic("star",16)+'</span>Khách hàng đã trúng giải</div>'+pr.winners.map(function(w){return '<div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FDE68A,#F59E0B);display:flex;align-items:center;justify-content:center;color:#fff">'+ic("trophy",22)+'</div><div><div style="font-weight:600;font-family:var(--fh)">'+esc(w.n)+'</div><div class="facts" style="color:var(--warm)">'+esc(w.g)+'</div><div class="muted">'+esc(w.s)+'</div></div></div>';}).join(""); }
-
-/* ===== TAB 6: THIỆN NGUYỆN ===== */
-function renderCSR(){ return '<div class="card" style="background:linear-gradient(135deg,#DCF3E8,#BBF0D6);border:none"><div style="font-weight:700;font-family:var(--fh);color:#0b5e44">Wintop — Tình yêu với cộng đồng</div><div style="font-size:12.5px;color:#0b5e44;margin-top:4px">Cùng ISOPHARMA chăm sóc mầm non đất nước — mỗi sản phẩm bán ra là một hành động yêu thương.</div></div><div class="grid2">'+CSR.map(function(c){return '<div class="card" style="margin-bottom:0;padding:0;overflow:hidden"><div style="height:78px;background:linear-gradient(135deg,#A8E6CF,#10B981);display:flex;align-items:center;justify-content:center;font-size:34px">'+c.e+'</div><div style="padding:11px"><div style="font-weight:600;font-family:var(--fh);font-size:12.5px;line-height:1.4">'+esc(c.t)+'</div><div class="muted" style="font-size:11px;margin-top:4px">'+esc(c.d)+'</div></div></div>';}).join("")+'</div>'; }
-
-/* ===== CAROUSEL + XẾP HẠNG ===== */
-function hProducts(){ return '<div class="hscroll">'+PRODUCTS.slice(0,6).map(function(p){return '<div class="hcard" onclick="S.openProd=\''+p.id+'\';setTab(\'sanpham\')"><div class="hcard-img" style="background:'+p.grad+'">'+esc(p.name.replace("Wintop ",""))+'</div><div class="hcard-t">'+esc(p.name)+'</div><div class="faint">'+esc(p.tag.length>34?p.tag.slice(0,34)+"…":p.tag)+'</div></div>';}).join("")+'</div>'; }
-function hNews(){ var items=[{t:"Mua Wintop Ngay 2026",d:"Trúng quà 100%",g:"linear-gradient(135deg,#F59E0B,#B45309)",tab:"km"},{t:"Tài trợ phẫu thuật tim",d:"Wintop vì cộng đồng",g:"linear-gradient(135deg,#34D0B4,#0F9A6A)",tab:"tn"},{t:"Cào thẻ trúng vàng",d:"0,5 chỉ vàng",g:"linear-gradient(135deg,#FFD36E,#E68A2E)",tab:"km"}]; return '<div class="hscroll">'+items.map(function(x){return '<div class="hcard" onclick="setTab(\''+x.tab+'\')"><div class="hcard-img" style="background:'+x.g+'">'+esc(x.t)+'</div><div class="faint" style="padding:8px 10px">'+esc(x.d)+'</div></div>';}).join("")+'</div>'; }
-function rankTeaser(){ var ct=counters(); var me=ct.total||0; var bd=LEADER.map(function(x){return {s:x.me?me:x.s,me:!!x.me};}); bd.sort(function(a,b){return b.s-a.s;}); var rk=1; for(var i=0;i<bd.length;i++){ if(bd[i].me){rk=i+1;break;} } return '<div class="rank-teaser" onclick="goRank()"><div class="rt-ic">'+ic("rank",24)+'</div><div style="flex:1"><div style="font-weight:700;font-family:var(--fh);font-size:15px">Bảng xếp hạng tư vấn viên</div><div style="font-size:12px;opacity:.9">Bạn đang hạng '+rk+' tháng này · '+me+' khách</div></div>'+ic("arrow",20)+'</div>'; }
+/* 06/12/2026: gỡ bản CŨ của renderPromo / renderCSR / hProducts / hNews / rankTeaser / renderHome (bị bản sau ghi đè, không chạy) — trong đó có tên người trúng giải, "tài trợ phẫu thuật tim" KHÔNG có nguồn. Bản đang chạy ở khối "TRANG CHỦ MỚI". */
 var RLEVELS=[{n:"Tập sự",m:0,g:"linear-gradient(135deg,#B0B7C3,#7C8B9B)"},{n:"Nhân viên",m:20,g:"linear-gradient(135deg,#7EE8C8,#0F9A6A)"},{n:"Tư vấn viên",m:50,g:"linear-gradient(135deg,#7FB2FF,#1D4ED8)"},{n:"Chuyên gia",m:90,g:"linear-gradient(135deg,#C9B6FF,#7C5CE0)"},{n:"Đại sứ",m:150,g:"linear-gradient(135deg,#FFD36E,#F59E0B)"}];
 var LEADER=[{n:"Bạn",s:96,me:true}];   /* 13/10/2026: gỡ 4 đồng nghiệp GIẢ (tên + điểm bịa) — bảng xếp hạng chỉ có số thật của chính PG khi chưa có dữ liệu máy chủ */
 function renderProfile(){ var ct=counters(); var me=ct.total||0; var lvi=0; for(var i=0;i<RLEVELS.length;i++){ if(me>=RLEVELS[i].m) lvi=i; } var lv=RLEVELS[lvi], nx=RLEVELS[lvi+1]; var pend=(typeof pendingOrders==="function")?pendingOrders().length:0;
@@ -2756,17 +2769,6 @@ function renderRank(){ var ct=counters(); var me=ct.total||0; var lvi=0; for(var
 }
 
 /* ===== TRANG CHỦ ===== */
-function clay(g,grad){ return '<div style="width:60px;height:60px;border-radius:20px;color:#fff;background:'+grad+';position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(20,60,140,.30),inset 0 -3px 6px rgba(0,0,0,.12)"><span style="position:absolute;left:8px;right:8px;top:6px;height:42%;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))"></span><span style="position:relative;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))">'+ic(g,28)+'</span></div>'; }
-function featIcon(g,grad){ return '<div style="position:absolute;right:10px;bottom:8px;width:60px;height:60px;border-radius:18px;color:#fff;background:'+grad+';display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(29,78,216,.34),inset 0 -3px 6px rgba(0,0,0,.12)"><span style="position:absolute;left:8px;right:8px;top:6px;height:42%;border-radius:13px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))"></span><span style="position:relative;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))">'+ic(g,28)+'</span></div>'; }
-function svc(g,grad,label,tab){ return '<div class="svc" onclick="setTab(\''+tab+'\')">'+clay(g,grad)+'<div class="svc-l">'+label+'</div></div>'; }
-function renderHome(){ var hr=new Date().getHours(); var greet=hr<11?"Chào buổi sáng":hr<14?"Chào buổi trưa":hr<18?"Chào buổi chiều":"Chào buổi tối";
- return '<div class="home-greet"><div class="home-av">'+curMascot()+'</div><div style="flex:1"><div class="muted">'+greet+' 👋</div><div style="font-size:16px;font-weight:600;font-family:var(--fh)">Tư vấn viên Wintop</div></div>'+topActions(false)+'</div>'+
- '<div class="start-cta" onclick="newConsult()"><span style="width:38px;height:38px;border-radius:13px;color:#fff;background:linear-gradient(135deg,#34D0B4,#0F9A6A);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(15,154,106,.3)">'+ic("stetho",20)+'</span><div style="flex:1"><div style="font-weight:600;font-size:15px">Bắt đầu tư vấn khách</div><div class="faint">Đo chỉ số · gợi ý sản phẩm trong 3 phút</div></div>'+ic("arrow",20)+'</div>'+
- '<div class="feat-row"><div class="feat" style="background:linear-gradient(150deg,#DCF3E8,#A7E8CF)" onclick="setTab(\'sanpham\')"><div class="feat-t" style="color:#0B5E44">Tra cứu<br>sản phẩm</div>'+featIcon("cup","linear-gradient(135deg,#3FA9F5,#1D4ED8)")+'</div><div class="feat" style="background:linear-gradient(150deg,#FFE9D6,#FFC79E)" onclick="setTab(\'hoidap\')"><div class="feat-t" style="color:#9A4A12">Hỏi-Đáp<br>nhanh</div>'+featIcon("search","linear-gradient(135deg,#7FB2FF,#3B6FE0)")+'</div></div>'+
- '<div class="row-head"><span>Dịch vụ khác</span></div><div class="svc-grid">'+svc("school","linear-gradient(135deg,#C9B6FF,#7C5CE0)","Quiz","quiz")+svc("gift","linear-gradient(135deg,#FFD36E,#F59E0B)","Ưu đãi","km")+svc("heart","linear-gradient(135deg,#7EE8C8,#0F9A6A)","Thiện nguyện","tn")+svc("cup","linear-gradient(135deg,#9FD0FF,#2E86C1)","Sản phẩm","sanpham")+svc("star","linear-gradient(135deg,#FFB7C5,#E0533D)","Cảm nhận","feedback")+svc("info","linear-gradient(135deg,#A0E7E5,#3FA9F5)","Tài liệu","docs")+'</div>'+
- '<button class="btn sec" style="margin:2px 0 12px;border-color:#CBD9F5" onclick="openPresent()">'+ic('star',17)+'Chế độ trình khách 🖥️ — giới thiệu Wintop</button>'+
- '<div class="row-head"><span>Sản phẩm nổi bật</span><span style="font-size:12px;color:var(--pri);cursor:pointer" onclick="setTab(\'sanpham\')">Xem tất cả</span></div>'+hProducts()+'<div class="row-head"><span>Ưu đãi & Câu chuyện</span></div>'+hNews()+rankTeaser()+'<div class="day-card"><span class="day-ic">'+ic("spark",18)+'</span><div style="flex:1;font-size:12.5px;color:#334155">Mẹo: chọn đúng <b>giai đoạn chỉ số (Z-score/BMI)</b> để gợi ý sản phẩm chuẩn nhất cho khách.</div></div>';
-}
 
 /* ===== SPLASH + DRAWER + ANIMATION ===== */
 function startSplash(){ var d=new Date(); var hh=("0"+d.getHours()).slice(-2), mm=("0"+d.getMinutes()).slice(-2); var c=el("spclock"); if(c)c.textContent=hh+":"+mm; var wd=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"][d.getDay()]; var dt=el("spdate"); if(dt)dt.textContent=wd+", "+d.getDate()+" tháng "+(d.getMonth()+1)+", "+d.getFullYear(); var lg=el("splash"); if(lg)lg.querySelector(".sp-logo").innerHTML=curMascot(); setTimeout(function(){ var sp=el("splash"); if(sp)sp.classList.add("hide"); setTimeout(function(){ if(sp)sp.style.display="none"; },600); }, 3800); }
@@ -2840,7 +2842,7 @@ function renderOvl(){ var o=el("ovl");
 }
 
 /* ===== TRỢ LÝ LINH VẬT ===== */
-var TIPS=["Nhớ đo Z-score/BMI trước khi gợi ý sản phẩm nhé!","Giai đoạn 'Nhận biết' đừng bán vội — kể chuyện, khơi gợi trước.","Khách hay ốm vặt → ưu tiên Colostrum Gain (Lactoferrin).","Mẹ bầu nghi tiểu đường → ngưng tư vấn, mời đi khám bác sĩ.","Chốt nhanh: cho khách xem số lon/tháng + thành tiền.","Trẻ nhẹ cân là ưu tiên số 1 — dùng dòng đậm độ cao Wintop BA."];
+var TIPS=["Nhớ đo Z-score/BMI trước khi gợi ý sản phẩm nhé!","Giai đoạn 'Nhận biết' đừng bán vội — kể chuyện, khơi gợi trước.","Khách hay ốm vặt → gợi ý Colostrum Gain (sữa non, Kẽm, Selen).","Mẹ bầu nghi tiểu đường → ngưng tư vấn, mời đi khám bác sĩ.","Chốt nhanh: cho khách xem số lon dùng trong 1 tháng (app không báo giá — giá theo NPP).","Trẻ nhẹ cân là ưu tiên số 1 — dùng dòng đậm độ cao Wintop BA."];
 var asstOpen=false, asstLog=(function(){ try{ var a=lsGet('wt_asst_v1',[]); return Array.isArray(a)?a.slice(-40):[]; }catch(e){ return []; } })();
 function saveAsst(){ try{ lsSet('wt_asst_v1', asstLog.slice(-40)); }catch(e){} }
 /* ===== HỒ SƠ KHÁCH ĐANG TƯ VẤN (bộ nhớ BỀN qua cả phiên) =====
@@ -2933,22 +2935,41 @@ function buildAsstContext(){ var ctx={ pg:(S.acc&&S.acc.name)||'', tab:S.tab, np
   return ctx; }
 function asstSend(t){ t=(t||'').trim(); if(!t)return; asstLog.push({r:'u',t:t}); asstExtract(t); asstAppend('u',t); renderHoBar();
   var inp=el('asstin'); if(inp) inp.value='';
-  var canAI = navigator.onLine && typeof WINTOP_API!=='undefined' && typeof wtHeaders==='function';
+  /* Hỏi giá -> trả lời NGAY trên máy, KHÔNG gửi máy chủ. TỪNG SAI 06/12/2026 (hỏi thật api.wintop.vn): AI máy chủ đáp "gửi ảnh
+     giá mình soạn câu báo giá" — app dùng câu máy chủ ĐÈ câu sẵn nên chặn giá ở asstAnswer (62772f3) chỉ chạy khi máy chủ lỗi. */
+  var canAI = navigator.onLine && typeof WINTOP_API!=='undefined' && typeof wtHeaders==='function' && !asksPrice(deburr(t));
+  var fbNote=function(a){ return '⚡ Trả lời nhanh trên máy — chưa kết nối được trợ lý AI.\n\n'+a; };
   if(canAI){
     var typ=asstTyping(); var done=false;
-    var to=setTimeout(function(){ if(done)return; done=true; if(typ&&typ.parentNode)typ.parentNode.removeChild(typ); var a=asstAnswer(t); asstLog.push({r:'a',t:a}); asstAppend('a',a,true); }, 30000);
+    var to=setTimeout(function(){ if(done)return; done=true; if(typ&&typ.parentNode)typ.parentNode.removeChild(typ); var g=asstGuard(t,fbNote(asstAnswer(t)),null); asstLog.push({r:'a',t:g.ans}); asstAppend('a',g.ans,true); }, 30000);
     fetch(WINTOP_API+'/assistant',{method:'POST',headers:wtHeaders(true),body:JSON.stringify({question:t,context:buildAsstContext(),role:(wtTenant()?'npp':'pg')})})
      .then(function(r){ return r.ok?r.json():Promise.reject(new Error('http')); })
      .then(function(d){ if(done)return; done=true; clearTimeout(to); if(typ&&typ.parentNode)typ.parentNode.removeChild(typ);
-        var ans=(d&&d.ok&&d.answer)?d.answer:asstAnswer(t); var sp=(d&&d.ok&&d.products)?d.products:null; asstLog.push({r:'a',t:ans,sp:sp}); asstAppend('a',ans,true,sp); var l=el('asstlog'); if(l)l.scrollTop=l.scrollHeight; })
+        var ok=!!(d&&d.ok&&d.answer); var g=asstGuard(t, ok?d.answer:fbNote(asstAnswer(t)), ok&&d.products?d.products:null); asstLog.push({r:'a',t:g.ans,sp:g.sp}); asstAppend('a',g.ans,true,g.sp); var l=el('asstlog'); if(l)l.scrollTop=l.scrollHeight; })
      .catch(function(){ if(done)return; done=true; clearTimeout(to); if(typ&&typ.parentNode)typ.parentNode.removeChild(typ);
-        var a=asstAnswer(t); asstLog.push({r:'a',t:a}); asstAppend('a',a,true); var l=el('asstlog'); if(l)l.scrollTop=l.scrollHeight; });
-  } else { var ans=asstAnswer(t); asstLog.push({r:'a',t:ans}); asstReply(ans); }
+        var g=asstGuard(t,fbNote(asstAnswer(t)),null); asstLog.push({r:'a',t:g.ans}); asstAppend('a',g.ans,true); var l=el('asstlog'); if(l)l.scrollTop=l.scrollHeight; });
+  } else { var g0=asstGuard(t,asstAnswer(t),null); asstLog.push({r:'a',t:g0.ans}); asstReply(g0.ans); }
   if(inp) inp.focus();
 }
 function asstProd(dq){ var f=null; PRODUCTS.forEach(function(x){ if(f)return; var key=deburr(x.name.replace(/[Ww]intop/,'')).trim(); if(key && dq.indexOf(key)>=0) f=x; }); if(!f){ PRODUCTS.forEach(function(x){ if(f)return; if(deburr(x.name+' '+x.tag+' '+x.audience+' '+(x.claims||[]).join(' ')).indexOf(dq)>=0) f=x; }); } return f; }
 /* Câu có hỏi GIÁ không (chữ đã bỏ dấu). Đọc theo TỪNG CHỮ: "gia" đứng riêng là hỏi giá, trừ từ ghép khác nghĩa (gia đình, giá trị, tham gia,
    đánh giá, gia vị, gia tăng…). TỪNG SAI (phép thử 06/12): luật cụm cố định bỏ lọt "giá BA bao nhiêu". */
+/* CHỐT NĐ 100 cho MỌI câu Trợ lý (AI máy chủ lẫn câu sẵn): câu hỏi / câu trả lời chạm trẻ dưới 24 tháng, Wintop Baby, Kao IQ
+   -> câu trả lời phải kèm nguyên văn khuyến cáo sữa mẹ, KHÔNG bật thẻ mua Baby / Kao IQ; bé dưới 6 tháng -> khuyến khích bú mẹ hoàn
+   toàn. TỪNG SAI 06/12/2026 (hỏi thật): "bé 4 tháng uống Wintop Baby được không" -> AI "Có nhé mẹ… lựa chọn phù hợp" + thẻ mua,
+   không câu sữa mẹ. Máy chủ cũng được vá; chốt ở đây để app không phụ thuộc máy chủ đã cập nhật hay chưa (lệch bản 5.3). */
+var ASST_SME="Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ.";
+/* Tháng tuổi CHỈ tính khi đi với "bé/con/trẻ/cháu" hoặc "N tháng tuổi" — "mẹ bầu 3 tháng", "6 tháng đầu sau sinh" là của MẸ. */
+function asstKidMo(d){ var re=/(?:(?:^|[^a-z])(?:be|con|tre|chau)[^0-9]{0,15}(\d{1,2}) ?thang|(?:^|[^0-9])(\d{1,2}) ?thang tuoi)/g, m, r=null;
+ while((m=re.exec(d))){ var v=+(m[1]||m[2]); if(r==null||v<r) r=v; } return r; }
+function asstU24(d){ var mo=asstKidMo(d); return /(^|[^a-z])(baby|kao ?iq)([^a-z]|$)/.test(d)||(mo!=null&&mo<24)||/(so sinh|duoi 24 thang|duoi 2 tuoi|duoi 12 thang)/.test(d); }
+function asstGuard(q,ans,sp){ var dq=deburr(q), da=deburr(ans);
+ if(asstU24(dq)||asstU24(da)){
+  if(da.indexOf(deburr(ASST_SME))<0) ans=String(ans).replace(/\s+$/,"")+"\n\n"+ASST_SME;
+  var mo=asstKidMo(dq); if(mo!=null&&mo<6&&deburr(ans).indexOf("bu me hoan toan")<0) ans+="\nTrẻ dưới 6 tháng nên được bú mẹ hoàn toàn; nếu cần dùng thêm sữa công thức, mẹ hỏi ý kiến bác sĩ.";
+  if(sp) sp=sp.filter(function(x){ return x!=="baby"&&x!=="kaoiq"; });
+ }
+ return {ans:ans, sp:sp}; }
 function asksPrice(d){ var w=d.split(/[^a-z0-9]+/), s=" "+w.join(" ")+" "; /* so CỤM theo chữ nguyên: "thoi gian" từng khớp "hoi gia" */
  if(/ (bao nhieu tien|bang gia|bao gia|hoi gia) /.test(s)) return true;
  for(var i=0;i<w.length;i++){ if(w[i]!=="gia") continue; if(/^(tham|quoc|danh|chuyen|dai|sang|tac)$/.test(w[i-1]||"")) continue;
@@ -3026,7 +3047,7 @@ function presRender(){ var o=el('ovl'); if(!o)return;
  o.innerHTML='<div style="position:fixed;inset:0;z-index:9998;background:linear-gradient(160deg,var(--pri-dark),var(--pri));display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:10px;padding:14px 14px 8px"><div style="flex:1;color:#fff;font-weight:800;font-family:var(--fh);font-size:16px">Wintop · Dinh dưỡng cho cả nhà</div><button onclick="closeOvl()" style="background:rgba(255,255,255,.95);border:none;color:#10357A;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.2)">✕ Thoát</button></div><div style="display:flex;gap:4px;background:rgba(255,255,255,.15);margin:0 12px;border-radius:12px;padding:4px">'+nav+'</div><div style="flex:1;overflow:auto;padding:14px">'+body+'</div></div>';
 }
 /* Phong to anh trong Trinh khach: lop phu RIENG (khong dung chung #ovl voi present -> khong pha man present). */
-function presImgZoom(src){ var d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-out'; d.innerHTML='<img src="'+src+'" alt="" style="max-width:96vw;max-height:92vh;border-radius:12px;display:block">'; d.onclick=function(){ d.parentNode&&d.parentNode.removeChild(d); }; document.body.appendChild(d); }
+function presImgZoom(src){ var old=document.getElementById('presZoom'); if(old&&old.parentNode) old.parentNode.removeChild(old); var d=document.createElement('div'); d.id='presZoom'; d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:18px;cursor:zoom-out'; d.innerHTML='<img src="'+src+'" alt="" style="max-width:96vw;max-height:92vh;border-radius:12px;display:block">'; d.onclick=function(){ d.parentNode&&d.parentNode.removeChild(d); }; document.body.appendChild(d); }
 /* Chi tiet 1 san pham trong Trinh khach (khach xem) — guest-safe: cong dung/thanh phan/cach dung; KHONG hien phan noi bo (chot sale/QR/so sanh). SP duoi 24 thang (GUEST_HIDE) khong vao day. */
 function presProd(id){ var p=PRODUCTS.filter(function(x){return x.id===id;})[0]; var o=el('ovl'); if(!p||!o||GUEST_HIDE.indexOf(id)>=0){ presGo('sanpham'); return; }
   var sec=function(t,b){ return '<div style="background:#fff;border-radius:14px;padding:12px 13px;margin-bottom:10px"><div style="font-weight:800;font-size:13.5px;color:#10357A;margin-bottom:6px">'+t+'</div>'+b+'</div>'; };
@@ -3044,7 +3065,7 @@ function presProd(id){ var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
     +(p.ingr?sec('Thành phần nguyên liệu','<div style="font-size:12.5px;color:#475569;line-height:1.6">'+esc(p.ingr)+'</div>'):'')
     +(p.usage?sec('Cách dùng','<div style="font-size:13px;color:#334155;white-space:pre-line">'+esc(p.usage)+'</div>'):'')
     +(p.gold?'<div style="background:linear-gradient(135deg,#FFF6E0,#FFE9BF);border-radius:14px;padding:12px 13px;margin-bottom:10px;font-size:13px;color:#7a5a16"><b>★ Điểm vàng:</b> '+esc(p.gold)+'</div>':'')
-    +'<div style="display:flex;gap:8px;margin:14px 0 6px"><button onclick="closeOvl();newConsult()" style="flex:1;background:#0F9A6A;color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer">Tư vấn cho khách</button><button onclick="closeOvl();cartAdd(\''+p.id+'\',1);setTab(\'makeorder\')" style="flex:1;background:#fff;color:#C2691A;border:2px solid #F3D9B0;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer">Lên đơn</button></div>'
+    +'<div style="display:flex;gap:8px;margin:14px 0 6px"><button onclick="closeOvl();newConsult()" style="flex:1;background:#0F9A6A;color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer">Tư vấn cho khách</button></div>'
     +'<div style="font-size:11px;color:rgba(255,255,255,.72);line-height:1.5;text-align:center;margin-top:10px">'+esc(sme)+'</div>';
   o.innerHTML='<div style="position:fixed;inset:0;z-index:9998;background:linear-gradient(160deg,var(--pri-dark),var(--pri));display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:10px;padding:14px 14px 8px"><div style="flex:1;color:#fff;font-weight:800;font-family:var(--fh);font-size:16px">Wintop · Sản phẩm</div><button onclick="closeOvl()" style="background:rgba(255,255,255,.95);border:none;color:#10357A;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.2)">✕ Thoát</button></div><div style="flex:1;overflow:auto;padding:14px">'+body+'</div></div>';
 }
@@ -3393,10 +3414,11 @@ function sessStatusLine(){
  return s.join(" · ");
 }
 function finishConsult(){
- if(S._saved) return; S._saved=true;
+ if(S._saved){ resaveConsult(); return; }
+ S._saved=true; S._rev=0;
  bumpConsult(S.rec);
- logConsult();
- var _ss=buildSession(); S.curSessionId=_ss.sid;
+ var _ss=buildSession(); S.curSessionId=_ss.sid; S._savedSig=consultSig(_ss); S._savedDT={date:_ss.date,time:_ss.time};
+ logConsult(_ss.sid);
  /* Bản có tên/SĐT chỉ lưu trên máy khi khách ĐỒNG Ý. Khách không đồng ý: chỉ gửi bản không định danh (xem buildSession). */
  if(_ss.consent){ saveSessionEnc(_ss).catch(function(e){ console.warn("Lưu phiên lỗi:",e); toast("Không lưu được phiên trên máy này: "+((e&&e.message)||"lỗi")+"."); }); }
  queueSession(_ss); flushSessions(true); clearDraft();   /* phiên đã chốt -> bỏ nháp đang dở (saveDraft đã chặn bởi _saved) */
@@ -3405,10 +3427,37 @@ function finishConsult(){
  if(_ss.consent){ var _kid=null; try{ _kid=consultToGrowth(_ss); }catch(e){ console.warn("Gắn số đo vào biểu đồ lỗi:",e); toast("Chưa gắn được số đo vào biểu đồ của bé."); }
   if(_kid){ growthFlush(); if(S.tab==="tuvan"&&S.step===4) render(); } }
 }
+/* SỬA SAU KHI ĐÃ XEM KẾT QUẢ (Sửa nhu cầu / Quay lại → sửa cân nặng → Xem kết quả). TỪNG SAI tới 06/12/2026: finishConsult chỉ
+   chạy 1 lần mỗi phiên -> bản sửa KHÔNG về hệ thống (máy chủ giữ 45 kg + Gain Pro trong khi màn đã đổi 75 kg + Diabet), thống kê
+   trên máy + hồ sơ bé giữ số cũ ("9 kg – Nhẹ cân – đưa bé đi khám" dù đã sửa 12 kg). Giờ: CÙNG mã phiên, tăng `rev`, thay bản
+   trên máy / trong hàng chờ / điểm biểu đồ hôm nay; KHÔNG đếm thêm 1 lượt tư vấn. Máy chủ nhận bản `rev` lớn hơn thì cập nhật
+   (máy chủ cũ bỏ qua bản trùng mã như trước — không hỏng gì, chỉ chưa cập nhật). */
+function consultSig(s){ var o={}; Object.keys(s||{}).forEach(function(k){ if(["sid","rev","consentAt","date","time"].indexOf(k)<0) o[k]=s[k]; }); return JSON.stringify(o); }
+function resaveConsult(){
+ var sid=S.curSessionId; if(!sid) return;
+ var s=buildSession(); s.sid=sid; if(S._savedDT){ s.date=S._savedDT.date; s.time=S._savedDT.time; }
+ var sig=consultSig(s); if(sig===S._savedSig) return;   /* xem lại kết quả mà không sửa gì -> không gửi lại */
+ S._savedSig=sig; S._rev=(S._rev||0)+1; s.rev=S._rev;
+ relogConsult(sid);
+ var enc=lsGet(SS_KEY,[]), had=enc.some(function(x){return x.id===sid;});
+ if(s.consent){ (had?replaceSessionEnc(sid,s):saveSessionEnc(s)).catch(function(e){ console.warn("Lưu lại phiên lỗi:",e); toast("Không lưu lại được phiên trên máy này: "+((e&&e.message)||"lỗi")+"."); }); }
+ else if(had){ lsSet(SS_KEY,enc.filter(function(x){return x.id!==sid;})); }   /* khách đổi ý không đồng ý -> bỏ bản có tên trên máy */
+ var q=sessQueue(), body=wtMapSession(s), hit=false;
+ q.forEach(function(x){ if(x.id===sid){ x.body=body; x.tries=0; hit=true; } });
+ if(!hit) q.push({id:sid, at:Date.now(), tries:0, body:body});
+ if(!lsSet(SQ_KEY,q)) toast("Bộ nhớ máy đầy — bản sửa chưa xếp được vào hàng chờ gửi.");
+ flushSessions(true);
+ if(s.consent){ var _kid=null; try{ _kid=consultToGrowth(s); }catch(e){ console.warn("Gắn lại số đo lỗi:",e); toast("Chưa cập nhật được số đo trên biểu đồ của bé."); }
+  if(_kid){ growthFlush(); if(S.tab==="tuvan"&&S.step===4) render(); } }
+}
 /* ===== THỐNG KÊ CÁ NHÂN (nhật ký cục bộ) ===== */
 var STATS_KEY="wt_stats_v1";
 function statsLog(){ return lsGet(STATS_KEY,[]); }
-function logConsult(){ try{ var a=statsLog(); a.push({t:Date.now(),obj:S.user.obj||"",st:(S.cls&&S.cls.status)||"",fz:!!(S.rec&&S.rec.freeze),pr:(S.rec&&S.rec.prods)?S.rec.prods.slice(0):[]}); if(a.length>800)a=a.slice(a.length-800); lsSet(STATS_KEY,a); }catch(e){} }
+function logRow(sid){ return {t:Date.now(),sid:sid||"",obj:S.user.obj||"",st:(S.cls&&S.cls.status)||"",fz:!!(S.rec&&S.rec.freeze),pr:(S.rec&&S.rec.prods)?S.rec.prods.slice(0):[]}; }
+function logConsult(sid){ try{ var a=statsLog(); a.push(logRow(sid)); if(a.length>800)a=a.slice(a.length-800); lsSet(STATS_KEY,a); }catch(e){ console.warn("Ghi thống kê lỗi:",e); } }
+function relogConsult(sid){ try{ var a=statsLog(); for(var i=a.length-1;i>=0;i--){ if(a[i].sid===sid){ var r=logRow(sid); r.t=a[i].t;
+   var c=counters(); c.skus=Math.max(0,(c.skus||0)-((a[i].fz?[]:a[i].pr)||[]).length+((r.fz?[]:r.pr)||[]).length); lsSet(CT_KEY,c);
+   a[i]=r; lsSet(STATS_KEY,a); return; } } }catch(e){ console.warn("Sửa thống kê lỗi:",e); } }
 function statsDaily(){ var a=statsLog(),now=new Date(),days=[],map={},L=["CN","T2","T3","T4","T5","T6","T7"]; for(var i=6;i>=0;i--){ var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i); var o={key:d.toDateString(),n:0,lbl:L[d.getDay()]}; days.push(o); map[o.key]=o; } a.forEach(function(r){ var k=new Date(r.t).toDateString(); if(map[k])map[k].n++; }); return days; }
 function statsRange(){ var a=statsLog(),now=new Date(),wk=0,mo=0; var w0=new Date(now); w0.setDate(now.getDate()-6); w0.setHours(0,0,0,0); var m0=new Date(now.getFullYear(),now.getMonth(),1).getTime(); a.forEach(function(r){ if(r.t>=w0.getTime())wk++; if(r.t>=m0)mo++; }); return {wk:wk,mo:mo}; }
 function statsObj(){ var a=statsLog(),m={tre_0_12:0,tre_1_10:0,adult:0,pregnant:0}; a.forEach(function(r){ if(m[r.obj]!=null)m[r.obj]++; }); return m; }
@@ -3617,10 +3666,10 @@ function adminSync(){
  fetch(c.url,{method:"POST",headers:wtHeaders(true),body:JSON.stringify(body)})
   .then(function(r){ if(!r.ok){ toast("Đồng bộ lỗi: HTTP "+r.status+". Kiểm tra endpoint/khoá."); return; }
     /* Máy chủ trả {saved, skipped}: nói thật bao nhiêu phiên MỚI, bao nhiêu phiên đã có sẵn (không ghi trùng). */
-    return r.json().then(function(j){ var sv=(j&&j.saved!=null)?j.saved:null, sk=(j&&j.skipped)||0;
-      toast(sv==null?("✅ Đã gửi "+S.adminData.length+" phiên về hệ thống."):("✅ Đồng bộ xong: "+sv+" phiên mới"+(sk?(", "+sk+" phiên hệ thống đã có sẵn"):"")+".")); })
+    return r.json().then(function(j){ var sv=(j&&j.saved!=null)?j.saved:null, sk=(j&&j.skipped)||0, up=(j&&j.updated)||0;
+      toast(sv==null?("✅ Đã gửi "+S.adminData.length+" phiên về hệ thống."):("✅ Đồng bộ xong: "+sv+" phiên mới"+(up?(", "+up+" phiên được cập nhật bản sửa"):"")+(sk?(", "+sk+" phiên hệ thống đã có sẵn"):"")+".")); })
      .catch(function(){ toast("✅ Đã gửi "+S.adminData.length+" phiên về hệ thống."); }); })
-  .catch(function(e){ toast("Không kết nối được hệ thống: "+e.message+" (App vẫn giữ dữ liệu mã hoá cục bộ)."); })
+  .catch(function(e){ toast("Không kết nối được hệ thống: "+srvErrText(e)+" (App vẫn giữ dữ liệu mã hoá cục bộ)."); })
   .then(function(){ var b=el("syncbtn"); if(b){b.textContent="Đồng bộ về hệ thống";b.disabled=false;} });
 }
 
@@ -3648,7 +3697,7 @@ function pullStock(){
   PRODUCTS.forEach(function(p){ if(items[p.id]!=null){ var v=parseInt(items[p.id],10); s.items[p.id]=isFinite(v)?v:0; } });
   if(d.area)s.area=d.area; s.at=Date.now(); lsSet(STOCK_KEY,s);
   toast("✅ Đã kéo tồn kho từ hệ thống."); renderStock();
- }).catch(function(e){ toast("Không kéo được tồn kho: "+e.message); var b2=el("stkpullbtn"); if(b2){b2.textContent="Kéo tồn kho (hệ thống)";b2.disabled=false;} });
+ }).catch(function(e){ toast("Không kéo được tồn kho: "+srvErrText(e)); var b2=el("stkpullbtn"); if(b2){b2.textContent="Kéo tồn kho (hệ thống)";b2.disabled=false;} });
 }
 var KV_PRODS=null, KV_CONNECTED=false;
 function kvMatchCode(id){ if(!KV_PRODS)return ""; var kw={colostrum:"colostrum",baby:"baby",ba:"wintop ba",kaoiq:"kao",gainpro:"gain pro",suregold:"sure gold",mama:"mama",canxinano:"canxi",diabet:"diabet"}[id]||""; if(!kw)return ""; kw=deburr(kw); for(var i=0;i<KV_PRODS.length;i++){ var nm=deburr(KV_PRODS[i].name||""); if(nm.indexOf(kw)>=0) return KV_PRODS[i].code; } return ""; }
@@ -3658,7 +3707,7 @@ function kiotAutoMatch(){ var tn=wtTenant(); if(!tn){ toast("Chưa có Mã NPP."
   if(!d||!d.ok){ toast("Lỗi tải SP: "+((d&&d.detail)||"kiểm tra kết nối")); return; }
   KV_PRODS=d.items||[]; var n=0; PRODUCTS.forEach(function(p){ var i=el("kv_map_"+p.id); if(i){ var c=kvMatchCode(p.id); if(c){ i.value=c; n++; } } });
   toast("✅ Đã tự khớp "+n+"/"+PRODUCTS.length+" mã ("+KV_PRODS.length+" SP trên KiotViet). Kiểm lại rồi Lưu.");
- }).catch(function(e){ if(b){b.innerHTML=ic("search",15)+'Tự khớp mã từ KiotViet';b.disabled=false;} toast("Lỗi: "+e.message); }); }
+ }).catch(function(e){ if(b){b.innerHTML=ic("search",15)+'Tự khớp mã từ KiotViet';b.disabled=false;} toast("Lỗi: "+srvErrText(e)); }); }
 function kiotSectionHTML(){
  var rows=PRODUCTS.map(function(p){return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="flex:1;font-size:12px">'+esc(p.name.replace("Wintop ",""))+'</div><input id="kv_map_'+p.id+'" placeholder="Mã hàng KiotViet" style="width:150px;font-size:12px;padding:6px 8px"/></div>';}).join("");
  return '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="sec-title" style="margin-top:0"><span class="ico" style="background:#EAF1FF;color:#1D4ED8">'+ic("sync",16)+'</span>Kết nối KiotViet</div>'
@@ -3696,7 +3745,7 @@ function kiotSaveCfg(){
   if(d&&d.test&&d.test.ok){ toast("✅ Kết nối KiotViet OK"+(d.branch_id?(" · chi nhánh "+d.branch_id):"")); }
   else { toast("❌ Lỗi ("+(d&&d.__st)+"): "+((d&&d.test&&d.test.error)||(d&&d.detail)||(d&&d.last_error)||"kiểm tra backend/khoá")); }
   kiotRenderStatus(d);
- }).catch(function(e){ if(b){b.innerHTML=ic("check",16)+'Kiểm tra & Lưu kết nối';b.disabled=false;} toast("Không gọi được hệ thống: "+e.message); });
+ }).catch(function(e){ if(b){b.innerHTML=ic("check",16)+'Kiểm tra & Lưu kết nối';b.disabled=false;} toast("Không gọi được hệ thống: "+srvErrText(e)); });
 }
 function kiotSyncStock(){
  var tn=wtTenant(); if(!tn){ toast("Chưa có Mã NPP."); return; }
@@ -3705,7 +3754,7 @@ function kiotSyncStock(){
   if(b){b.innerHTML=ic("sync",16)+'Đồng bộ tồn từ KiotViet';b.disabled=false;}
   if(d&&d.ok){ var s=stockData()||{items:{}}; if(!s.items)s.items={}; Object.keys(d.items||{}).forEach(function(k){s.items[k]=d.items[k];}); s.at=Date.now(); lsSet(STOCK_KEY,s); toast("✅ Đồng bộ tồn "+d.synced+" SP từ KiotViet."); renderStock(); }
   else { toast("Đồng bộ lỗi ("+(d&&d.__st)+"): "+((d&&d.detail)||"kiểm tra kết nối")); }
- }).catch(function(e){ if(b){b.innerHTML=ic("sync",16)+'Đồng bộ tồn từ KiotViet';b.disabled=false;} toast("Lỗi: "+e.message); });
+ }).catch(function(e){ if(b){b.innerHTML=ic("sync",16)+'Đồng bộ tồn từ KiotViet';b.disabled=false;} toast("Lỗi: "+srvErrText(e)); });
 }
 function renderStock(){
  var o=el("ovl"); if(!o)return; var s=stockData()||{items:{}}; var items=s.items||{}; var url=stockUrlCfg();
@@ -3745,6 +3794,17 @@ var OQ_KEY="wt_order_queue", ORDER_URL_KEY="wt_order_url", BRIDGE_KEY_KEY="wt_br
 /* Đọc phản hồi máy chủ: lỗi HTTP (401/422/500) phải THÀNH LỖI, không được rơi xuống nhánh "chưa có dữ liệu".
    detail của FastAPI có thể là chuỗi, mảng (422) hoặc đối tượng — chuyển thành chữ để không hiện "[object Object]". */
 function detailText(d){ var x=d&&d.detail; if(x==null) return ""; if(typeof x==="string") return x; if(Array.isArray(x)) return x.map(function(i){return (i&&i.msg)||(typeof i==="string"?i:"");}).filter(Boolean).join("; "); if(typeof x==="object") return x.msg||x.message||""; return String(x); }
+/* Câu lỗi khi gọi máy chủ: MỘT nguồn (06/12/2026). TỪNG SAI: chèn nguyên chữ máy chủ không dấu ("(loi gia)") / chữ trình duyệt
+   ("Failed to fetch") vào lời báo; lỗi 5xx bị báo như mất mạng. Máy chủ lỗi ≠ mất mạng: nói đúng cái nào. */
+function srvErrText(e){ if(!e) return "lỗi không rõ"; if(e.name==="AbortError") return "máy chủ trả lời quá lâu";
+ if(e.status>=500) return "máy chủ đang gặp sự cố (mã "+e.status+")";
+ if(e.status){ var m=String(e.message||"");
+  if(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(m)) return m;   /* lời máy chủ viết tiếng Việt có dấu: giữ nguyên */
+  if(e.status===401||e.status===403) return "mã kích hoạt NPP không hợp lệ hoặc đã bị thu hồi";
+  if(e.status===404) return "máy chủ chưa có chức năng này (chờ cập nhật)";
+  return "máy chủ từ chối (mã "+e.status+")"; }
+ var m0=String(e.message||""); if(e.name!=="TypeError"&&/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(m0)) return m0;   /* lỗi app tự dựng (vd tạo mã NPP 422) đã có lời tiếng Việt */
+ return (typeof navigator!=="undefined"&&navigator.onLine===false)?"máy đang mất mạng":"không kết nối được máy chủ"; }
 function wtJson(r){ return r.json().catch(function(){return {};}).then(function(d){ if(!r.ok){ var e=new Error(detailText(d)||("Máy chủ trả lỗi "+r.status)); e.status=r.status; throw e; } return d; }); }
 function orderQueue(){ return lsGet(OQ_KEY,[]); }
 function pendingOrders(){ return orderQueue().filter(function(o){return !o.sent;}); }
@@ -3756,12 +3816,12 @@ function flushOrders(silent){
  if(!navigator.onLine){ if(!silent)toast("Đang offline — đơn giữ trong hàng đợi, tự đẩy khi có mạng."); return; }
  var headers=wtHeaders(true), tn=wtTenant();
  var btn=el("ordpushbtn"); if(btn&&!silent){btn.textContent="Đang đẩy...";btn.disabled=true;}
- var i=0, ok=0;
+ var i=0, ok=0, lastErr="";
  function next(){
-  if(i>=pend.length){ lsSet(OQ_KEY,q); var b=el("ordpushbtn"); if(b){b.textContent="Đồng bộ đơn";b.disabled=false;} if(ok>0)pushNotif("check","Đơn đã đồng bộ",ok+" đơn đã đẩy về hệ thống NPP."); if(!silent||ok>0)toast("Đã đẩy "+ok+"/"+pend.length+" đơn về hệ thống."+(ok<pend.length?" Đơn lỗi giữ lại thử sau.":"")); if(S.stockOpen)renderStock(); if(S.tab==="orders"&&!S.ovlOpen){ var vv=el("view"); if(vv)vv.innerHTML=renderOrders(); } return; }
+  if(i>=pend.length){ lsSet(OQ_KEY,q); var b=el("ordpushbtn"); if(b){b.textContent="Đồng bộ đơn";b.disabled=false;} if(ok>0)pushNotif("check","Đơn đã đồng bộ",ok+" đơn đã đẩy về hệ thống NPP."); if(!silent||ok>0)toast(ok===pend.length?("Đã gửi "+ok+" đơn về hệ thống."):(ok?("Đã gửi "+ok+"/"+pend.length+" đơn. "):"")+(ok<pend.length?((pend.length-ok)+" đơn CHƯA gửi được: "+lastErr+". Đơn vẫn giữ trên máy, app tự thử lại mỗi phút."):"")); if(S.stockOpen)renderStock(); if(S.tab==="orders"&&!S.ovlOpen){ var vv=el("view"); if(vv)vv.innerHTML=renderOrders(); } return; }
   var o=pend[i]; if(!o.id)o.id=(o.at||Date.now())+"_"+(o.sku||"")+"_"+i; var body=Object.assign({}, o, {client_id:o.id, tenant:tn});
   var ctl=("AbortController" in window)?new AbortController():null; var tm=ctl?setTimeout(function(){try{ctl.abort();}catch(e){}},15000):null;
-  fetch(url,{method:"POST",headers:headers,body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){ if(r.ok){o.sent=true;o.sentAt=Date.now();ok++;lsSet(OQ_KEY,q);} }).catch(function(){}).then(function(){ if(tm)clearTimeout(tm); i++; next(); });
+  fetch(url,{method:"POST",headers:headers,body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){ if(r.ok){o.sent=true;o.sentAt=Date.now();delete o.err;ok++;lsSet(OQ_KEY,q);} else { var e=new Error(""); e.status=r.status; o.err=srvErrText(e); lastErr=o.err; } }).catch(function(e){ o.err=srvErrText(e); lastErr=o.err; }).then(function(){ if(tm)clearTimeout(tm); i++; next(); });
  }
  next();
 }
@@ -3769,11 +3829,12 @@ function flushOrders(silent){
 /* ---------- ĐƠN CỦA TÔI ---------- */
 /* Nhãn số lượng ĐÚNG đơn vị đã chọn khi lên đơn (thùng/vỉ/lon) + phân loại; tương thích đơn cũ. */
 function orderQtyLabel(o){ var lbl=(o.unitCount!=null&&o.unitLabel)?(o.unitCount+' '+o.unitLabel):((o.qty||0)+' '+unit(o.sku)); if(o.variant) lbl+=' · '+o.variant; return lbl; }
+function lastOrderErr(q){ for(var i=0;i<q.length;i++){ if(!q[i].sent&&q[i].err) return q[i].err; } return ""; }
 function renderOrders(){
  var q=orderQueue().slice().reverse();
  if(!q.length) return '<button class="backbtn" onclick="setTab(\'profile\')">'+ic("back",18)+'Quay lại</button><div class="card" style="text-align:center;padding:32px 16px;color:var(--muted)"><div style="width:60px;height:60px;border-radius:50%;background:var(--pri-soft);color:var(--pri);display:flex;align-items:center;justify-content:center;margin:0 auto 10px">'+ic("cart",28)+'</div>Chưa có đơn nào.<div class="faint" style="margin-top:4px">Bấm nút bên dưới để tạo đơn mới.</div><button class="btn cta-pulse" style="margin-top:14px;width:auto;padding:11px 20px" onclick="setTab(\'makeorder\')">'+ic('cart',17)+'Tạo đơn mới</button></div>';
  var pend=q.filter(function(o){return !o.sent;}).length;
- var syncBox=pend?'<div class="card" style="background:#FFFBEB;border-color:#FCD34D;padding:11px 13px;margin-bottom:10px"><div style="font-size:12.5px;line-height:1.5;color:#92400E"><b>'+pend+' đơn chưa về hệ thống.</b> Đơn vẫn được giữ trên máy, bấm đồng bộ khi có mạng.</div><button id="ordpushbtn" class="btn" style="margin-top:8px;padding:9px" onclick="flushOrders(false)">Đồng bộ đơn</button></div>':"";
+ var syncBox=pend?'<div class="card" style="background:#FFFBEB;border-color:#FCD34D;padding:11px 13px;margin-bottom:10px"><div style="font-size:12.5px;line-height:1.5;color:#92400E"><b>'+pend+' đơn chưa về hệ thống.</b> Đơn vẫn được giữ trên máy'+(lastOrderErr(q)?(' — lần gửi gần nhất: '+esc(lastOrderErr(q))+'. App tự thử lại mỗi phút, hoặc bấm gửi lại.'):', tự gửi khi có mạng.')+'</div><button id="ordpushbtn" class="btn" style="margin-top:8px;padding:9px" onclick="flushOrders(false)">Đồng bộ đơn</button></div>':"";
  var cards=q.map(function(o){ var sc="#0F9A6A", sb="#DCF3E8", stt=o.sent?"✓ Đã đồng bộ":"⏳ Chờ đồng bộ"; if(!o.sent){ sc="#B45309"; sb="#FEF3C7"; }
   return '<div class="card" style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:700;font-family:var(--fh);font-size:14.5px">'+esc(o.name||"Đơn hàng")+'</div><span class="stockb" style="background:'+sb+';color:'+sc+'">'+stt+'</span></div><div class="muted" style="font-size:12.5px;margin-top:5px">Số lượng: <b>'+orderQtyLabel(o)+'</b></div>'+((o.buyer||o.phone)?'<div class="muted" style="font-size:12px;margin-top:3px">Khách: '+esc(o.buyer||"")+(o.phone?(" · "+esc(o.phone)):"")+'</div>':'')+'<div class="faint" style="font-size:11px;margin-top:5px">'+relTime(o.at)+(o.area?(" · "+esc(o.area)):"")+'</div></div>';
  }).join("");
@@ -3848,11 +3909,14 @@ function adminTap(){ var now=Date.now(); if(now-_adminTapT>1500)_adminTap=0; _ad
 (function(){ var o=document.getElementById("ovl"); if(!o||!window.MutationObserver) return; var open=false;
  new MutationObserver(function(){ var has=o.innerHTML.length>0;
   if(has&&!open){ open=true; try{ history.pushState({ovl:1},""); }catch(e){} }
-  else if(!has&&open){ open=false; try{ if(history.state&&history.state.ovl) history.back(); }catch(e){} } }).observe(o,{childList:true});
+  else if(!has&&open){ open=false; var z=document.getElementById("presZoom"); if(z&&z.parentNode) z.parentNode.removeChild(z); try{ if(history.state&&history.state.ovl) history.back(); }catch(e){} } }).observe(o,{childList:true});
  window.addEventListener("popstate",function(ev){ if(window._ovl2Handled&&window._ovl2Handled(ev))return;
+  /* TỪNG SAI tới 06/12/2026: ảnh phóng to của Trình khách là lớp riêng ngoài #ovl -> Back đóng Trình khách mà ảnh vẫn phủ kín màn. */
+  var z=document.getElementById("presZoom"); if(z&&open){ z.parentNode.removeChild(z); try{ history.pushState({ovl:1},""); }catch(e){} return; }
   if(open){ open=false; S.notiOpen=false; S.accOpen=false; o.innerHTML=""; return; }
   var st=ev.state, want=(st&&st.tab)?st.tab:"home";
-  if(want!==S.tab){ _navPop=true; try{ setTab(want); }finally{ _navPop=false; } } });
+  if(want!==S.tab){ _navPop=true; try{ setTab(want); }finally{ _navPop=false; } return; }
+  if(navPopSame(st)===false){ try{ history.back(); }catch(e){} } });
 })();
 /* Menu + Trợ lý cũng là lớp phủ: mở = 1 mục lịch sử, Back đóng đúng nó (trước: Back đổi tab ngầm dưới lớp phủ, lần sau mới thoát). */
 (function(){ var stack=[],self=0;
@@ -3921,7 +3985,7 @@ function receiveOrder(id){ if(!navigator.onLine){ toast("Cần mạng để xác
   fetch(WINTOP_API+"/orders/"+id+"/receive",{method:"POST",headers:wtHeaders(false)})
    .then(function(r){ return r.ok?r.json():Promise.reject(new Error("HTTP "+r.status)); })
    .then(function(d){ toast("✅ "+(d.message||"Đã nhận hàng — cộng tồn kho.")); if(typeof pullStockAuto==="function")pullStockAuto(); openRestockOrders(); })
-   .catch(function(e){ toast("Lỗi xác nhận: "+e.message); });
+   .catch(function(e){ toast("Lỗi xác nhận: "+srvErrText(e)); });
 }
 function openRestockOrders(){ if(!wtTenant()){ toast("Chưa có Mã NPP."); return; } var o=el("ovl"); if(!o)return;
   o.innerHTML='<div class="modal" onclick="if(event.target===this)closeAdmin()"><div class="modal-c" style="max-width:480px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span class="ico" style="background:#10357A;color:#fff;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+ic("box",18)+'</span><div style="font-weight:800;font-family:var(--fh);font-size:16px;flex:1">Đơn nhập hàng đã đặt</div><button class="btn ghost" style="width:auto;padding:6px" onclick="closeAdmin()">'+ic("x",18)+'</button></div><div id="rslist" class="muted" style="text-align:center;padding:20px">Đang tải…</div></div></div>';
@@ -3932,10 +3996,10 @@ function openRestockOrders(){ if(!wtTenant()){ toast("Chưa có Mã NPP."); retu
      if(!list.length){ box.innerHTML='<div style="padding:16px">Chưa có đơn nhập hàng nào.</div>'; box.className=""; return; }
      box.className=""; box.style.textAlign="left"; box.style.padding="0";
      box.innerHTML=list.map(function(o){ var st=RS_STATUS[o.status]||["?","#64748B","#eee"]; var items=(o.items||[]).map(function(i){return (i.qty||0)+"× "+esc(i.name||i.sku);}).join(", ");
-       return '<div class="card" style="padding:11px 13px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:700;font-size:12.5px;color:#334155">'+relTimeRS(o.created_at)+'</div><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:'+st[2]+';color:'+st[1]+'">'+st[0]+'</span></div><div style="font-size:13px;margin-top:5px">'+esc(items)+'</div><div style="font-size:12px;color:var(--muted);margin-top:3px">'+(o.total_qty||0)+' lon'+(o.total_amount?" · "+fmtk(o.total_amount):"")+'</div>'+((!o.stock_applied && o.status!=='pending' && o.status!=='cancelled')?'<button class="btn ok" style="margin-top:9px;padding:9px" onclick="receiveOrder(\''+o.id+'\')">'+ic('check',16)+'Đã nhận hàng — cộng tồn kho</button>':(o.stock_applied?'<div style="margin-top:6px;font-size:11.5px;color:#0F9A6A;font-weight:600">✓ Đã nhập tồn kho</div>':''))+'</div>';
+       return '<div class="card" style="padding:11px 13px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:700;font-size:12.5px;color:#334155">'+relTimeRS(o.created_at)+'</div><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:'+st[2]+';color:'+st[1]+'">'+st[0]+'</span></div><div style="font-size:13px;margin-top:5px">'+esc(items)+'</div><div style="font-size:12px;color:var(--muted);margin-top:3px">'+(o.total_qty||0)+' sản phẩm</div>'+((!o.stock_applied && o.status!=='pending' && o.status!=='cancelled')?'<button class="btn ok" style="margin-top:9px;padding:9px" onclick="receiveOrder(\''+o.id+'\')">'+ic('check',16)+'Đã nhận hàng — cộng tồn kho</button>':(o.stock_applied?'<div style="margin-top:6px;font-size:11.5px;color:#0F9A6A;font-weight:600">✓ Đã nhập tồn kho</div>':''))+'</div>';
      }).join("");
    })
-   .catch(function(e){ var b=el("rslist"); if(b)b.textContent="Không tải được: "+e.message; });
+   .catch(function(e){ var b=el("rslist"); if(b)b.textContent="Không tải được: "+srvErrText(e); });
 }
 function relTimeRS(iso){ if(!iso)return""; var s=Math.floor((Date.now()-new Date(iso).getTime())/1000); if(s<60)return"vừa xong"; if(s<3600)return Math.floor(s/60)+" phút trước"; if(s<86400)return Math.floor(s/3600)+" giờ trước"; return Math.floor(s/86400)+" ngày trước"; }
 function renderRestock(){ var o=el("ovl"); if(!o)return; var cart=S.rcart||{}; var totQty=0; Object.keys(cart).forEach(function(k){totQty+=cart[k]||0;});
@@ -3957,7 +4021,7 @@ function submitRestock(){ var cart=S.rcart||{}; var items=Object.keys(cart).filt
   fetch(WT_DEF.order,{method:"POST",headers:wtHeaders(true),body:JSON.stringify(body)})
    .then(function(r){ return r.ok?r.json():Promise.reject(new Error("HTTP "+r.status)); })
    .then(function(){ S.rcart={}; pushNotif("cart","Đã gửi đơn nhập hàng","Đơn đặt công ty đang chờ duyệt."); toast("✅ Đã gửi đơn đặt hàng công ty. Theo dõi duyệt trên hệ thống."); closeAdmin(); })
-   .catch(function(e){ toast("Gửi đơn lỗi: "+e.message+" — kiểm tra Mã NPP + mạng."); });
+   .catch(function(e){ toast("Gửi đơn lỗi: "+srvErrText(e)+" — kiểm tra Mã NPP + mạng."); });
 }
 function childLink(tenant,token){ return location.origin+location.pathname+"?npp="+encodeURIComponent(tenant)+(token?("&token="+encodeURIComponent(token)):""); }
 function openChildren(){ var o=el("ovl"); if(!o)return; var me=(typeof wtTenant==="function"?wtTenant():"");
@@ -3967,9 +4031,9 @@ function openChildren(){ var o=el("ovl"); if(!o)return; var me=(typeof wtTenant=
   +'<div id="ch_new"></div><div id="ch_list" class="muted" style="text-align:center;padding:12px">Đang tải danh sách…</div></div></div>';
  loadChildren();
 }
-function loadChildren(){ fetch(WINTOP_API+"/npp/children",{headers:wtHeaders(false)}).then(wtJson).then(function(d){ var rows=(d&&d.items)||[]; var w=el("ch_list"); if(!w)return; if(!rows.length){ w.innerHTML='<div class="muted" style="padding:12px;text-align:center">Chưa có NPP cấp dưới nào.</div>'; return; } w.className=""; w.innerHTML='<div style="font-weight:700;font-size:13px;margin:6px 0 8px">NPP cấp dưới của bạn ('+rows.length+')</div>'+rows.map(function(x){ var lk=childLink(x.tenant,x.token); return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:7px"><div style="font-weight:700;font-size:13px">'+esc(x.name||x.tenant)+' <span class="faint" style="font-weight:400">('+esc(x.tenant)+')</span></div>'+(x.token?('<div style="display:flex;gap:6px;margin-top:6px"><input readonly value="'+esc(lk)+'" style="flex:1;font-size:11px;padding:7px" onclick="this.select()"/><button class="btn sec" style="width:auto;padding:7px 11px;font-size:12px" onclick="copyText(\''+esc(lk)+'\')">Copy link</button></div>'):'<div class="faint" style="font-size:11px;margin-top:4px">Mã đã thu hồi</div>')+'</div>';}).join(""); }).catch(function(e){ var w=el("ch_list"); if(w)w.innerHTML='<div style="padding:12px;text-align:center;color:#B91C1C;font-size:12.5px;line-height:1.5">Không tải được danh sách: '+esc((e&&e.message)||"mất kết nối")+'<br><span class="faint">Cần mạng và đã nhập Mã NPP.</span><br><button class="btn sec" style="width:auto;padding:8px 14px;margin-top:8px" onclick="loadChildren()">Thử lại</button></div>'; }); }
+function loadChildren(){ fetch(WINTOP_API+"/npp/children",{headers:wtHeaders(false)}).then(wtJson).then(function(d){ var rows=(d&&d.items)||[]; var w=el("ch_list"); if(!w)return; if(!rows.length){ w.innerHTML='<div class="muted" style="padding:12px;text-align:center">Chưa có NPP cấp dưới nào.</div>'; return; } w.className=""; w.innerHTML='<div style="font-weight:700;font-size:13px;margin:6px 0 8px">NPP cấp dưới của bạn ('+rows.length+')</div>'+rows.map(function(x){ var lk=childLink(x.tenant,x.token); return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:7px"><div style="font-weight:700;font-size:13px">'+esc(x.name||x.tenant)+' <span class="faint" style="font-weight:400">('+esc(x.tenant)+')</span></div>'+(x.token?('<div style="display:flex;gap:6px;margin-top:6px"><input readonly value="'+esc(lk)+'" style="flex:1;font-size:11px;padding:7px" onclick="this.select()"/><button class="btn sec" style="width:auto;padding:7px 11px;font-size:12px" onclick="copyText(\''+esc(lk)+'\')">Copy link</button></div>'):'<div class="faint" style="font-size:11px;margin-top:4px">Mã đã thu hồi</div>')+'</div>';}).join(""); }).catch(function(e){ var w=el("ch_list"); if(w)w.innerHTML='<div style="padding:12px;text-align:center;color:#B91C1C;font-size:12.5px;line-height:1.5">Không tải được danh sách: '+esc(srvErrText(e)||"mất kết nối")+'<br><span class="faint">Cần mạng và đã nhập Mã NPP.</span><br><button class="btn sec" style="width:auto;padding:8px 14px;margin-top:8px" onclick="loadChildren()">Thử lại</button></div>'; }); }
 function createChild(){ var code=(el("ch_code")?el("ch_code").value.trim():""), name=(el("ch_name")?el("ch_name").value.trim():""); if(!code){ toast("Nhập Mã NPP cấp dưới."); return; }
- fetch(WINTOP_API+"/npp/create-child",{method:"POST",headers:wtHeaders(true),body:JSON.stringify({tenant:code,name:name||undefined})}).then(function(r){var st=r.status;return r.json().catch(function(){return{};}).then(function(d){if(d)d.__st=st;return d;});}).then(function(d){ if(d&&d.ok){ var lk=childLink(d.tenant,d.token); var box=el("ch_new"); if(box)box.innerHTML='<div style="background:#E0EDFF;border-radius:10px;padding:11px;margin-bottom:10px"><div style="font-weight:700;font-size:12.5px">✅ Đã tạo mã cho '+esc(d.tenant)+'</div><div class="faint" style="font-size:11px;margin:4px 0">Gửi link này cho NPP cấp dưới — mở là tự kết nối:</div><div style="display:flex;gap:6px"><input readonly value="'+esc(lk)+'" style="flex:1;font-size:11px;padding:7px" onclick="this.select()"/><button class="btn" style="width:auto;padding:7px 11px;font-size:12px" onclick="copyText(\''+esc(lk)+'\')">Copy</button></div></div>'; if(el("ch_code"))el("ch_code").value=""; if(el("ch_name"))el("ch_name").value=""; loadChildren(); toast("✅ Đã tạo mã cấp dưới.","ok"); } else { toast("Lỗi: "+(detailText(d)||"không tạo được mã")); } }).catch(function(e){ toast("Lỗi: "+((e&&e.message)||"mất kết nối")); }); }
+ fetch(WINTOP_API+"/npp/create-child",{method:"POST",headers:wtHeaders(true),body:JSON.stringify({tenant:code,name:name||undefined})}).then(function(r){var st=r.status;return r.json().catch(function(){return{};}).then(function(d){if(d)d.__st=st;return d;});}).then(function(d){ if(d&&d.ok){ var lk=childLink(d.tenant,d.token); var box=el("ch_new"); if(box)box.innerHTML='<div style="background:#E0EDFF;border-radius:10px;padding:11px;margin-bottom:10px"><div style="font-weight:700;font-size:12.5px">✅ Đã tạo mã cho '+esc(d.tenant)+'</div><div class="faint" style="font-size:11px;margin:4px 0">Gửi link này cho NPP cấp dưới — mở là tự kết nối:</div><div style="display:flex;gap:6px"><input readonly value="'+esc(lk)+'" style="flex:1;font-size:11px;padding:7px" onclick="this.select()"/><button class="btn" style="width:auto;padding:7px 11px;font-size:12px" onclick="copyText(\''+esc(lk)+'\')">Copy</button></div></div>'; if(el("ch_code"))el("ch_code").value=""; if(el("ch_name"))el("ch_name").value=""; loadChildren(); toast("✅ Đã tạo mã cấp dưới.","ok"); } else { toast("Lỗi: "+(detailText(d)||"không tạo được mã")); } }).catch(function(e){ toast("Lỗi: "+srvErrText(e)); }); }
 function openInbound(){
  var o=el("ovl"); if(!o)return;
  o.innerHTML='<div class="modal" onclick="if(event.target===this)closeOvl()"><div class="modal-c" style="max-width:520px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div style="font-weight:800;font-family:var(--fh);font-size:16px;flex:1">Đơn cấp dưới đặt lên</div><button class="btn ghost" style="width:auto;padding:8px" onclick="closeOvl()">'+ic("x",18)+'</button></div><div class="faint" style="font-size:11.5px;margin-bottom:10px">Đơn bổ sung do NPP cấp dưới đặt lên tuyến của bạn. Bấm “Giao” sẽ trừ tồn kho của bạn.</div><div id="inbwrap" class="muted" style="text-align:center;padding:16px">Đang tải…</div></div></div>';
@@ -3981,12 +4045,12 @@ function openInbound(){
    var done=o.shipped||o.status==="delivering"||o.status==="delivered";
    return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px"><div style="font-size:12px;color:var(--muted)">Từ NPP: <b style="color:#111">'+esc(o.from_tenant||"—")+'</b> · '+(o.total_qty||0)+' lon</div><div style="font-size:12.5px;margin:4px 0">'+items+'</div>'+(done?'<div style="color:#0F9A6A;font-size:12px;font-weight:700">✓ Đã giao</div>':'<button class="btn ok" style="margin-top:4px" onclick="fulfillInbound(\''+o.id+'\')">'+ic("check",15)+'Giao (trừ tồn của bạn)</button>')+'</div>';
   }).join("");
- }).catch(function(e){ var w=el("inbwrap"); if(w)w.innerHTML='<div style="text-align:center;padding:16px;color:#B91C1C;font-size:12.5px;line-height:1.5">Không tải được: '+esc((e&&e.message)||"mất kết nối")+'<br><button class="btn sec" style="width:auto;padding:8px 14px;margin-top:8px" onclick="openInbound()">Thử lại</button></div>'; });
+ }).catch(function(e){ var w=el("inbwrap"); if(w)w.innerHTML='<div style="text-align:center;padding:16px;color:#B91C1C;font-size:12.5px;line-height:1.5">Không tải được: '+esc(srvErrText(e)||"mất kết nối")+'<br><button class="btn sec" style="width:auto;padding:8px 14px;margin-top:8px" onclick="openInbound()">Thử lại</button></div>'; });
 }
 function fulfillInbound(id){
  fetch(WINTOP_API+"/npp/inbound-restock/"+id+"/fulfill",{method:"POST",headers:wtHeaders(false)}).then(wtJson).then(function(d){
   if(d&&d.ok){ toast("✅ "+(d.message||"Đã giao.")); openInbound(); } else { toast("Lỗi: "+(detailText(d)||"không giao được")); }
- }).catch(function(e){ toast("Lỗi: "+((e&&e.message)||"mất kết nối")); });
+ }).catch(function(e){ toast("Lỗi: "+srvErrText(e)); });
 }
 function renderAdmin(){
  var o=el("ovl"); if(!o)return;

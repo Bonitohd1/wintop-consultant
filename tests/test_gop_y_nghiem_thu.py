@@ -262,7 +262,7 @@ with sync_playwright() as p:
         def ask(q):
             pg.evaluate("openAsst()"); pg.wait_for_timeout(250)
             n0 = pg.evaluate("document.getElementById('asstlog').children.length")
-            pg.fill("#asstin", q); pg.press("#asstin", "Enter"); pg.wait_for_timeout(900)
+            pg.fill("#asstin", q); pg.press("#asstin", "Enter"); pg.wait_for_timeout(2000)  # câu hỏi giá trả lời TRÊN MÁY có hiệu ứng gõ tới 1,65 giây
             a = pg.evaluate(f"[...document.getElementById('asstlog').children].slice({n0}).map(e=>e.textContent).join('|')")
             pg.evaluate("try{closeAsst()}catch(e){}"); pg.wait_for_timeout(450); return a
         prices = pg.evaluate("Object.keys(EXTRA).filter(k=>EXTRA[k].price).map(k=>fmtk(EXTRA[k].price))")
