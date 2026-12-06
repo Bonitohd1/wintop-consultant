@@ -13,7 +13,8 @@ Kiểm (Chromium + WebKit, 390 px và 320 px):
     python tests/test_hoi_dap.py              -> phải ĐẠT
     MUT=<kiểu> python tests/test_hoi_dap.py   -> phải SAI: rut_gon (bỏ 1/2 gạch đầu dòng phần Xử lý), bo_nguyen_tac (không vẽ phần 5),
        to_dau (chỉ tô chỗ khớp đầu), cu (bản 13 câu AI rút gọn có Diabet), bo_buoc (thanh 5 bước không cuộn tới), khong_tick (tích không
-       đổi trạng thái), chep_sai (Chép cả phần thay vì 1 câu), lo_dau (lộ dấu loại dòng)
+       đổi trạng thái), chep_sai (Chép cả phần thay vì 1 câu), lo_dau (lộ dấu loại dòng),
+       bo_lien_quan (mất 'Xem thêm câu liên quan'), bong_bong (linh vật bật bong bóng chào đè chữ ở tab Hỏi-Đáp)
 Chặn mọi lời gọi ra ngoài: không ghi gì lên máy chủ thật."""
 import functools, http.server, json, os, re, shutil, socketserver, subprocess, sys, tempfile, threading, unicodedata
 from playwright.sync_api import sync_playwright
@@ -55,6 +56,12 @@ nw = sum(len(cskh_qa.words(x[k])) for x in DATA for k, _ in SEC)
 check(f"dữ liệu: tổng {nw} từ (tệp ~16.000 từ, không bị cắt)", nw > 15000, nw)
 blob = json.dumps([{k: v for k, v in x.items() if k != "q0"} for x in DATA], ensure_ascii=False)   # q0 = tên gốc của tệp, cố ý giữ để tìm theo câu cũ
 check("dữ liệu: hết lỗi gõ đã biết (trừ tên gốc q0)", all(a not in blob for a, _ in cskh_qa.TYPO))
+BY, NL = {x["stt"]: x for x in DATA}, chr(10)
+# HD-03 (Anti 06/12): câu hỏi cụ thể nằm trong lời nói -> phải thành ô tích được; "Lưu ý:" giữa gạch đầu dòng -> khung lưu ý
+emb = {2: "? Bé đã uống sữa từ hộp này chưa?", 4: "? Bé đã uống hộp nào trong số này chưa", 10: "? Hiện bé có bị sưng môi"}
+check("dữ liệu: câu hỏi cụ thể trong lời nói (câu 2, 4, 10) đã tách thành ô tích được",
+      all(any(l.startswith(v) for l in BY[s]["k"].split(NL)) for s, v in emb.items()), [s for s, v in emb.items() if not any(l.startswith(v) for l in BY[s]["k"].split(NL))])
+check("dữ liệu: 'Lưu ý: uống một ít…' (câu 5) tách thành khung lưu ý", any(l.startswith("! Lưu ý: “uống một ít”") for l in BY[5]["x"].split(NL)))
 check("dữ liệu: mỗi câu có nhóm + tên câu hỏi kết thúc '?'", all(x["g"] in dict(cskh_qa.GROUPS) and x["q"].endswith("?") for x in DATA))
 
 # ---------- dựng bản thử (có thể cài lỗi) ----------
@@ -85,6 +92,10 @@ elif MUT == "khong_tick":
     mut('S.qaTick[id]=!S.qaTick[id]; b.classList.toggle("on",S.qaTick[id]);', '')
 elif MUT == "chep_sai":
     mut('copyText(((x[key]||"").split("\\n")[i]||"").replace(QA_MK,""),', 'copyText(qaPlain(x[key]),')
+elif MUT == "bo_lien_quan":
+    mut("+((x.see||[]).length?", "+((0)?")
+elif MUT == "bong_bong":
+    mut("||S.tab==='hoidap')return;", ")return;"); mut("body.on-hoidap #fab .fab-hi{ display:none; }", "")
 elif MUT == "lo_dau":
     mut('var m=l.match(QA_MK),t=m?m[1]:"",s=m?l.slice(t.length):l;', 'var m=l.match(QA_MK),t=m?m[1]:"",s=l;')
 elif MUT: sys.exit("[DUNG] MUT lạ: " + MUT)
@@ -171,6 +182,17 @@ with sync_playwright() as p:
             # câu tiếp
             if pg.locator(".qa-foot .qa-btn:not(.ghost)").count(): pg.locator(".qa-foot .qa-btn:not(.ghost)").click(); pg.wait_for_timeout(300)
             check(T("'Câu tiếp' mở câu kế"), pg.evaluate("S.qaOpen") == k3 + 1, pg.evaluate("S.qaOpen"))
+            # câu liên quan (HD-02 Anti: biếng ăn 13 <-> 21)
+            k13 = next(i for i, x in enumerate(DATA) if x["stt"] == 13); k21 = next(i for i, x in enumerate(DATA) if x["stt"] == 21)
+            pg.evaluate(f"qaOpenAt({k13})"); pg.wait_for_timeout(200)
+            see = pg.evaluate("[...document.querySelectorAll('.qa-item.on .qa-see-b .qa-no')].map(e=>+e.textContent)")
+            check(T("câu 13 có 'Xem thêm' trỏ câu 21 (cùng nói biếng ăn)"), 21 in see and see == DATA[k13]["see"], see)
+            if pg.locator(".qa-see-b", has_text=DATA[k21]["q"]).count(): pg.locator(".qa-see-b", has_text=DATA[k21]["q"]).click(); pg.wait_for_timeout(300)
+            check(T("bấm câu liên quan -> mở đúng câu 21"), pg.evaluate("S.qaOpen") == k21, pg.evaluate("S.qaOpen"))
+            # linh vật ở tab Hỏi-Đáp (HD-07 Anti): nhỏ lại, không bong bóng chào đè chữ
+            pg.evaluate("fabHi()"); pg.wait_for_timeout(250)
+            fab = pg.evaluate("(()=>{const f=document.getElementById('fab').getBoundingClientRect(),h=document.getElementById('fabhi');return [Math.round(f.height),!!h&&getComputedStyle(h).display!=='none'&&h.classList.contains('show')]})()")
+            check(T("tab Hỏi-Đáp: linh vật ≤ 44 px, không bật bong bóng chào"), fab[0] <= 44 and not fab[1], fab)
             # nhóm
             open_qa(pg)
             chips = pg.evaluate("[...document.querySelectorAll('.qa-chip')].map(c=>c.textContent.trim())")
@@ -208,8 +230,8 @@ with sync_playwright() as p:
         # D. vùng chạm + tràn ngang (mở 1 câu dài)
         open_qa(pg)
         pg.evaluate("typeof qaOpenAt==='function'?qaOpenAt(18):(S.qaOpen=18,qaOnly())"); pg.wait_for_timeout(300)
-        small = pg.evaluate("[...document.querySelectorAll('.qa-chip,#qalist .qa-q,.qa-steps button,.qa-ask,.qa-copy,.qa-btn')].filter(e=>e.getBoundingClientRect().height<44).length")
-        check(T("chip, dòng câu hỏi, nút bước, câu cần hỏi, nút Chép / Câu tiếp cao ≥ 44 px"), small == 0, small)
+        small = pg.evaluate("[...document.querySelectorAll('.qa-chip,#qalist .qa-q,.qa-steps button,.qa-ask,.qa-copy,.qa-btn,.qa-see-b,.tabbar button')].filter(e=>e.getBoundingClientRect().height<44).length")
+        check(T("chip, dòng câu hỏi, nút bước, câu cần hỏi, nút Chép / Câu tiếp / câu liên quan, nút thanh tab cao ≥ 44 px"), small == 0, small)
         check(T("chip nhóm nằm 1 hàng (cuộn ngang trong khung)"),
               pg.evaluate("new Set([...document.querySelectorAll('.qa-chip')].map(c=>Math.round(c.getBoundingClientRect().top))).size") == 1)
         check(T("thanh bước: nhãn không chồng nhau"), pg.evaluate("(()=>{const b=[...document.querySelectorAll('.qa-steps button')];return b.every(x=>x.scrollWidth<=x.clientWidth+1)})()"))

@@ -64,7 +64,7 @@ TITLE = {
     27: "Sữa cho mẹ bầu, sau sinh, cho con bú nên bắt đầu uống khi nào?",
     28: "Uống nhiều sữa bầu có dễ bị tiểu đường thai kỳ?",
 }
-GROUPS = [("cl", "Chất lượng sản phẩm"), ("th", "Tiêu hoá của bé"), ("cn", "Cân nặng, chiều cao"), ("ds", "Đổi sữa, biếng ăn"),
+GROUPS = [("cl", "Chất lượng sản phẩm"), ("th", "Tiêu hoá của bé"), ("cn", "Cân nặng, chiều cao"), ("ds", "Chọn, đổi sữa, biếng ăn"),
           ("nl", "Người lớn"), ("mb", "Mẹ bầu, cho con bú")]
 GROUP = {1: ("cl", "Tại sao màu bột"), 2: ("cl", "Tại sao trong sữa có vật lạ"), 3: ("cl", "Tại sao nắp hộp"), 4: ("cl", "Màu sữa nước"),
          7: ("cl", "Tại sao khi pha sữa"), 5: ("th", "Tại sao trẻ bị táo bón"), 6: ("th", "Tại sao trẻ bị tiêu chảy"),
@@ -77,6 +77,9 @@ GROUP = {1: ("cl", "Tại sao màu bột"), 2: ("cl", "Tại sao trong sữa có
          13: ("ds", "Bé uống sữa rồi nhưng vẫn biếng ăn"), 23: ("nl", "Người đang dùng sữa"), 24: ("nl", "Nếu đang dùng dòng sữa cao"),
          25: ("nl", "Nếu đang dùng sữa mà cơ thể yếu"), 26: ("nl", "Dùng sữa cao năng lượng"), 27: ("mb", "Sữa dành cho phụ nữ mang thai"),
          28: ("mb", "Uống sữa bầu nhiều")}
+# Câu liên quan (cùng tình huống, khác nhóm / khác góc) -> giao diện hiện "Xem thêm" ở cuối câu (HD-02: biếng ăn 13 ↔ 21 …)
+SEE = {13: [21, 9], 21: [13, 20], 5: [14, 22], 14: [5, 22], 22: [5, 14], 12: [15, 16], 15: [12, 16], 16: [12, 15],
+       17: [18], 18: [17], 3: [4], 4: [3], 20: [21, 23], 9: [10, 13], 10: [9], 25: [26], 26: [25, 24], 24: [26]}
 _WORD = re.compile(r"\w+", re.U)
 
 
@@ -104,9 +107,24 @@ def tidy(key, text, used):
         nxt = src[i + 1] if i + 1 < len(src) else ""
         if norm_key(s).rstrip(":. ") in DROP: dropped.append(s); continue
         if key == "e" or s[:1] in "“\"":
-            body = s.strip("“”\" ")
-            out.append("» " + smart_quotes(body)); continue
+            body = smart_quotes(s.strip("“”\" "))
+            # HD-03 (Anti 06/12): lời nói có câu hỏi CỤ THỂ ("Mẹ cho em hỏi: bé đã uống … chưa") -> tách câu hỏi thành ô tích được,
+            # chữ giữ nguyên thứ tự. "Mẹ cho em hỏi thêm vài thông tin…" là câu dẫn, không tách.
+            m = re.match(r"(.*?em hỏi\s*:)\s*(.+)$", body) if key == "k" else None
+            if m and not m.group(2).lower().startswith("thêm"):
+                rest = m.group(2)
+                cut = re.search(r"[.?](?=\s+[A-ZĐÀ-Ỹ])", rest)
+                ask, after = (rest[:cut.end()], rest[cut.end():].strip()) if cut else (rest, "")
+                ask = ask[:1].upper() + ask[1:]
+                if ask.endswith("."): ask = ask[:-1] + "?"
+                out.append("» " + m.group(1)); out.append("? " + ask)
+                if after: out.append("» " + after)
+                continue
+            out.append("» " + body); continue
         s = smart_quotes(s)
+        if s[:1] in "+-" and " Lưu ý: " in s:
+            a, b = s.split(" Lưu ý: ", 1)
+            src.insert(i + 1, "Lưu ý: " + b); s = a   # dòng lưu ý xử lý ở vòng sau như mọi "Lưu ý:"
         if s.startswith("+"): out.append("+ " + s[1:].strip()); continue
         if s.startswith("-"):
             b = s[1:].strip()
@@ -182,7 +200,7 @@ def read(path):
         q2 = fix_typos(q, used)
         title = TITLE.get(stt) or " ".join(q2.split())
         if not title.endswith("?"): title += "?"
-        it = {"stt": stt, "q": title, "q0": q, "g": gk}
+        it = {"stt": stt, "q": title, "q0": q, "g": gk, "see": SEE.get(stt, [])}
         RAW.append({"stt": stt, "q": q})
         for key, lab, val in zip(COLS, labels, r[2:7]):
             raw = clean(val, lab)
