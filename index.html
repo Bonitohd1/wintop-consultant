@@ -172,6 +172,9 @@
  /* HD-07 (Anti 06/12): ở tab Hỏi-Đáp linh vật trợ lý thu nhỏ + mờ bớt, không bong bóng chào — trước đó 58px + bong bóng đè chữ câu trả lời */
  body.on-hoidap #fab{ width:44px; height:44px; bottom:84px; right:10px; opacity:.8; } body.on-hoidap #fab svg{ width:34px; height:34px; }
  body.on-hoidap #fab .fab-hi{ display:none; }
+ /* F01 (góp ý nghiệm thu 12/2026): linh vật nổi 58px che nút / ô nhập ở màn tư vấn và đơn hàng. Ở 2 màn đó ẩn hẳn; trợ lý mở bằng linh vật trên thanh đầu (nút 44px). */
+ body.fab-an #fab{ display:none; }
+ .top button.av{ border:0; padding:0; cursor:pointer; width:44px; height:44px; color:inherit; font:inherit; }
  body.on-hoidap #qalist{ padding-bottom:24px; }
  .qa-foot{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
  .qa-btn{ flex:1 1 auto; min-height:44px; padding:0 14px; border-radius:12px; border:0; background:var(--pri); color:#fff; font:inherit; font-size:13px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; }
@@ -570,7 +573,7 @@
 </head>
 <body>
  <div id="splash"><div class="sp-brand"><div class="sp-w">WINTOP</div><div class="sp-sub">TƯ VẤN DINH DƯỠNG</div><div class="sp-tag">Đồng hành cùng bé · Kiến tạo tương lai</div></div><div class="sp-stage"><div class="sp-ring"></div><img class="sp-mascot" id="spmascot" src="assets/mascot_pair.png" alt="" onerror="this.style.display='none';var f=document.getElementById('spfallback');if(f)f.style.display='flex'"><div id="spfallback" class="sp-logo" style="display:none"></div><div class="orb" style="left:-2%;top:28%"><img class="ob" src="assets/icons/nz_miendich.png" alt="Miễn dịch"></div><div class="orb" style="left:-4%;top:62%"><img class="ob" src="assets/icons/nz_naobo.png" alt="Não bộ"></div><div class="orb" style="right:-2%;top:24%"><img class="ob" src="assets/icons/nz_tieuhoa.png" alt="Tiêu hóa"></div><div class="orb" style="right:-5%;top:54%"><img class="ob" src="assets/icons/nz_chieucao.png" alt="Chiều cao"></div><div class="orb" style="left:50%;bottom:-12%;transform:translateX(-50%)"><img class="ob" src="assets/icons/nz_cannang.png" alt="Cân nặng"></div></div><div class="sp-clock" id="spclock"></div><div class="sp-date" id="spdate"></div></div>
- <div class="top" id="topbar"><button class="hbtn" aria-label="Mở menu" style="background:rgba(255,255,255,.16);color:#fff;margin-right:4px" onclick="openDrawer()"></button><div class="av" id="topmascot"></div><div style="flex:1;min-width:0"><h1 style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Chuyên gia Dinh dưỡng WINTOP</h1><p style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Vẫn là bạn nhưng mạnh hơn gấp trăm lần</p></div><div id="topactions" style="display:flex;gap:8px"></div></div>
+ <div class="top" id="topbar"><button class="hbtn" aria-label="Mở menu" style="background:rgba(255,255,255,.16);color:#fff;margin-right:4px" onclick="openDrawer()"></button><button type="button" class="av" id="topmascot" aria-label="Hỏi trợ lý Wintop" onclick="openAsst()"></button><div style="flex:1;min-width:0"><h1 style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Chuyên gia Dinh dưỡng WINTOP</h1><p style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Vẫn là bạn nhưng mạnh hơn gấp trăm lần</p></div><div id="topactions" style="display:flex;gap:8px"></div></div>
  <div class="wrap"><div id="view"></div></div>
  <div class="tabbar" id="tabbar"></div>
  <div id="fab" onclick="openAsst()"></div>
@@ -1251,7 +1254,9 @@ function renderFeedback(){
  var stars=""; for(var s=0;s<5;s++) stars+=ic("star",16);
  var intro='<div class="card" style="background:linear-gradient(135deg,#FFF4E0,#FFE6C7);border:none;padding:17px"><div style="font-weight:700;font-family:var(--fh);font-size:16.5px;color:#9A5B12">Khách hàng tin dùng Wintop</div><div style="display:flex;gap:3px;color:#E68A2E;margin:7px 0 6px">'+stars+'</div><div style="font-size:12.5px;color:#7a5a1e;line-height:1.55">Phản hồi thực tế từ khách hàng & hệ thống điểm bán đã sử dụng sản phẩm Wintop. Chạm vào ảnh để xem rõ hơn.</div></div>';
  var cards="";
- for(var i=1;i<=FEEDBACK_N;i++){ cards+='<div class="fb-card" onclick="fbZoom('+i+')"><img loading="lazy" src="assets/feedback/fb'+i+'.jpg" alt="Cảm nhận khách hàng Wintop" onerror="this.parentNode.style.display=\'none\'"></div>'; }
+ /* F20 (góp ý nghiệm thu 12/2026): lưới tải 10 ảnh gốc 800px (~1,1 MB) chỉ để hiện ô nhỏ -> chậm trên 4G yếu. Lưới dùng ảnh thu nhỏ WebP 400px
+    (assets/feedback/nho/, ~0,28 MB, dựng bằng tools/anh_nho_feedback.py); chạm mới mở ảnh gốc. Ảnh nhỏ hỏng -> lùi về ảnh gốc, ảnh gốc cũng hỏng -> ẩn ô. */
+ for(var i=1;i<=FEEDBACK_N;i++){ cards+='<div class="fb-card" onclick="fbZoom('+i+')"><img loading="lazy" decoding="async" width="400" height="400" src="assets/feedback/nho/fb'+i+'.webp" alt="Cảm nhận khách hàng Wintop" onerror="if(!this.dataset.g){this.dataset.g=1;this.src=\'assets/feedback/fb'+i+'.jpg\';}else{this.parentNode.style.display=\'none\';}"></div>'; }
  return '<h2>Cảm nhận khách hàng</h2>'+intro+'<div class="fb-grid">'+cards+'</div>';
 }
 
@@ -1614,7 +1619,7 @@ function gqHtml(){
  var raw=(S.growth.q||"").trim(); if(!raw) return "";
  var p=kidPhone(raw), st=(_gq.phone===p)?_gq.state:"";
  function ln(t,warn){ return '<div class="faint" style="font-size:12px;line-height:1.5;margin:2px 0 0'+(warn?';color:#9A5B13':'')+'">'+t+'</div>'; }
- if(!kidPhoneOK(p)) return st==="bad"?ln("Số điện thoại chưa đúng — cần 10 số, bắt đầu bằng 0.",true):"";
+ if(!kidPhoneOK(p)) return st==="bad"?ln(esc(kidPhoneWhy(p)),true):"";
  if(st==="loading") return ln("Đang tìm hồ sơ bé của số này…");
  if(!st) return ln("Bấm “Tìm” để xem các bé của số này.");
  var ks=kidsOfPhone(p), cur=S.growth.baby, note="";
@@ -1676,6 +1681,13 @@ function kidPhone(p){ var d=(""+(p||"")).replace(/\D/g,""); if(d.indexOf("84")==
 /* Máy chủ khoá hồ sơ theo SĐT + tên bé: 2 bé cùng SĐT cùng tên (ô tên là tuỳ chọn) bị GỘP, ngày sinh + số đo đè nhau, không báo. Chặn từ lúc nhập. */
 function dupBabyMsg(ph,ten,dob){ if(!ph) return ""; var bs=babies(),k=kidKey(ten); for(var i=0;i<bs.length;i++){ var x=bs[i]; if(x.phone!==ph||kidKey(x.ten)!==k||x.ngaySinh===dob) continue;
   return "SĐT này đã có bé “"+x.ten+"” sinh ngày "+fmtDate(x.ngaySinh)+". Hai bé cùng SĐT phải KHÁC TÊN (VD “Bo lớn”, “Bo nhỏ”) để hệ thống không gộp nhầm."; } return ""; }
+/* F22 (góp ý nghiệm thu 12/2026): câu báo cũ "cần 10 số, bắt đầu bằng 0" SAI so với luật — 0212345678 đủ 10 số, bắt đầu bằng 0 mà vẫn bị
+   từ chối (đầu số phải 03/05/07/08/09). Một nguồn kidPhoneWhy: nói đúng chỗ sai; hiện NGAY DƯỚI Ô ở bước 1, không chỉ thông báo nổi. */
+function kidPhoneWhy(p){ var d=kidPhone(p); if(kidPhoneOK(d)) return ""; var w;
+ if(!d) w="chưa nhập số."; else if(d.length!==10) w="cần đủ 10 số (đang có "+d.length+" số), VD 0912 345 678.";
+ else if(d.charAt(0)!=="0") w="phải bắt đầu bằng số 0, VD 0912 345 678."; else w="đầu số phải là 03, 05, 07, 08 hoặc 09 (số di động).";
+ return "SĐT chưa đúng — "+w; }
+function buyerPhoneErr(show){ var e=el("buyerphoneerr"); if(!e) return; var m=(show&&S.buyer.phone)?kidPhoneWhy(S.buyer.phone):""; e.textContent=m; e.style.display=m?"":"none"; }
 function kidPhoneOK(p){ var d=kidPhone(p); return d.length===10&&d.charAt(0)==="0"&&"35789".indexOf(d.charAt(1))>=0; }
 /* Ô SĐT (người mua bước 1, tìm bé, lên đơn): DÁN "0912 345 678" / "0912.345.678" / "+84 912 345 678" thì chuẩn hoá NGAY bằng kidPhone
    (cùng luật với kidPhoneOK — không viết luật thứ hai); GÕ thì để nguyên (đổi value giữa lúc gõ làm nhảy con trỏ), rời ô thì chuẩn hoá nốt
@@ -1886,7 +1898,7 @@ function growthOnEditBaby(id,oldKey){ var bs=babies(),ms=measures(),hit=false; b
   if(b.sv&&kidKey(b.ten)!==oldKey){ var t=lsGet(GR_TOMB_KEY,[]); if(t.indexOf(b.sv)<0) t.push(b.sv); lsSet(GR_TOMB_KEY,t); b.sv=""; b.del=[]; ms.forEach(function(m){ if(m.babyId===id) m.sv=0; }); } });
  if(hit){ saveBabies(bs); saveMeasures(ms); } }
 
-function render(){ try{ document.body.classList.toggle("on-hoidap",S.tab==="hoidap"); }catch(e){} el("topmascot").innerHTML=curMascot(); var tb=el("topbar"); if(tb) tb.style.display=(S.tab==="home"?"none":"flex"); var ta=el("topactions"); if(ta) ta.innerHTML=topActions(true); var hb=document.querySelector(".top .hbtn"); if(hb&&!hb.innerHTML) hb.innerHTML=ic("menu",20); renderTabbar(); var v=el("view");
+function render(){ try{ document.body.classList.toggle("on-hoidap",S.tab==="hoidap"); document.body.classList.toggle("fab-an",S.tab==="tuvan"||S.tab==="makeorder"); }catch(e){} el("topmascot").innerHTML=curMascot(); var tb=el("topbar"); if(tb) tb.style.display=(S.tab==="home"?"none":"flex"); var ta=el("topactions"); if(ta) ta.innerHTML=topActions(true); var hb=document.querySelector(".top .hbtn"); if(hb&&!hb.innerHTML) hb.innerHTML=ic("menu",20); renderTabbar(); var v=el("view");
  v.innerHTML = S.tab==="home"?renderHome(): S.tab==="profile"?renderProfile(): S.tab==="stats"?renderStats(): S.tab==="orders"?renderOrders(): S.tab==="makeorder"?renderMakeOrder(): S.tab==="rank"?renderRank(): S.tab==="tuvan"?renderTuVan(): S.tab==="sanpham"?renderProducts(): S.tab==="hoidap"?renderQA(): S.tab==="quiz"?renderQuiz(): S.tab==="km"?renderPromo(): S.tab==="feedback"?renderFeedback(): S.tab==="docs"?renderDocs(): S.tab==="growth"?renderGrowth():renderCSR(); v.style.animation='none';void v.offsetHeight;v.style.animation=''; if(S.tab==="tuvan"){try{saveDraft();}catch(e){}} }
 
 /* ===== TAB 1: WIZARD ===== */
@@ -1897,6 +1909,10 @@ var OBJS=[ {v:"tre_0_12",l:"Trẻ 0–12 tháng"},{v:"tre_1_10",l:"Trẻ 1–19 
 /* Nhãn đối tượng có phân biệt MẸ SAU SINH (postpartum) để không hiện "mang thai" cho mẹ đã sinh. */
 function objLabel(o){ if(o==="pregnant"&&S.user&&S.user.postpartum) return "Mẹ sau sinh / cho con bú"; var m=OBJS.filter(function(x){return x.v===o;})[0]; return m?m.l:(o||""); }
 var HISTS=["Không có","Dị ứng đạm bò","Không dung nạp Lactose","Đang bị tiêu chảy cấp / Viêm ruột cấp","Viêm loét dạ dày - tá tràng","Hội chứng ruột kích thích (IBS)","Tiểu đường","Loãng xương","Vừa phẫu thuật/ốm dậy","Tiền sản giật","Đang dùng thuốc kháng đông","Dị ứng đậu nành / hạt / cá","Bệnh thận / sỏi thận","Khác"];
+/* F14 (góp ý nghiệm thu 12/2026): một danh sách tiền sử cho MỌI đối tượng -> trẻ 0–12 tháng vẫn hiện "Tiền sản giật", "Loãng xương", "thuốc kháng đông". Nay lọc theo đối tượng (histFor). Đổi đối tượng thì bỏ mục không còn hợp (pruneHist) — không để "Tiền sản giật" chọn ở mẹ bầu trôi sang hồ sơ bé rồi lọt vào luật gợi ý. */
+var HIST_ONLY={"Tiền sản giật":["pregnant"],"Loãng xương":["adult","pregnant"],"Đang dùng thuốc kháng đông":["adult","pregnant"],"Viêm loét dạ dày - tá tràng":["adult","pregnant","tre_1_10"],"Hội chứng ruột kích thích (IBS)":["adult","pregnant","tre_1_10"]};
+function histFor(o){ return HISTS.filter(function(h){ var only=HIST_ONLY[h]; return !only||!o||only.indexOf(o)>=0; }); }
+function pruneHist(){ var u=S.user; if(!u||!u.hist||!u.obj) return; var ok=histFor(u.obj); u.hist=u.hist.filter(function(h){ return ok.indexOf(h)>=0; }); }
 function toggleHist(v){ if(v==="Không có"){S.user.hist=["Không có"];} else {S.user.hist=S.user.hist.filter(function(x){return x!=="Không có";}); var i=S.user.hist.indexOf(v); if(i<0)S.user.hist.push(v); else S.user.hist.splice(i,1);} render(); }
 function setNeed(v){ var i=S.needs.indexOf(v); if(i<0)S.needs.push(v); else S.needs.splice(i,1); render(); }
 function setM(k,v){ S.m[k]=v; }
@@ -1910,7 +1926,7 @@ function step1(){ var u=S.user, dyn="";
   if(u.obj==="tre_0_12"||u.obj==="tre_1_10"){ dyn+='<label>Ngày sinh của bé</label><input type="date" value="'+esc(u.dob||"")+'" max="'+nowISO()+'" onchange="setDob(this.value)"/><div id="dobage" class="faint" style="font-size:12px;line-height:1.5;margin:-4px 0 9px">'+dobAgeLine()+'</div>'+/* 27/11/2026 chị Yến (sheet "Nội dung sản phẩm", tab app 27/11): BỎ ô "Con thứ mấy?" + "Sinh thường / Sinh mổ".
    Hệ quả đã biết: nhánh "bé sinh mổ" (bornCsection -> applyCsection thêm Colostrum, câu khoa học csection, lactoNeeded, vùng
    bản đồ) không còn kích hoạt vì không ai chọn được nữa; cột CSV / payload birth, deliv giữ (để trống) cho dữ liệu cũ. */'<label>Sinh non? Số tuần sinh sớm (để trống nếu đủ tháng)</label><input type="number" inputmode="numeric" value="'+esc(u.preterm||"")+'" onchange="setPreterm(this)" oninput="S.user.preterm=this.value" placeholder="VD: 4 — sinh sớm 4 tuần (tối đa 16)"/>'; }
-  dyn+='<label>Tiền sử bệnh lý</label>'+HISTS.map(function(h){var on=u.hist.indexOf(h)>=0;return '<div class="chk '+(on?"on":"")+'" onclick="toggleHist(\''+h+'\')"><span class="bx">'+(on?ic("check",13):"")+'</span>'+h+'</div>';}).join("");
+  pruneHist(); dyn+='<label>Tiền sử bệnh lý</label>'+histFor(u.obj).map(function(h){var on=u.hist.indexOf(h)>=0;return '<div class="chk '+(on?"on":"")+'" onclick="toggleHist(\''+h+'\')"><span class="bx">'+(on?ic("check",13):"")+'</span>'+h+'</div>';}).join("");
   dyn+='<label>Sản phẩm đang dùng (nếu có)</label><input value="'+esc(u.cur)+'" oninput="S.user.cur=this.value" placeholder="Tên sữa đang dùng..."/>'; }
  return stepBar()+
  '<div class="card" style="background:var(--pri-soft);border-color:#cfe0fb"><div class="sec-title" style="margin-top:0"><span class="ico" style="background:#fff;color:var(--pri)">'+ic("userplus",16)+'</span>Thông tin người mua</div>'+
@@ -1922,7 +1938,7 @@ function step1(){ var u=S.user, dyn="";
  (S.consent===false
   ? '<div class="faint" style="font-size:12.5px;line-height:1.55;background:#fff;border:1px dashed #cfe0fb;border-radius:10px;padding:9px 11px;margin-bottom:10px">Không lưu tên và số điện thoại của khách này. Vẫn tư vấn bình thường.</div>'
   : '<label>Tên người mua *</label><input value="'+esc(S.buyer.name)+'" oninput="S.buyer.name=this.value" placeholder="Họ tên"/>'+
-    '<label>Số điện thoại *</label><input type="tel" inputmode="numeric" autocomplete="tel" value="'+esc(S.buyer.phone)+'" oninput="S.buyer.phone=telIn(this,event)" onchange="S.buyer.phone=telOut(this);kidsLookup()" placeholder="SĐT"/>'+
+    '<label>Số điện thoại *</label><input type="tel" inputmode="numeric" autocomplete="tel" value="'+esc(S.buyer.phone)+'" id="buyerphone" aria-describedby="buyerphoneerr" oninput="S.buyer.phone=telIn(this,event);buyerPhoneErr(false)" onchange="S.buyer.phone=telOut(this);buyerPhoneErr(true);kidsLookup()" placeholder="SĐT"/><div id="buyerphoneerr" role="alert" style="display:none;font-size:12.5px;line-height:1.45;color:#B42318;margin:4px 2px 0"></div>'+
     '<label>Địa chỉ</label><input value="'+esc(S.buyer.addr)+'" oninput="S.buyer.addr=this.value" placeholder="(tùy chọn)"/>')+
  '<label>Mua cho ai?</label><div class="chips">'+RELS.map(function(r){return '<div class="chip '+(S.buyer.rel===r?"on":"")+'" onclick="S.buyer.rel=\''+r+'\';render()">'+r+'</div>';}).join("")+'</div>'+
  '</div>'+
@@ -1931,7 +1947,7 @@ function step1(){ var u=S.user, dyn="";
  (S.consent===false?'':'<label>Tên người dùng</label><input value="'+esc(S.user.name)+'" oninput="S.user.name=this.value" placeholder="Họ tên người dùng"/>')+
  '<label>Đối tượng sử dụng *</label><div class="chips">'+OBJS.map(function(o){return '<div class="chip '+(u.obj===o.v?"on":"")+'" onclick="S.user.obj=\''+o.v+'\';render()">'+o.l+'</div>';}).join("")+'</div>'+dyn+'</div>'+
  '<button class="btn" onclick="next1()">Tiếp tục '+ic("arrow",18)+'</button>'; }
-function next1(){ if(S.consent==null){toast("Hỏi khách trước: có đồng ý cho lưu thông tin không?");return;} if(S.consent&&(!S.buyer.name||!S.buyer.phone)){toast("Nhập Tên và SĐT người mua.");return;} if(S.consent&&!kidPhoneOK(S.buyer.phone)){toast("SĐT người mua chưa đúng: cần 10 số, bắt đầu bằng 0 (VD 0912345678).");return;} if(S.consent) S.buyer.phone=kidPhone(S.buyer.phone); if(!S.user.obj){toast("Chọn đối tượng sử dụng.");return;} if(!S.user.gender){toast(isChild()?"Chọn giới tính của bé (biểu đồ chuẩn WHO khác nhau giữa bé trai và bé gái).":"Chọn giới tính của người dùng.");return;} if(isChild()&&S.user.dob){ if(dobMonths()==null){toast("Ngày sinh của bé không hợp lệ.");return;} if(S.consent===true){ var _dm=dupBabyMsg(kidPhone(S.buyer.phone),(S.user.name||"").trim()||"Bé",S.user.dob); if(_dm){toast(_dm);return;} } var _was=applyDob(); if(_was) toast("Theo ngày sinh, bé "+ageLabel(dobMonths())+" — app chuyển sang nhóm “"+objLabel(S.user.obj)+"”."); } if(!S.user.hist.length)S.user.hist=["Không có"]; S.step=2; window.scrollTo(0,0); render(); }
+function next1(){ pruneHist(); if(S.consent==null){toast("Hỏi khách trước: có đồng ý cho lưu thông tin không?");return;} if(S.consent&&(!S.buyer.name||!S.buyer.phone)){toast("Nhập Tên và SĐT người mua.");return;} if(S.consent&&!kidPhoneOK(S.buyer.phone)){ buyerPhoneErr(true); toast(kidPhoneWhy(S.buyer.phone)); try{ el("buyerphone").focus(); }catch(e){} return;} if(S.consent) S.buyer.phone=kidPhone(S.buyer.phone); if(!S.user.obj){toast("Chọn đối tượng sử dụng.");return;} if(!S.user.gender){toast(isChild()?"Chọn giới tính của bé (biểu đồ chuẩn WHO khác nhau giữa bé trai và bé gái).":"Chọn giới tính của người dùng.");return;} if(isChild()&&S.user.dob){ if(dobMonths()==null){toast("Ngày sinh của bé không hợp lệ.");return;} if(S.consent===true){ var _dm=dupBabyMsg(kidPhone(S.buyer.phone),(S.user.name||"").trim()||"Bé",S.user.dob); if(_dm){toast(_dm);return;} } var _was=applyDob(); if(_was) toast("Theo ngày sinh, bé "+ageLabel(dobMonths())+" — app chuyển sang nhóm “"+objLabel(S.user.obj)+"”."); } if(!S.user.hist.length)S.user.hist=["Không có"]; S.step=2; window.scrollTo(0,0); render(); }
 
 function numIn(k,ph){ return '<input type="number" inputmode="decimal" value="'+(S.m[k]!=null?S.m[k]:"")+'" oninput="setM(\''+k+'\',this.value)" placeholder="'+ph+'"/>'; }
 function step2(){ var o=S.user.obj,f="";
@@ -2299,14 +2315,23 @@ function summaryCard(){ var o=S.user.obj; var objL=objLabel(o); var age=ageText(
 /* Các câu ⚠️ 👶 📌 trong r.b (kháng đông, tiểu đường Typ 1, suy dinh dưỡng nặng, khuyến cáo trẻ <24 tháng...) từng KHÔNG được in ra — chỉ nhánh "đóng băng" in r.b. */
 function warnBox(r){ var m=((r&&r.b)||"").match(/(?:⚠️|👶|📌)[^⚠👶📌]*/g); if(!m||!m.length) return ""; return '<div class="card" style="border:none;border-left:4px solid #E0533D;background:#FDECEA;padding:12px 14px;margin-top:10px"><div style="font-weight:700;color:#9B302A;margin-bottom:4px">Lưu ý quan trọng</div>'+m.map(function(x){return '<div style="line-height:1.65;font-size:13.5px;color:#7A2A24;margin-top:5px">'+esc(x.trim())+'</div>';}).join("")+'</div>'; }
 function adviceCard(r){ if(r.freeze) return sh("alert",r.title||"Cảnh báo an toàn","#E0533D","var(--warm-soft)")+'<div class="card" style="border:none;border-left:4px solid #E0533D;background:#FDECEA;padding:14px 16px"><div style="color:#9B302A;line-height:1.7;font-size:14px;font-weight:600;white-space:pre-line">'+esc(r.b)+'</div></div>'; return sh("flame","Tư vấn khoa học","#C2691A","var(--gold-soft)")+'<div class="card" style="background:#FFFAF2;border:none;border-left:4px solid #E68A2E;padding:14px 16px"><div style="line-height:1.7;font-size:14px;color:#5C4A2E;white-space:pre-line">'+esc(sciAdvice())+'</div>'+lactoBox()+'</div>'+warnBox(r); }
-function orderFromRec(){ var r=S.rec; if(!r||r.freeze||!r.prods||!r.prods.length){ toast("Chưa có sản phẩm gợi ý để lên đơn."); return; } r.prods.forEach(function(id){ if(P(id))cartAdd(id,1); }); toast("Đã thêm "+r.prods.length+" SP gợi ý vào đơn — chọn số lượng rồi tạo đơn."); setTab("makeorder"); }
+/* F04 (góp ý nghiệm thu 12/2026): "Lên đơn ngay" ở kết quả và "Lên đơn" từng SP từng cho SỐ LƯỢNG khác nhau (1 hộp / số hộp 1 tháng) và chỉ một nút mang tên + SĐT khách sang đơn. Nay CHUNG một luật: SP chính = số dùng 1 tháng (EXTRA.pm), SP kèm = 1; giỏ đã có đủ thì KHÔNG cộng thêm (bấm lại không nhân đôi); luôn mang người mua sang đơn. */
+function buyerToOrder(){ if(!S.orderBuyer)S.orderBuyer={name:"",phone:""}; if(S.buyer){ if(!S.orderBuyer.name)S.orderBuyer.name=S.buyer.name||""; if(!S.orderBuyer.phone)S.orderBuyer.phone=S.buyer.phone||""; } }
+function recQty(id,main){ var ex=EXTRA[id]||{pm:1}; return main?(ex.pm||1):1; }
+function cartEnsure(id,want){ if(!S.cart)S.cart={}; var cur=S.cart[id]||0; if(cur<want)cartAdd(id,want-cur); }
+function orderFromRec(){ var r=S.rec; if(!r||r.freeze||!r.prods||!r.prods.length){ toast("Chưa có sản phẩm gợi ý để lên đơn."); return; } var n=0; r.prods.forEach(function(id,i){ if(P(id)){ cartEnsure(id,recQty(id,i===0)); n++; } }); buyerToOrder(); toast("Đã đưa "+n+" SP gợi ý vào đơn (SP chính theo số dùng 1 tháng) — kiểm số lượng rồi tạo đơn."); setTab("makeorder"); }
 function actionCard(){ var r=S.rec, canOrder=r&&!r.freeze&&r.prods&&r.prods.length;
  return (canOrder?'<button class="btn ok" style="margin-top:18px;background:linear-gradient(145deg,#34D0B4,#0F9A6A)" onclick="orderFromRec()">'+ic("cart",18)+'Lên đơn ngay '+r.prods.length+' SP gợi ý</button>':'')
   +((canOrder&&r.prods.length>=2)?'<button class="btn sec" style="margin-top:9px" onclick="compareProducts(\''+r.prods[0]+'\',\''+r.prods[1]+'\')">'+ic("calc",16)+'So sánh 2 SP gợi ý</button>':'')
   +'<button class="btn '+(canOrder?'sec':'ok')+'" style="margin-top:'+(canOrder?'9':'18')+'px" onclick="resetTV()">'+ic("plus",18)+'Tư vấn khách mới</button><div class="btnrow"><button class="btn ghost" onclick="S.step=3;render()">Sửa nhu cầu</button><button class="btn sec" onclick="exportCSV()">'+ic("download",16)+'Xuất CSV</button></div><div class="foot-note">Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ. Thông tin mang tính tham khảo khoa học vi chất bổ sung; vui lòng hỏi ý kiến chuyên gia y tế khi gặp triệu chứng bệnh lý phức tạp.</div>'; }
-function thresholdRange(c){ var isZ=(c.metric||"").indexOf("Z-score")>=0; if(isZ) return c.lo!=null?(c.lo.toFixed(1)+"–"+c.hi.toFixed(1)+" kg"):(c.std||""); if(c.status==="pregnant") return "BMI 18.5–22.9"; return (c.std||"18.5–22.9"); }
+/* F15 (góp ý nghiệm thu 12/2026): cân bé SÁT ngưỡng -> cân 10.1 kg, ngưỡng "10.1–14.6 kg" mà kết quả báo Nhẹ cân (ngưỡng thật 10.14). Khi làm tròn 1 chữ số làm số cân TRÙNG mép ngưỡng thì hiện 2 chữ số cho cả số cân lẫn ngưỡng (một nguồn: kgDigits). */
+function kgDigits(c){ if(!c||c.val==null||c.lo==null||c.hi==null||(c.metric||"").indexOf("Z-score")<0) return 1;
+ /* TỪNG SAI (phép thử 06/12, WebKit): chỉ tăng lên 2 chữ số -> cân 7.74 vs ngưỡng 7.742 vẫn hiện "7.74" = "7.74". Tăng tới khi số cân
+    KHÁC mép ngưỡng (tối đa 3 chữ số — cân điện tử đọc tới 10 g). Số cân thật sự TRÙNG mép thì giữ 1 chữ số như cũ. */
+ for(var d=1;d<=3;d++){ var v=c.val.toFixed(d); if((c.val===c.lo||v!==c.lo.toFixed(d))&&(c.val===c.hi||v!==c.hi.toFixed(d))) return d; } return 3; }
+function thresholdRange(c){ var isZ=(c.metric||"").indexOf("Z-score")>=0; var d=kgDigits(c); if(isZ) return c.lo!=null?(c.lo.toFixed(d)+"–"+c.hi.toFixed(d)+" kg"):(c.std||""); if(c.status==="pregnant") return "BMI 18.5–22.9"; return (c.std||"18.5–22.9"); }
 function rangeBarWhite(c){ if(c.lo==null)return ""; var min=Math.min(c.lo,c.val)*0.85,max=Math.max(c.hi,c.val)*1.12,x=function(v){return ((v-min)/(max-min))*100;}; return '<div style="height:8px;border-radius:5px;background:rgba(255,255,255,.28);position:relative"><div style="position:absolute;left:'+x(c.lo).toFixed(0)+'%;width:'+(x(c.hi)-x(c.lo)).toFixed(0)+'%;top:0;height:8px;border-radius:5px;background:rgba(255,255,255,.9)"></div><div style="position:absolute;left:'+x(c.val).toFixed(0)+'%;top:-3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transform:translateX(-7px)"></div></div><div style="display:flex;justify-content:space-between;font-size:10.5px;opacity:.85;margin-top:6px"><span>Thấp</span><span>Chuẩn</span><span>Cao</span></div>'; }
-function heroCard(c,nm){ var grad=c.status==="low"?"linear-gradient(135deg,#F2663C,#C2410C)":c.status==="high"?"linear-gradient(135deg,#F59E0B,#B45309)":c.status==="pregnant"?"linear-gradient(135deg,#3B6FE0,#1E3A8A)":"linear-gradient(135deg,#10A37A,#0B6E4D)"; var val=c.val!=null?c.val.toFixed(1):"--"; /* Nhánh cân/tuổi (metric "Z-score cân/tuổi…"): c.val là CÂN NẶNG kg, không phải Z. TỪNG SAI (ảnh chị Yến 27/11/2026): vòng tròn ghi
+function heroCard(c,nm){ var grad=c.status==="low"?"linear-gradient(135deg,#F2663C,#C2410C)":c.status==="high"?"linear-gradient(135deg,#F59E0B,#B45309)":c.status==="pregnant"?"linear-gradient(135deg,#3B6FE0,#1E3A8A)":"linear-gradient(135deg,#10A37A,#0B6E4D)"; var val=c.val!=null?c.val.toFixed(kgDigits(c)):"--"; /* Nhánh cân/tuổi (metric "Z-score cân/tuổi…"): c.val là CÂN NẶNG kg, không phải Z. TỪNG SAI (ảnh chị Yến 27/11/2026): vòng tròn ghi
    "10.0 Z-score" trong khi 10.0 là 10 kg -> PG đọc nhầm thành Z = 10. */
  var unit=(c.metric||"").indexOf("Z-score")>=0?"kg":(c.status==="pregnant"?"BMI mẹ":"BMI");
  return '<div class="card" style="background:'+grad+';border:none;color:#fff;padding:18px 17px;box-shadow:0 12px 28px rgba(20,40,80,.22)">'+
@@ -2453,12 +2478,16 @@ function trainHtml(items){
    return '<div class="card" style="margin-bottom:8px"><div style="font-weight:600;font-size:13.5px">'+esc(a.title)+'</div><div class="faint" style="margin:2px 0 7px">🎧 Bài nghe'+(a.seconds?' · '+trainFmt(a.seconds):'')+'</div>'
      +(ok?'<audio controls preload="none" src="'+esc(a.url)+'" style="width:100%"></audio>':'<span class="pill">Link lỗi — báo phòng Marketing</span>')+'</div>'; }).join(""); }).join("");
 }
+/* F21 (góp ý nghiệm thu 12/2026): khối "Bài nghe đào tạo" trống vẫn hiện câu "Chưa có bài nghe nào" và tài liệu chưa có link hiện nhãn
+   "Chờ cập nhật link" -> trông như app làm dở. Nay danh sách TRỐNG THẬT thì ẩn cả khối; mục tài liệu chưa có link thì không hiện (nhóm hết mục
+   thì ẩn cả nhóm). LỖI tải vẫn báo lỗi + Thử lại như cũ (lỗi ≠ trống — CLAUDE.md 0.5). */
+function trainFill(b,items){ var w=el("wt-train-wrap"); if(!items||!items.length){ if(w) w.style.display="none"; return; } if(w) w.style.display=""; b.innerHTML=trainHtml(items); }
 function loadTrainAudio(){
  var box=el("wt-train-audio"); if(!box) return;
  var cached=null; try{ cached=JSON.parse(localStorage.getItem(TRAIN_KEY)||"null"); }catch(e){}
- if(cached) box.innerHTML=trainHtml(cached);
+ if(cached) trainFill(box,cached);
  fetch(WINTOP_API+"/training-audio",{headers:wtHeaders()}).then(function(r){ if(!r.ok){ var er=new Error("HTTP "+r.status); er.status=r.status; throw er; } return r.json(); })
-  .then(function(d){ var items=d.items||[]; try{ localStorage.setItem(TRAIN_KEY,JSON.stringify(items)); }catch(e){} var b=el("wt-train-audio"); if(b) b.innerHTML=trainHtml(items); })
+  .then(function(d){ var items=d.items||[]; try{ localStorage.setItem(TRAIN_KEY,JSON.stringify(items)); }catch(e){} var b=el("wt-train-audio"); if(b) trainFill(b,items); })
   .catch(function(err){ var b=el("wt-train-audio"); if(!b) return;
     // 404 = máy chủ chưa có tính năng này (App Sale lên trước khi cập nhật máy chủ) -> ẩn khối, KHÔNG báo "cần mạng"
     if(err&&err.status===404&&!cached){ var w=el("wt-train-wrap"); if(w) w.style.display="none"; return; }
@@ -2471,13 +2500,13 @@ function renderDocs(){
  setTimeout(loadTrainAudio,0);   // khung đã vào trang (renderDocs chỉ trả chuỗi HTML) -> mới tải bài nghe điền vào
  return '<h2>Tài liệu</h2><div class="muted" style="margin:-6px 2px 13px">Tài liệu đào tạo & kiến thức. PDF đào tạo mở trực tiếp trong app; video mở trên YouTube (cần mạng).</div>'+
   '<div id="wt-train-wrap">'+secT("school","var(--pri-soft)","var(--pri)","Bài nghe đào tạo")+'<div id="wt-train-audio"><div class="faint" style="margin:0 2px 12px">Đang tải bài nghe…</div></div></div>'+
-  TAILIEU.map(function(g){ return secT(g.ic,"var(--pri-soft)","var(--pri)",g.cat)+
-    g.items.map(function(it){
+  TAILIEU.map(function(g){ var shown=g.items.filter(function(it){ return (it.url&&it.url!=="")||it.sum; }); if(!shown.length) return ""; return secT(g.ic,"var(--pri-soft)","var(--pri)",g.cat)+
+    shown.map(function(it){
       var has=it.url&&it.url!=="";
       var btn = it.url==="#sanpham" ? '<button class="btn sec" style="width:auto;padding:8px 13px;font-size:12px" onclick="setTab(\'sanpham\')">Mở mục Sản phẩm</button>'
         : (it.id && it.url && it.url.indexOf('assets/docs/')===0) ? '<button class="btn sec" style="width:auto;padding:8px 13px;font-size:12px" onclick="openDoc(\''+it.id+'\')">Xem '+ic("arrow",14)+'</button>'
         : has ? '<a class="btn sec" style="width:auto;padding:8px 13px;font-size:12px;text-decoration:none" href="'+it.url+'" target="_blank" rel="noreferrer">Xem '+ic("arrow",14)+'</a>'
-        : '<span class="pill" style="background:#f1f5f9;color:#94A3B8">Chờ cập nhật link</span>';
+        : '';
       var _hd='<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div style="font-weight:600;font-size:13.5px">'+esc(it.t)+'</div><div class="faint" style="margin-top:2px">'+(KIND[it.k]||"")+(it.note?' · '+esc(it.note):"")+'</div></div>'+btn+'</div>';
       var _sm=it.sum?'<details style="margin-top:9px;border-top:1px solid #eef2f7;padding-top:8px"><summary style="cursor:pointer;font-size:12.5px;color:var(--pri);font-weight:600">🤖 Tóm tắt nhanh (AI)</summary><div class="faint" style="white-space:pre-line;line-height:1.6;margin-top:7px">'+esc(it.sum)+'</div></details>':"";
       return '<div class="card" style="margin-bottom:8px">'+_hd+_sm+'</div>';
@@ -2798,11 +2827,13 @@ function renderOvl(){ var o=el("ovl");
   (S.acc.parent?('<div class="day-card" style="margin-top:10px"><span class="day-ic">'+ic("cart",18)+'</span><div style="flex:1;font-size:12.5px;color:#334155">Đặt bổ sung hàng → tuyến trên: <b>'+esc(S.acc.parent)+'</b></div></div>'):'')+
   '<div style="border-top:1px solid var(--line);margin:14px 0 4px;padding-top:12px"><div style="font-weight:700;font-size:13px;margin-bottom:2px">🔗 Kết nối nhà phân phối</div><div class="faint" style="font-size:11.5px">Định danh &amp; đồng bộ dữ liệu theo đúng NPP của bạn.</div></div>'+
   (function(){ var tn=lsGet("wt_tenant",""),lock=false; try{lock=!!localStorage.getItem("wt_tenant_locked");}catch(e){}
-    var st=tn?('<div class="day-card" style="margin-top:6px"><span class="day-ic" style="background:#DCF3E8;color:#0F9A6A">'+ic("check",18)+'</span><div style="flex:1;font-size:12.5px;color:#334155">Đang gắn NPP: <b>'+esc(tn)+'</b>'+(lock?' · khoá theo link':'')+'</div></div>'):('<div class="day-card" style="margin-top:6px"><span class="day-ic" style="background:#FFF1DC;color:#C2691A">'+ic("alert",18)+'</span><div style="flex:1;font-size:12.5px;color:#334155">Chưa gắn NPP — app đang chạy độc lập, chưa đồng bộ dữ liệu. Nhập mã để kết nối.</div></div>');
+    var st=tn?('<div class="day-card" style="margin-top:6px"><span class="day-ic" style="background:#DCF3E8;color:#0F9A6A">'+ic("check",18)+'</span><div style="flex:1;font-size:12.5px;color:#334155">Đang gắn NPP: <b>'+esc(tn)+'</b>'+(lock?' · khoá theo link':'')+'</div></div>'):('<div class="day-card" style="margin-top:6px"><span class="day-ic" style="background:#FFF1DC;color:#C2691A">'+ic("alert",18)+'</span><div style="flex:1;font-size:12.5px;color:#334155">Chưa gắn NPP — đơn vẫn gửi về hệ thống công ty nhưng chưa thuộc NPP nào (NPP chưa thấy đơn của bạn). Nhập mã để kết nối.</div></div>');
     if(lock) return st;
     return st+'<label style="margin-top:8px">Mã NPP</label><input id="ac_tenant" value="'+esc(tn)+'" placeholder="Mã NPP được cấp"/><label style="margin-top:8px">Khoá kích hoạt (nếu có)</label><input id="ac_token" type="password" placeholder="Dán khoá kích hoạt NPP"/><button class="btn" style="margin-top:9px" onclick="activateNpp()">'+ic("check",16)+'Kết nối NPP</button>';
   })()+
-  '<div class="day-card" style="margin-top:12px"><span class="day-ic">'+ic("lock",18)+'</span><div style="flex:1;font-size:12.5px;color:#334155">Thông tin khách được <b>mã hoá &amp; bảo mật</b> an toàn trên máy.</div></div>'+
+  /* F17 (góp ý nghiệm thu 12/2026): câu cũ "Thông tin khách được mã hoá & bảo mật an toàn trên máy" HỨA QUÁ — chỉ phiên tư vấn đã lưu
+     là mã hoá (RSA, mở bằng mật khẩu quản trị); hồ sơ bé + đơn chờ gửi nằm dạng thường trong bộ nhớ trình duyệt. Câu mới nói đúng từng phần. */
+  '<div class="day-card" style="margin-top:12px"><span class="day-ic">'+ic("lock",18)+'</span><div style="flex:1;font-size:12.5px;color:#334155;line-height:1.5">Phiên tư vấn lưu trên máy được <b>mã hoá</b>, chỉ quản trị mở được. Hồ sơ bé và đơn chờ gửi lưu dạng thường trên máy này — không cho người khác dùng chung máy.</div></div>'+
   '<div class="faint" style="text-align:center;margin-top:14px">Wintop Consultant · v3.2 · Offline-first</div>'+
   '<button class="btn" style="margin-top:12px" onclick="closeOvl()">Xong</button></div></div>'; return; }
  o.innerHTML="";
@@ -2867,9 +2898,11 @@ var FAB_HELLOS=['Hi 👋','Chào bạn!','Cần giúp gì?','Hỏi mình nhé!',
 function greetTime(){ var h=new Date().getHours(); if(h<11)return ['Chào buổi sáng! ☀️','Sáng tốt lành nhé!','Bắt đầu ngày mới thôi! 💪']; if(h<14)return ['Chào buổi trưa!','Trưa rồi, nghỉ tay chút nhé 🍵']; if(h<18)return ['Chào buổi chiều!','Chiều hiệu quả nhé!']; return ['Chào buổi tối! 🌙','Tối rồi, cố thêm chút nhé!']; }
 var GREET_ASK=['Hôm nay tư vấn được mấy khách rồi? 😊','Cần mình gợi ý sản phẩm không?','Nhớ đo BMI trước khi tư vấn nhé!','Rảnh thì làm phiêu lưu Học viện nhé! 🎓','Uống nước chưa? Nghỉ tay tí nào 💧','Có khách khó chốt? Hỏi mình nhé!','Kiểm tồn kho trước khi lên đơn nhé!'];
 function greetLine(){ var p=greetTime().concat(GREET_ASK); return p[Math.floor(Math.random()*p.length)]; }
-function fabHi(){ var b=el('fabhi'); if(!b||(typeof asstOpen!=='undefined'&&asstOpen)||S.tab==='hoidap')return; b.textContent=greetLine(); b.classList.add('show'); setTimeout(function(){ if(b)b.classList.remove('show'); },3600); }
+var FAB_QUIET=['tuvan','makeorder','hoidap'], fabHiAt=0;
+function fabHi(){ var b=el('fabhi'); if(!b||(typeof asstOpen!=='undefined'&&asstOpen)||FAB_QUIET.indexOf(S.tab)>=0)return; if(Date.now()-fabHiAt<5*60000)return; fabHiAt=Date.now(); b.textContent=greetLine(); b.classList.add('show'); setTimeout(function(){ if(b)b.classList.remove('show'); },3600); }
 /* Thỉnh thoảng gửi 1 thông báo chào hỏi/hỏi han (giống app MKT), có chặn spam 9 phút */
-function greetNotif(){ try{ if(typeof document!=='undefined'&&document.visibilityState!=='visible')return; var last=lsGet('wt_greet_at',0); if(Date.now()-last<9*60000)return; lsSet('wt_greet_at',Date.now()); pushNotif('spark', greetTime()[0], GREET_ASK[Math.floor(Math.random()*GREET_ASK.length)]); var ta=el('topactions'); if(ta&&typeof topActions==='function')ta.innerHTML=topActions(true); }catch(e){} }
+/* F05 (góp ý nghiệm thu 12/2026): lời chào từng vào CHUÔNG 12 phút/lần và bong bóng linh vật bật 16 giây/lần -> chuông đầy câu chào, thông báo thật bị chìm; bong bóng che nút khi PG đang nhập. Nay: lời chào vào chuông tối đa 1 lần / ngày; bong bóng tối đa 1 lần / 5 phút và KHÔNG hiện ở màn tư vấn, đơn hàng, Hỏi-Đáp (FAB_QUIET). */
+function greetNotif(){ try{ if(typeof document!=='undefined'&&document.visibilityState!=='visible')return; var day=new Date().toDateString(); if(lsGet('wt_greet_day','')===day)return; lsSet('wt_greet_day',day); lsSet('wt_greet_at',Date.now()); pushNotif('spark', greetTime()[0], GREET_ASK[Math.floor(Math.random()*GREET_ASK.length)]); var ta=el('topactions'); if(ta&&typeof topActions==='function')ta.innerHTML=topActions(true); }catch(e){} }
 function renderFab(){ var f=el('fab'); if(f) f.innerHTML=curMascot()+'<span class="dot"></span><span class="fab-hi" id="fabhi"></span>'; var g=el('gamefab'); if(g) g.innerHTML=ic('gift',27)+'<span class="gbadge">MỚI</span>'; }
 function openGame(){ var o=el('ovl'); if(!o)return; o.innerHTML='<div class="modal" onclick="if(event.target===this)closeOvl()"><div class="modal-c" style="text-align:center;padding:26px 20px"><div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#C9A0FF,#7C5CE0);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#fff;box-shadow:0 10px 22px rgba(124,92,224,.4)">'+ic("gift",38)+'</div><div style="font-weight:800;font-family:var(--fh);font-size:19px;color:#10357A">Vòng quay may mắn</div><div style="display:inline-block;background:#F1ECFF;color:#7C5CE0;font-weight:800;font-size:11px;letter-spacing:.5px;padding:5px 14px;border-radius:999px;margin-top:9px">SẮP RA MẮT</div><div class="muted" style="margin-top:13px;line-height:1.65;font-size:13.5px">Tích điểm mỗi đơn · quay thưởng · đổi quà cho khách hàng thân thiết. Tính năng đang được phát triển — hãy đón chờ! 🎁</div><button class="btn" style="margin-top:18px" onclick="closeOvl()">Đã hiểu</button></div></div>'; }
 function setMascot(id){ S.mascotId=id; MASCOT=MASCOTS[id]||MASCOTS.lion; renderFab(); render(); var av=el('asstav'); if(av) av.innerHTML=curMascot(); }
@@ -3396,16 +3429,8 @@ function renderStats(){
   '<div class="rhead"><span class="rh-ic" style="background:var(--gold-soft);color:var(--gold)">'+ic("trophy",16)+'</span>Top sản phẩm gợi ý</div><div class="card">'+topHtml+'</div>'+
   '<div class="rhead"><span class="rh-ic" style="background:var(--pri-soft);color:var(--pri)">'+ic("spark",16)+'</span>Mục tiêu tháng</div><div class="card"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:7px"><span>'+rng.mo+' / '+TARGET+' khách</span><span style="color:'+(goalPct>=100?"#0F9A6A":"#C2691A")+'">'+goalPct+'%</span></div><div style="height:11px;border-radius:7px;background:#EEF2F7;overflow:hidden"><div style="height:11px;width:'+goalPct+'%;border-radius:7px;background:linear-gradient(90deg,#34D0B4,#0F9A6A)"></div></div><div class="faint" style="margin-top:7px">'+(goalPct>=100?"Đã đạt mục tiêu tháng! 🎉":("Còn "+(TARGET-rng.mo)+" khách nữa để đạt mục tiêu tháng."))+'</div></div>';
 }
-function markOrdered(){
- var prods=(S.rec&&S.rec.prods)?S.rec.prods:[];
- if(!prods.length){ toast("Chưa có sản phẩm đề xuất để lên đơn."); return; }
- if(!S.cart)S.cart={};
- prods.forEach(function(id,i){ var ex=EXTRA[id]||{pm:1}; S.cart[id]=(S.cart[id]||0)+(i===0?(ex.pm||1):1); });
- if(!S.orderBuyer)S.orderBuyer={name:"",phone:""};
- if(S.buyer){ if(!S.orderBuyer.name)S.orderBuyer.name=S.buyer.name||""; if(!S.orderBuyer.phone)S.orderBuyer.phone=S.buyer.phone||""; }
- setTab("makeorder");
-}
-function orderProduct(id){ if(!id){ return markOrdered(); } if(!S.cart)S.cart={}; var ex=EXTRA[id]||{pm:1}; S.cart[id]=(S.cart[id]||0)+(ex.pm||1); if(!S.orderBuyer)S.orderBuyer={name:"",phone:""}; if(S.buyer){ if(!S.orderBuyer.name)S.orderBuyer.name=S.buyer.name||""; if(!S.orderBuyer.phone)S.orderBuyer.phone=S.buyer.phone||""; } setTab("makeorder"); }
+function markOrdered(){ return orderFromRec(); }
+function orderProduct(id){ if(!id){ return orderFromRec(); } var r=S.rec; var at=(r&&r.prods)?r.prods.indexOf(id):-1; cartEnsure(id,recQty(id,at<=0)); buyerToOrder(); setTab("makeorder"); }
 
 /* ---------- ADMIN: MỞ KHOÁ + GIẢI MÃ ---------- */
 function deriveAesFromPass(pass,saltB64,usage){
@@ -3781,10 +3806,17 @@ function submitOrder(){
    ((b.name||b.phone)?('<div class="faint" style="margin:2px 0 8px">Khách: <b style="color:#111">'+esc(b.name||"—")+'</b>'+(b.phone?(' · '+esc(b.phone)):"")+'</div>'):'<div class="faint" style="margin:2px 0 8px">Khách lẻ tại quầy</div>')+
    '<div style="max-height:44vh;overflow:auto">'+rows+'</div>'+
    '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--pri-soft)"><div style="font-size:12.5px;color:var(--pri-dark)">'+totQty+' '+aggUnit(items)+' · '+items.length+' SP · '+esc(S.acc.area||"điểm bán")+'</div></div>'+
-   '<div class="faint" style="text-align:center;margin:10px 0 2px;font-size:11px">Đơn được ghi nhận & trừ tồn tại điểm bán, đang đồng bộ về hệ thống khi có mạng.</div>'+
+   '<div class="faint" id="ordsyncnote" style="text-align:center;margin:10px 0 2px;font-size:11px;line-height:1.5">'+esc(orderSyncNote())+'</div>'+
    '<div style="display:flex;gap:9px;margin-top:12px"><button class="btn ghost" style="flex:1" onclick="closeOvl()">Quay lại</button><button class="btn ok" style="flex:2" onclick="doSubmitOrder()">'+ic("check",17)+'Xác nhận đặt đơn</button></div>'+
    '</div></div>';
 }
+/* F18 (góp ý nghiệm thu 12/2026): hộp xác nhận + lời báo sau khi đặt luôn ghi "đang đồng bộ về hệ thống" kể cả khi máy MẤT MẠNG hoặc CHƯA
+   gắn NPP. Nay nói theo trạng thái thật (một nguồn orderSyncNote / orderSyncShort). Gửi thật vẫn do flushOrders + hàng chờ như cũ. */
+function orderSyncState(){ var on=(typeof navigator==="undefined"||navigator.onLine!==false); return !on?"offline":(wtTenant()?"npp":"no_npp"); }
+function orderSyncNote(){ var s=orderSyncState(); return s==="offline"?"Máy đang mất mạng: đơn được ghi nhận và trừ tồn tại điểm bán, nằm chờ trên máy — tự gửi về hệ thống khi có mạng."
+ :(s==="no_npp"?"Đơn được ghi nhận và trừ tồn tại điểm bán, gửi về hệ thống công ty. App chưa gắn NPP nên NPP chưa thấy đơn này (gắn ở Tài khoản)."
+ :"Đơn được ghi nhận, trừ tồn tại điểm bán và gửi về NPP "+wtTenant()+" ngay sau khi bấm."); }
+function orderSyncShort(){ var s=orderSyncState(); return s==="offline"?"đang chờ mạng để gửi":(s==="no_npp"?"đang gửi về hệ thống (chưa gắn NPP)":"đang gửi về NPP"); }
 function doSubmitOrder(){
  if(S._submitting) return; /* chốt chống double-tap: tránh tạo đơn trùng */
  var cart=S.cart||{}; var items=Object.keys(cart).filter(function(k){return cart[k]>0;});
@@ -3795,7 +3827,7 @@ function doSubmitOrder(){
  pushNotif("cart","Đã tạo đơn hàng",totQty+" "+aggUnit(items)+" · "+items.length+" SP"+(b.name?(" · "+b.name):"")+" · Chờ đẩy về NPP");
  S.cart={}; S.orderBuyer={name:"",phone:""}; S.moMore=false;
  closeOvl();
- toast("✅ Đã tạo đơn: "+names.join(", ")+". Tổng "+totQty+" "+aggUnit(items)+" · đang đồng bộ về hệ thống."); celebrate('Chốt đơn thành công! 🎉'); setTimeout(function(){try{if(navigator.onLine)flushOrders(true);}catch(e){}},400);
+ toast("✅ Đã tạo đơn: "+names.join(", ")+". Tổng "+totQty+" "+aggUnit(items)+" · "+orderSyncShort()+"."); celebrate('Chốt đơn thành công! 🎉'); setTimeout(function(){try{if(navigator.onLine)flushOrders(true);}catch(e){}},400);
  setTab("orders");
 }
 
