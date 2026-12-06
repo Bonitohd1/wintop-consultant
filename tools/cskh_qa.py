@@ -17,7 +17,6 @@ tệp đổi thứ tự thì script DỪNG chứ không gán nhầm nhóm.
     python tools/cskh_qa.py "<…xlsx>" --check                          -> chỉ so, khác thì thoát 1 (dùng trong phép thử)
 """
 import json, os, re, sys, unicodedata
-import openpyxl
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -169,6 +168,9 @@ RAW = []
 
 
 def read(path):
+    # Nạp openpyxl Ở ĐÂY, không ở đầu tệp: tests/test_hoi_dap.py import tệp này chỉ để mượn luật biên tập (không đọc xlsx).
+    # TỪNG SAI 06/12/2026: nạp ở đầu tệp -> máy CI (không cài openpyxl) đỏ test_hoi_dap "No module named 'openpyxl'".
+    import openpyxl
     wb = openpyxl.load_workbook(path, data_only=True)
     by = {ws.title.strip(): ws for ws in wb.worksheets}
     ds, tl = by.get("Danh sách câu hỏi"), by.get("Trả lời")
