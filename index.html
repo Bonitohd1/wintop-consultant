@@ -2947,13 +2947,23 @@ function asstSend(t){ t=(t||'').trim(); if(!t)return; asstLog.push({r:'u',t:t});
   if(inp) inp.focus();
 }
 function asstProd(dq){ var f=null; PRODUCTS.forEach(function(x){ if(f)return; var key=deburr(x.name.replace(/[Ww]intop/,'')).trim(); if(key && dq.indexOf(key)>=0) f=x; }); if(!f){ PRODUCTS.forEach(function(x){ if(f)return; if(deburr(x.name+' '+x.tag+' '+x.audience+' '+(x.claims||[]).join(' ')).indexOf(dq)>=0) f=x; }); } return f; }
+/* Câu có hỏi GIÁ không (chữ đã bỏ dấu). Đọc theo TỪNG CHỮ: "gia" đứng riêng là hỏi giá, trừ từ ghép khác nghĩa (gia đình, giá trị, tham gia,
+   đánh giá, gia vị, gia tăng…). TỪNG SAI (phép thử 06/12): luật cụm cố định bỏ lọt "giá BA bao nhiêu". */
+function asksPrice(d){ var w=d.split(/[^a-z0-9]+/), s=" "+w.join(" ")+" "; /* so CỤM theo chữ nguyên: "thoi gian" từng khớp "hoi gia" */
+ if(/ (bao nhieu tien|bang gia|bao gia|hoi gia) /.test(s)) return true;
+ for(var i=0;i<w.length;i++){ if(w[i]!=="gia") continue; if(/^(tham|quoc|danh|chuyen|dai|sang|tac)$/.test(w[i-1]||"")) continue;
+  if(/^(dinh|tri|vi|tang|han|su|nhap|cam|toc|hoa|mao|lap|truong|giam|thuoc|toc|ngheo|lai|tien)$/.test(w[i+1]||"")) continue; return true; } return false; }
 function asstAnswer(raw){ var d=deburr(raw);
   if(/(dau da day|da day|ruot kich thich|hoi chung ruot|tieu chay|bat dung nap lactose|di ung dam bo|di ung dam sua|tieu duong thai ky)/.test(d)) return '⚠️ Trường hợp này có dấu hiệu cần thăm khám (dạ dày, hội chứng ruột kích thích, tiêu chảy, bất dung nạp lactose, dị ứng đạm bò sữa, hoặc tiểu đường thai kỳ). Nên hướng dẫn khách đi khám bác sĩ chuyên khoa trước — CHƯA tư vấn sữa để đảm bảo an toàn cho khách.';
   if(/(don hang|don cua toi|kiem tra don|tra cuu don|bao nhieu don|order)/.test(d)){ var q=(typeof orderQueue==='function')?orderQueue():[]; if(!q.length) return 'Hiện chưa có đơn nào. Bấm "Lên đơn" ở trang chủ để tạo đơn mới nhé.'; var pend=q.filter(function(o){return !o.sent;}).length, lon=q.reduce(function(s,o){return s+(o.qty||0);},0); var last=q.slice(-3).reverse().map(function(o){return '• '+(o.name||'Đơn')+' ×'+o.qty+' lon'+(o.sent?' (đã đồng bộ)':' (chờ đồng bộ)');}).join('\n'); return '📦 Bạn có '+q.length+' đơn · '+lon+' lon · '+pend+' đơn đang đồng bộ về hệ thống.\nGần nhất:\n'+last; }
   var pStock=/(ton kho|con hang|con bao nhieu|het hang|con may|con lon)/.test(d);
   var prod=asstProd(d);
+  /* Anh Đức chốt 06/12/2026 (trả lời góp ý nghiệm thu F02): app KHÔNG tư vấn / công khai GIÁ — mỗi NPP có cơ chế giá riêng, giá sẽ đi qua DMS.
+     TỪNG SÓT: đơn + so sánh SP đã bỏ giá từ 07/2026 (4e84a99) nhưng Trợ lý vẫn đáp "Giá tham khảo …/lon" khi hỏi về 1 sản phẩm. */
+  if(asksPrice(d))
+   return (prod?'🥛 '+prod.name+'\n':'')+'💬 App không báo giá: giá bán theo chính sách của nhà phân phối / điểm bán. Bạn hỏi quản lý điểm bán hoặc NPP để báo giá cho khách nhé.'+(prod?'\n👉 Tab Sản phẩm có thành phần, HSCB, hướng dẫn chốt.':'');
   if(pStock){ if(prod){ var lv=(typeof stockLevel==='function')?stockLevel(prod.id):null; return '📊 '+prod.name+': '+(lv==null?'chưa thiết lập tồn kho tại điểm bán.':(lv<=0?'ĐÃ HẾT HÀNG tại điểm bán.':'còn '+lv+' lon tại điểm bán.')); } return 'Bạn muốn kiểm tồn sản phẩm nào? Ví dụ: "còn hàng Colostrum không".'; }
-  if(prod){ var e=EXTRA[prod.id]||{}; return '🥛 '+prod.name+' — '+prod.tag+'.\n👶 Đối tượng: '+prod.audience+'\n✨ Nổi bật: '+(prod.claims||[]).slice(0,2).join('; ')+(e.price?('\n💰 Giá tham khảo: '+fmtk(e.price)+'/lon'):'')+'\n👉 Mở tab Sản phẩm để xem thành phần, HSCB, hướng dẫn chốt sale.'; }
+  if(prod){ var e=EXTRA[prod.id]||{}; return '🥛 '+prod.name+' — '+prod.tag+'.\n👶 Đối tượng: '+prod.audience+'\n✨ Nổi bật: '+(prod.claims||[]).slice(0,2).join('; ')+'\n👉 Mở tab Sản phẩm để xem thành phần, HSCB, hướng dẫn chốt sale.'; }
   /* Hỏi-Đáp mới không còn trường a/tags: trả câu hỏi + Hướng xử lý nguyên văn, mời mở tab Hỏi-Đáp xem đủ 5 phần */
   for(var i=0;i<QA.length;i++){ if(d.length>=3&&deburr(QA[i].q+'\n'+(QA[i].q0||'')).indexOf(d)>=0) return '💬 '+QA[i].q+'\n\nHướng xử lý:\n'+qaPlain(QA[i].x)+'\n\n👉 Mở tab Hỏi-Đáp để xem đủ 5 phần (hỏi khai thác, nguyên nhân, kết thúc, nguyên tắc).'; }
   if(/(dong vien|met|chan|ap luc)/.test(d)) return 'Bạn đang làm rất tốt! Mỗi khách được tư vấn đúng là một gia đình khoẻ hơn. Cố thêm chút nhé! 💪';

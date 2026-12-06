@@ -11,10 +11,11 @@
   F20 lưới Cảm nhận khách hàng dùng ảnh nhỏ WebP (tổng < 0,4 MB), chạm vẫn mở ảnh gốc
   F21 tài liệu chưa có link không hiện; bài nghe trống thật thì ẩn khối, LỖI tải vẫn báo lỗi
   F22 SĐT sai nói đúng chỗ sai (đầu số 03/05/07/08/09), hiện ngay dưới ô
+  F02 (anh Đức chốt 06/12) app KHÔNG công khai giá: Trợ lý không nêu giá, hỏi giá -> 'giá theo NPP / điểm bán'; các màn chính không lộ số giá
     python tests/test_gop_y_nghiem_thu.py              -> phải ĐẠT
     MUT=<kiểu> python tests/test_gop_y_nghiem_thu.py   -> phải SAI: fab_hien, don_le (luồng đơn cũ), chao_day (chuông 9 phút),
        bong_tv (bong bóng ở màn tư vấn), hist_chung (1 danh sách tiền sử), so_trung (ngưỡng 1 chữ số), bao_mat_cu, dong_bo_cu,
-       anh_goc (lưới ảnh 800px), link_cho, sdt_cu (câu SĐT cũ)
+       anh_goc (lưới ảnh 800px), link_cho, sdt_cu (câu SĐT cũ), gia_cu (Trợ lý nêu giá), hoi_gia (hỏi giá không được trả lời)
 Chặn mọi lời gọi ra ngoài (bài nghe trả bằng máy chủ giả): không ghi gì lên máy chủ thật."""
 import functools, http.server, json, os, shutil, socketserver, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
@@ -69,6 +70,10 @@ elif MUT == "link_cho":
     mut(": '';\n      var _hd=", ": '<span class=\"pill\">Chờ cập nhật link</span>';\n      var _hd=")
 elif MUT == "sdt_cu":
     mut('w="đầu số phải là 03, 05, 07, 08 hoặc 09 (số di động).";', 'w="cần 10 số, bắt đầu bằng 0.";')
+elif MUT == "gia_cu":   # Trợ lý đáp "Giá tham khảo …/lon" như trước 06/12
+    mut("+'"+chr(92)+"n👉 Mở tab Sản phẩm để xem thành phần", "+(EXTRA[prod.id]&&EXTRA[prod.id].price?('"+chr(92)+"n💰 Giá tham khảo: '+fmtk(EXTRA[prod.id].price)+'/lon'):'')+'"+chr(92)+"n👉 Mở tab Sản phẩm để xem thành phần")
+elif MUT == "hoi_gia":   # bỏ câu trả lời "app không báo giá"
+    mut("  if(asksPrice(d))", "  if(false)")
 elif MUT: sys.exit("[DUNG] MUT lạ: " + MUT)
 open(idx, "w", encoding="utf-8").write(h)
 
@@ -252,6 +257,31 @@ with sync_playwright() as p:
         check(T("F22 bấm Tiếp với SĐT sai: ở lại bước 1, con trỏ về ô SĐT"), pg.evaluate("S.step===1&&document.activeElement&&document.activeElement.id==='buyerphone'"))
         pg.fill("#buyerphone", "0912345678"); pg.locator("#buyerphone").dispatch_event("change"); pg.wait_for_timeout(150)
         check(T("F22 SĐT đúng: hết báo lỗi"), not shown(pg, "#buyerphoneerr"))
+
+        # ---------- F02 (anh Đức 06/12: app KHÔNG tư vấn / công khai giá — mỗi NPP giá riêng, qua DMS) ----------
+        def ask(q):
+            pg.evaluate("openAsst()"); pg.wait_for_timeout(250)
+            n0 = pg.evaluate("document.getElementById('asstlog').children.length")
+            pg.fill("#asstin", q); pg.press("#asstin", "Enter"); pg.wait_for_timeout(900)
+            a = pg.evaluate(f"[...document.getElementById('asstlog').children].slice({n0}).map(e=>e.textContent).join('|')")
+            pg.evaluate("try{closeAsst()}catch(e){}"); pg.wait_for_timeout(450); return a
+        prices = pg.evaluate("Object.keys(EXTRA).filter(k=>EXTRA[k].price).map(k=>fmtk(EXTRA[k].price))")
+        a1 = ask("Wintop BA")
+        check(T("F02 Trợ lý hỏi về 1 SP: không còn 'Giá tham khảo' / con số giá"), a1 and "Giá tham khảo" not in a1 and not any(x in a1 for x in prices), a1[:200])
+        a2 = ask("giá BA bao nhiêu")
+        check(T("F02 Trợ lý hỏi giá: nói rõ app không báo giá, giá theo NPP / điểm bán, không nêu số"), "không báo giá" in a2 and not any(x in a2 for x in prices), a2[:200])
+        a3 = ask("gia đình em uống BA được không")
+        check(T("F02 câu có chữ 'gia đình' KHÔNG bị hiểu nhầm là hỏi giá"), "không báo giá" not in a3, a3[:160])
+        a4 = ask("có cần đổi sữa để bé tăng cân nhanh hơn")   # câu Hỏi-Đáp 16 có "thời gian" — từng khớp nhầm cụm "hoi gia"
+        check(T("F02 câu Hỏi-Đáp (có chữ 'thời gian') vẫn ra Hướng xử lý, không bị chặn thành câu hỏi giá"), "Hướng xử lý" in a4 and "không báo giá" not in a4, a4[:160])
+        leak = []
+        for js in ("setTab('home')", "setTab('sanpham')", "setTab('makeorder')", "setTab('orders')", "setTab('km')",
+                   "S.cart={};S.cart[PRODUCTS[0].id]=2;setTab('makeorder');submitOrder()"):
+            pg.evaluate(js); pg.wait_for_timeout(300)
+            txt = pg.evaluate("document.body.innerText")
+            leak += [(js, x) for x in prices if x in txt]
+            pg.evaluate("closeOvl()"); pg.wait_for_timeout(450)
+        check(T("F02 các màn chính + hộp xác nhận đơn: không lộ con số giá nào"), not leak, leak[:3])
 
         check(T("không tràn ngang (màn tư vấn)"), pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
         errs[:] = [e for e in errs if "Response served by service worker is an error" not in e]
