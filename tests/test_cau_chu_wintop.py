@@ -104,9 +104,9 @@ with sync_playwright() as p:
         lst = pg.evaluate("document.getElementById('view').innerText")
         check(T('KHÁCH: danh mục sản phẩm không có Baby và Kao IQ'), 'Wintop Baby' not in lst and 'Wintop KaoIQ' not in lst and 'KaoIQ' not in lst.split('Wintop BA')[0] if False else ('Wintop Baby' not in lst and 'KaoIQ' not in lst and 'Kao IQ' not in lst), lst[:200])
         pg.evaluate("S.guest=false;render()")
-        k = pg.evaluate("[...document.querySelectorAll('#view .prow')].map(e=>[e.querySelector('b').textContent,e.querySelectorAll('img').length])")
-        lst = pg.evaluate("document.getElementById('view').innerText")
-        check(T('danh mục (thiết kế 10/12): 4 SP trẻ em ở dạng dòng KHÔNG ảnh lon, sau câu sữa mẹ; 5 thẻ người lớn có ảnh'), len(k) == 4 and all(n == 0 for _, n in k) and 'Sữa mẹ là thức ăn tốt nhất' in lst and pg.evaluate("document.querySelectorAll('#view .pgrid .pcard img').length") == 5, k)
+        k = pg.evaluate("""(()=>{const t=document.getElementById('view').innerHTML,sme=t.indexOf('Sữa mẹ là thức ăn tốt nhất');return ['colostrum','baby','ba','kaoiq'].map(id=>{const i=t.indexOf("S.openProd='"+id+"'");return [id,i>sme&&sme>=0]})})()""")
+        n = pg.evaluate("document.querySelectorAll('#view .pgrid .pcard img').length")
+        check(T('danh mục (anh Đức 10/12: app chỉ để tư vấn): 9 thẻ đều có ảnh lon; 4 SP trẻ em đứng SAU câu sữa mẹ'), n == 9 and all(b for _, b in k), (n, k))
 
         # Trình khách
         pg.evaluate("openPresent();presGo('sanpham')"); pg.wait_for_timeout(300)
