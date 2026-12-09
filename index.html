@@ -200,6 +200,27 @@
  .pres-t{display:block;font-weight:800;font-size:16px;line-height:1.2;color:var(--ink)}
  .pres-s{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--muted)}
  .pres-go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri)}
+ /* Thanh trên + nút quà + khối Lưu ý — nâng cấp 10/12/2026, cùng tông xanh / vàng của app */
+ .top{ overflow:hidden; box-shadow:0 4px 0 rgba(16,53,122,.35),0 14px 24px -16px rgba(16,53,122,.6); }
+ .top::before{ content:""; position:absolute; left:-20%; right:-20%; top:-120%; height:170%; border-radius:50%; background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0)); pointer-events:none; }
+ .top>*{ position:relative; }
+ .top h1.top-t{ margin:0; font-size:17px; font-weight:900; line-height:1.1; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+ .top .top-k{ margin:2px 0 0; font-size:11px; font-weight:600; line-height:1.2; opacity:.88; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+ @media (max-width:379px){ .top{ gap:7px; padding-left:12px; padding-right:12px; } .top #topactions{ gap:6px!important; } .top h1.top-t{ font-size:15px; } .top .top-k{ font-size:10.5px; } }
+ .hb-gift{ background:linear-gradient(180deg,#FFD978,#E3A92A); color:#4A2E00; box-shadow:0 3px 0 #9A6A0E; }
+ .hb-new{ position:absolute; top:-5px; right:-6px; padding:2px 6px; border-radius:999px; background:#E11D48; color:#fff; font-size:9.5px; font-weight:800; line-height:1.2; box-shadow:0 2px 5px rgba(0,0,0,.2); }
+ .pwbox{ margin:10px 0 12px; border-radius:18px; background:#fff; overflow:hidden; box-shadow:0 4px 0 #F3D6D2,0 16px 26px -22px rgba(180,48,42,.5); }
+ .pw-h{ display:flex; align-items:center; gap:10px; padding:12px 14px; background:linear-gradient(180deg,#FDECEA,#FFF5F3); }
+ .pw-h b{ flex:1; font-family:var(--fh); font-weight:800; font-size:15px; color:#9B302A; }
+ .pw-hic{ display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:#E0533D; color:#fff; box-shadow:0 3px 0 #A8341F; }
+ .pw-tag{ flex:none; padding:4px 9px; border-radius:999px; background:#fff; color:#9B302A; font-size:11px; font-weight:700; }
+ .pwbox ul{ list-style:none; margin:0; padding:6px 14px 12px; }
+ .pwbox li{ display:flex; gap:10px; padding:9px 0; border-top:1px solid #F4EEEC; font-size:13.5px; line-height:1.55; color:#3A2A28; }
+ .pwbox li:first-child{ border-top:0; }
+ .pw-ic{ flex:none; display:grid; place-items:center; width:26px; height:26px; border-radius:8px; margin-top:1px; }
+ .pw-warn .pw-ic{ background:#FDECEA; color:#C2381F; } .pw-ok .pw-ic{ background:var(--health-soft); color:var(--health); }
+ .pw-box .pw-ic{ background:var(--gold-soft); color:var(--gold); } .pw-note .pw-ic{ background:var(--pri-soft); color:var(--pri); }
+ .pw-prio .pw-ic{ background:#FFF4DC; color:#B7791F; }
  .pgrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
  .pcard{ display:flex; flex-direction:column; background:#fff; border-radius:20px; overflow:hidden; cursor:pointer; box-shadow:0 4px 0 #E2E8F0,0 18px 28px -20px rgba(20,40,80,.5); transition:transform .15s ease; }
  .pcard:active{ transform:translateY(2px); }
@@ -613,7 +634,7 @@
 </head>
 <body>
  <div id="splash"><div class="sp-brand"><div class="sp-w">WINTOP</div><div class="sp-sub">TƯ VẤN DINH DƯỠNG</div><div class="sp-tag">Đồng hành cùng bé · Kiến tạo tương lai</div></div><div class="sp-stage"><div class="sp-ring"></div><img class="sp-mascot" id="spmascot" src="assets/mascot_pair.png" alt="" onerror="this.style.display='none';var f=document.getElementById('spfallback');if(f)f.style.display='flex'"><div id="spfallback" class="sp-logo" style="display:none"></div><div class="orb" style="left:-2%;top:28%"><img class="ob" src="assets/icons/nz_miendich.png" alt="Miễn dịch"></div><div class="orb" style="left:-4%;top:62%"><img class="ob" src="assets/icons/nz_naobo.png" alt="Não bộ"></div><div class="orb" style="right:-2%;top:24%"><img class="ob" src="assets/icons/nz_tieuhoa.png" alt="Tiêu hóa"></div><div class="orb" style="right:-5%;top:54%"><img class="ob" src="assets/icons/nz_chieucao.png" alt="Chiều cao"></div><div class="orb" style="left:50%;bottom:-12%;transform:translateX(-50%)"><img class="ob" src="assets/icons/nz_cannang.png" alt="Cân nặng"></div></div><div class="sp-clock" id="spclock"></div><div class="sp-date" id="spdate"></div></div>
- <div class="top" id="topbar"><button class="hbtn" aria-label="Mở menu" style="background:rgba(255,255,255,.16);color:#fff;margin-right:4px" onclick="openDrawer()"></button><button type="button" class="av" id="topmascot" aria-label="Hỏi trợ lý Wintop" onclick="openAsst()"></button><div style="flex:1;min-width:0"><h1 style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Chuyên gia Dinh dưỡng WINTOP</h1><p style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Vẫn là bạn nhưng mạnh hơn gấp trăm lần</p></div><div id="topactions" style="display:flex;gap:8px"></div></div>
+ <div class="top" id="topbar"><button class="hbtn" aria-label="Mở menu" style="background:rgba(255,255,255,.16);color:#fff;margin-right:4px" onclick="openDrawer()"></button><button type="button" class="av" id="topmascot" aria-label="Hỏi trợ lý Wintop" onclick="openAsst()"></button><div style="flex:1;min-width:0"><h1 class="top-t">Wintop</h1><p class="top-k">Chuyên gia dinh dưỡng</p></div><div id="topactions" style="display:flex;gap:8px"></div></div>
  <div class="wrap"><div id="view"></div></div>
  <div class="tabbar" id="tabbar"></div>
  <div id="fab" onclick="openAsst()"></div>
@@ -2585,7 +2606,15 @@ var GUEST_HIDE=["baby","kaoiq"];
 var SME_VI="Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ.";
 var PKN_FILES={"ba": ["pkn.jpg", "pkn2.jpg"], "baby": ["pkn.jpg", "pkn2.jpg"], "canxinano": ["pkn.jpg"], "diabet": ["pkn.jpg", "pkn2.jpg"], "kaoiq": ["pkn.jpg", "pkn2.jpg"], "mama": ["pkn.jpg", "pkn2.jpg"], "suregold": ["pkn.jpg"]};   /* phiếu kiểm nghiệm CÓ file trong kho (trước: tiêu đề hiện nhưng ảnh 404) */
 function guestRestricted(p){ return '<button class="backbtn" onclick="S.openProd=null;render();window.scrollTo(0,0)">'+ic("back",18)+'Quay lại danh mục</button><div class="card" style="text-align:center;padding:22px"><h2 style="margin:0 0 6px">'+esc(p.name)+'</h2><div class="muted" style="margin-bottom:10px">Sản phẩm dinh dưỡng công thức dành cho trẻ nhỏ</div><div style="line-height:1.7;font-size:14px">Vui lòng hỏi tư vấn viên hoặc cán bộ y tế để được hướng dẫn sử dụng phù hợp với độ tuổi của bé.</div><div class="foot-note" style="margin-top:12px">'+esc(SME_VI)+'</div></div>'; }
-function prodWarnBox(id){ var w=(typeof PROD_WARN!=="undefined"&&PROD_WARN[id])||""; if(!w) return ""; return '<div class="card" style="border:none;border-left:4px solid #E0533D;background:#FDECEA;padding:12px 14px;margin:8px 0"><div style="font-weight:700;color:#9B302A;margin-bottom:4px">Lưu ý khi tư vấn</div><div style="white-space:pre-line;line-height:1.65;font-size:13px;color:#7A2A24">'+esc(w)+'</div></div>'; }
+/* Lưu ý khi tư vấn — nâng cấp 10/12/2026 (anh Đức): mỗi dòng PROD_WARN bắt đầu bằng 1 ký hiệu (⚠️ ✅ 📦 📌 🎯) -> đổi thành
+   biểu tượng SVG + màu theo loại; dữ liệu PROD_WARN GIỮ NGUYÊN (một nguồn). Dòng không có ký hiệu -> loại "ghi chú". */
+var PW_KIND={"⚠️":["warn",'<path d="M12 3l9.5 17H2.5z"/><path d="M12 10v4M12 17.5v.01"/>'],"⚠":["warn",'<path d="M12 3l9.5 17H2.5z"/><path d="M12 10v4M12 17.5v.01"/>'],"✅":["ok",'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/>'],"📦":["box",'<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/>'],"📌":["note",'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'],"🎯":["prio",'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>']};
+function prodWarnBox(id){ var w=(typeof PROD_WARN!=="undefined"&&PROD_WARN[id])||""; if(!w) return "";
+ var rows=w.split("\n").filter(function(l){return l.trim();}).map(function(l){ l=l.trim(); var k=null;
+  for(var m in PW_KIND){ if(l.indexOf(m)===0){ k=PW_KIND[m]; l=l.slice(m.length).replace(/^[️\s]+/,""); break; } }
+  if(!k) k=PW_KIND["📌"];
+  return '<li class="pw-'+k[0]+'"><span class="pw-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+k[1]+'</svg></span><span>'+esc(l)+'</span></li>'; }).join("");
+ return '<div class="pwbox"><div class="pw-h"><span class="pw-hic">'+ic("alert",18)+'</span><b>Lưu ý khi tư vấn</b><span class="pw-tag">Chỉ tư vấn viên</span></div><ul>'+rows+'</ul></div>'; }
 /* Danh mục sản phẩm — thiết kế "sân khấu" anh Đức duyệt 10/12/2026 (artifact 6mzFG2QoJdttacsFaMFb2c).
    SP trẻ em (P_KIDS) đứng riêng, SAU câu sữa mẹ (NĐ 100); có ảnh lon vì app chỉ để tư vấn (anh Đức chốt 10/12/2026).
    Khách quét QR (S.guest) vẫn không thấy Baby / Kao IQ (GUEST_HIDE lọc trước khi tới đây). Ảnh HD (-hd.webp) chỉ có 4 SKU người lớn; thiếu thì lùi ảnh .png cũ. */
@@ -2870,7 +2899,7 @@ function allNotifs(){ var dyn=dynNotifs(); var sta=NOTIFS.map(function(n){return
 function unread(){ return allNotifs().filter(function(n){return !n.read;}).length; }
 function topActions(onDark){ var col=onDark?"#fff":"#0F1B2D"; var bg=onDark?"rgba(255,255,255,.16)":"#fff"; var sh=onDark?"none":"0 3px 10px rgba(20,40,80,.08)"; var u=unread();
  var ini=(S.acc.name||"T").trim().charAt(0).toUpperCase();
- return '<button class="hbtn" style="background:linear-gradient(135deg,#A78BFA,#7C3AED);color:#fff;box-shadow:0 5px 13px rgba(124,58,237,.42);position:relative" aria-label="Trò chơi tích điểm" onclick="openGame()">'+ic("gift",20)+'<span style="position:absolute;top:-3px;right:-4px;background:#E11D48;color:#fff;font-size:7.5px;font-weight:800;line-height:1;padding:2px 5px;border-radius:999px;box-shadow:0 2px 5px rgba(0,0,0,.2)">MỚI</span></button>'+'<button class="hbtn'+(u>0?' ring':'')+'" style="background:'+bg+';color:'+col+';box-shadow:'+sh+'" aria-label="Thông báo" onclick="openNoti()">'+ic("bell",20)+(u>0?'<span class="hbadge">'+u+'</span>':"")+'</button>'+
+ return '<button class="hbtn hb-gift" aria-label="Trò chơi tích điểm" onclick="openGame()">'+ic("gift",20)+'<span class="hb-new">Mới</span></button>'+'<button class="hbtn'+(u>0?' ring':'')+'" style="background:'+bg+';color:'+col+';box-shadow:'+sh+'" aria-label="Thông báo" onclick="openNoti()">'+ic("bell",20)+(u>0?'<span class="hbadge">'+u+'</span>':"")+'</button>'+
   '<button class="hbtn" aria-label="Hồ sơ cá nhân" style="background:'+bg+';box-shadow:'+sh+';padding:0" onclick="setTab(\'profile\')"><span class="av-ini">'+ini+'</span></button>'; }
 function closeOvl(){ S.notiOpen=false; S.accOpen=false; el("ovl").innerHTML=""; }
 function activateNpp(){ var tn=(el("ac_tenant")?el("ac_tenant").value.trim():""), tk=(el("ac_token")?el("ac_token").value.trim():""); if(!tn){ toast("Nhập Mã NPP để kết nối."); return; } try{ localStorage.setItem("wt_tenant",JSON.stringify(tn)); if(tk)localStorage.setItem("wt_npp_token",JSON.stringify(tk)); }catch(e){} toast("✅ Đã kết nối NPP "+tn+" — bắt đầu đồng bộ dữ liệu.","ok"); try{ if(typeof pullStockAuto==="function")pullStockAuto(); if(typeof flushOrders==="function"&&navigator.onLine)flushOrders(true); }catch(e){} openAcc(); }
