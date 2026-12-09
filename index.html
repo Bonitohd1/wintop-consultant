@@ -233,16 +233,33 @@
  .pcard-img.photo{height:auto;aspect-ratio:1/1;background:#E8F0E0}
  .pcard-img.photo::before,.pcard-img.photo::after{display:none}
  .pcard-img.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  /* Dải "Nổi bật" vuốt ngang — 10/12/2026. Mỗi thẻ mang màu lon của SP (biến --g1..--tx). Tự trượt chậm 6 giây/thẻ,
+     dừng hẳn khi người dùng chạm / vuốt; giảm chuyển động -> không tự trượt. CHỈ SP người lớn / mẹ bầu (NĐ 100). */
+  .hl-wrap{margin:8px 0 2px}
+  .hl-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hl-track::-webkit-scrollbar{display:none}
+  .hl-s{position:relative;flex:0 0 calc(100% - 26px);scroll-snap-align:start;min-height:196px;padding:0;border:0;border-radius:24px;overflow:hidden;text-align:left;cursor:pointer;font-family:var(--fh);background:radial-gradient(95% 130% at 82% 78%,var(--g1) 0%,var(--g2) 42%,var(--g3) 100%);box-shadow:0 6px 0 var(--sh),0 22px 30px -22px rgba(20,30,60,.7)}
+  .hl-s:only-child{flex-basis:100%}
+  .hl-s::before{content:"";position:absolute;left:-30%;right:-10%;top:-70%;height:110%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))}
+  .hl-t{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;width:58%;padding:18px 0 18px 18px}
+  .hl-k{align-self:flex-start;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.62);font:800 11px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--tx)}
+  .hl-t b{font-weight:900;font-size:21px;line-height:1.1;color:var(--tx)}
+  .hl-sub{font-size:13px;line-height:1.4;font-weight:600;color:var(--tx);opacity:.88}
+  .hl-go{align-self:flex-start;margin-top:2px;padding:11px 14px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:13.5px;box-shadow:0 3px 0 var(--pri-dark)}
+  .hl-s img{position:absolute;right:8px;bottom:8px;height:166px;max-width:44%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(20,30,60,.38))}
+  .hl-dots{display:flex;justify-content:center;gap:2px;margin-top:-2px}
+  .hl-dot{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+  .hl-dot::after{content:"";width:7px;height:7px;border-radius:99px;background:#C9D3E3;transition:width .25s,background .25s}
+  .hl-dot.on::after{width:20px;background:var(--hl-on,#1F2D6B)}
+  @media (min-width:600px){.hl-s{flex-basis:calc(50% - 5px);min-height:220px}.hl-s img{height:190px}}
+  @media (prefers-reduced-motion:reduce){.hl-track{scroll-behavior:auto}.hl-dot::after{transition:none}}
+ .hl-wrap{--hl-on:var(--pri)}
  .pchip{ align-self:flex-start; display:inline-flex; align-items:center; min-height:24px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; line-height:1.25; }
  .pfl{ animation:pfl 7s ease-in-out infinite; } @keyframes pfl{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
  @media (prefers-reduced-motion:reduce){ .pfl{ animation:none; } }
  .pcats{ display:flex; gap:8px; overflow-x:auto; padding:2px 0 8px; scrollbar-width:none; } .pcats::-webkit-scrollbar{ display:none; }
  .pcat{ flex:none; min-height:44px; padding:0 16px; border:0; border-radius:999px; background:#fff; color:var(--ink); font:600 14px/1 var(--fh); box-shadow:0 4px 0 #E2E8F0; cursor:pointer; }
  .pcat.on{ background:var(--pri); color:#fff; font-weight:700; box-shadow:0 4px 0 var(--pri-dark); }
- .phl{ position:relative; display:block; width:100%; min-height:196px; margin:6px 0 4px; border:0; border-radius:24px; overflow:hidden; text-align:left; cursor:pointer; background:radial-gradient(90% 130% at 80% 75%,#FFE29A 0%,#F4C766 40%,#C99419 100%); box-shadow:0 6px 0 #9C7214,0 24px 32px -22px rgba(120,84,0,.8); font-family:var(--fh); }
- .phl::before{ content:""; position:absolute; left:-30%; right:-10%; top:-70%; height:110%; border-radius:50%; background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0)); }
- .phl-t{ position:relative; z-index:1; display:flex; flex-direction:column; gap:8px; width:58%; padding:18px 0 18px 18px; }
- .phl img{ position:absolute; right:8px; bottom:8px; height:166px; max-width:44%; object-fit:contain; filter:drop-shadow(0 16px 14px rgba(80,50,0,.4)); }
  /* Chọn theo nhu cầu — nâng cấp 10/12/2026: ô màu theo SP (cùng P_LOOK với nhãn thẻ), nổi 3D, tên SP nhỏ dưới nhãn */
  .pneed{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; padding:14px 8px 12px; border-radius:20px; background:#fff; box-shadow:0 4px 0 #E2E8F0,0 16px 26px -22px rgba(20,40,80,.4); }
  .pneed button{ display:flex; flex-direction:column; align-items:center; gap:6px; min-height:44px; padding:0; border:0; background:none; color:var(--ink); font-family:var(--fh); text-align:center; cursor:pointer; }
@@ -2630,6 +2647,28 @@ var P_CATS=[["all","Tất cả"],["adult","Người lớn"],["mama","Mẹ bầu"
 function pcutSrc(id){ return "assets/products/"+id+(P_HD[id]?"-hd.webp":".png"); }
 function pOpen(id){ return 'S.openProd=\''+id+'\';render();window.scrollTo(0,0)'; }
 function pCat(id){ return P_KIDS.indexOf(id)>=0?"kids":(id==="mama"?"mama":"adult"); }
+function hlName(id){ var p=PRODUCTS.filter(function(x){return x.id===id;})[0]; return p?p.name:''; }
+/* Dải "Nổi bật" vuốt ngang — 10/12/2026 (anh Đức: "lướt sang thêm những sản phẩm khác, hiện cố định mỗi 1 SP").
+   CHỈ SP người lớn / mẹ bầu: SP trẻ em không bao giờ vào đây (NĐ 100 — đây là khối quảng bá nổi bật nhất màn).
+   Câu dưới tên chỉ nói ĐỐI TƯỢNG dùng, không nói công dụng (không thêm câu quảng cáo mới ngoài hồ sơ SP). */
+var HL_SLIDES=[["suregold","Cho người lớn tuổi, người cần phục hồi sức khỏe","#FFE29A","#F4C766","#D3A232","#9C7214","#3D2600"],["canxinano","Cho người cần bổ sung canxi","#DDF6EF","#9ADFCD","#5BBDA3","#1E7A63","#06392D"],["gainpro","Cho người lớn cần tăng cân","#FFE8CC","#FFC488","#F0A060","#A5561A","#432000"],["mama","Cho mẹ bầu và mẹ đang cho con bú","#FFE6EE","#F7B6CA","#E5849F","#9C2F53","#4A0E22"],["diabet","Dành cho người tiểu đường","#E2F5E8","#A8DDB7","#68BB80","#286C3E","#0E3A1C"]];
+function hlCarousel(){ var sl=HL_SLIDES.filter(function(x){return !!hlName(x[0]);}); if(!sl.length) return "";
+ return '<div class="hl-wrap"><div class="hl-track" role="region" aria-roledescription="dải trượt" aria-label="Sản phẩm nổi bật — vuốt ngang để xem thêm" onscroll="hlSync(this)">'
+  +sl.map(function(x,i){ var nm=hlName(x[0]);
+   return '<button class="hl-s" data-pid="'+x[0]+'" aria-label="Nổi bật '+(i+1)+'/'+sl.length+': '+esc(nm)+' — xem chi tiết" style="--g1:'+x[2]+';--g2:'+x[3]+';--g3:'+x[4]+';--sh:'+x[5]+';--tx:'+x[6]+'" onclick="'+pOpen(x[0])+'"><span class="hl-t"><span class="hl-k">Nổi bật</span><b>'+esc(nm)+'</b><span class="hl-sub">'+esc(x[1])+'</span><span class="hl-go">Xem chi tiết</span></span><img src="'+pcutSrc(x[0])+'" alt="" loading="'+(i?'lazy':'eager')+'" onerror="this.onerror=null;this.src='+"'assets/products/"+x[0]+".png'"+'"></button>'; }).join("")
+  +'</div>'+(sl.length>1?'<div class="hl-dots">'+sl.map(function(x,i){ return '<button type="button" class="hl-dot'+(i?'':' on')+'" aria-label="Xem sản phẩm nổi bật '+(i+1)+'" onclick="hlGo(this,'+i+')"></button>'; }).join("")+'</div>':'')+'</div>'; }
+function hlSync(tr){ var n=tr.children.length; if(!n) return; var w=tr.children[0].offsetWidth+10, i=Math.max(0,Math.min(n-1,Math.round(tr.scrollLeft/w)));
+ var d=tr.parentNode.querySelectorAll(".hl-dot"); for(var k=0;k<d.length;k++) d[k].classList.toggle("on",k===i); }
+function hlGo(btn,i){ var tr=btn.parentNode.parentNode.querySelector(".hl-track"); if(!tr) return; tr.dataset.held="1"; var c=tr.children[i]; if(c) tr.scrollTo({left:c.offsetLeft-tr.offsetLeft-2,behavior:"smooth"}); }
+/* Tự trượt: MỘT đồng hồ cho cả app (màn vẽ lại thì dải mới tự được nhận), dừng hẳn khi người dùng đã chạm / vuốt dải đó,
+   khi tab ẩn, hoặc máy bật giảm chuyển động. */
+(function(){ var reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+ if(reduce) return;
+ ["pointerdown","touchstart","wheel","keydown"].forEach(function(ev){ document.addEventListener(ev,function(e){ var t=e.target&&e.target.closest&&e.target.closest(".hl-track"); if(t) t.dataset.held="1"; },{passive:true,capture:true}); });
+ setInterval(function(){ if(document.hidden) return; var tr=document.querySelector(".hl-track"); if(!tr||tr.dataset.held||tr.children.length<2) return;
+  var r=tr.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  var w=tr.children[0].offsetWidth+10, i=Math.round(tr.scrollLeft/w)+1; if(i>=tr.children.length) i=0;
+  tr.scrollTo({left:i*w,behavior:"smooth"}); },6000); })();
 function renderProdList(list,t){
   var cat=S.prodCat||"all";
   var shown=list.filter(function(p){ return cat==="all"||pCat(p.id)===cat; });
@@ -2642,7 +2681,7 @@ function renderProdList(list,t){
   return '<div style="display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px"><div><div style="font:800 12px/1 var(--fh);letter-spacing:.16em;color:var(--pri)">WINTOP</div><h2 style="margin:6px 0 0;font-weight:900;font-size:28px;line-height:1.05;color:var(--ink)">Sản phẩm</h2></div><span style="padding:7px 12px;border-radius:999px;background:#fff;font:700 13px/1 var(--fh);color:var(--muted);box-shadow:0 3px 0 #E2E8F0">'+list.length+' sản phẩm</span></div>'
    +'<div class="searchbox" style="background:#fff;border-radius:16px;box-shadow:0 4px 0 #E2E8F0,0 16px 24px -20px rgba(20,40,80,.4);margin-bottom:12px">'+ic("search",18)+'<input id="prodsearch" aria-label="Tìm sản phẩm" value="'+esc(S.prodTerm||"")+'" oninput="S.prodTerm=this.value;prodOnly()" placeholder="Tìm: tăng cân, tiểu đường, canxi..."/></div>'
    +'<div class="pcats" role="tablist">'+P_CATS.map(function(c){ return '<button class="pcat'+(cat===c[0]?' on':'')+'" role="tab" aria-selected="'+(cat===c[0])+'" onclick="S.prodCat=\''+c[0]+'\';prodOnly()">'+c[1]+'</button>'; }).join("")+'</div>'
-   +(top?'<button class="phl" onclick="'+pOpen("suregold")+'"><span class="phl-t"><span style="align-self:flex-start;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.55);font:800 11px/1 var(--fh);letter-spacing:.1em;color:#6B4600">NỔI BẬT</span><b style="font-weight:900;font-size:22px;line-height:1.08;color:#3D2600">Wintop Sure Gold</b><span style="font-size:13px;line-height:1.4;font-weight:600;color:#5A3A00">Cho người lớn tuổi, người cần phục hồi sức khỏe</span><span style="align-self:flex-start;margin-top:2px;padding:10px 14px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:13px;box-shadow:0 3px 0 var(--pri-dark)">Xem chi tiết</span></span><img class="pfl" src="'+pcutSrc("suregold")+'" alt="" onerror="this.onerror=null;this.src=\'assets/products/suregold.png\'"></button>'
+   +(top?hlCarousel()
      +'<div style="margin:18px 2px 10px;font-weight:900;font-size:17px;color:var(--ink)">Chọn theo nhu cầu</div><div class="pneed">'+NEED.map(function(n){ var L=P_LOOK[n[0]]||["#E8F0FE","#F6F8FC","#E8F0FE","#10357A"],pn=((PRODUCTS.filter(function(x){return x.id===n[0];})[0]||{}).name||"").replace(/^Wintop\s*/,""); return '<button onclick="'+pOpen(n[0])+'" aria-label="'+n[1]+' — '+esc(pn)+'"><i style="background:linear-gradient(160deg,#FFFFFF 0%,'+L[1]+' 35%,'+L[0]+' 100%);color:'+L[3]+'">'+svg(n[2])+'</i><b>'+n[1]+'</b><small style="color:'+L[3]+'">'+esc(pn)+'</small></button>'; }).join("")+'</div>':'')
    +(adults.length?'<div style="margin:20px 2px 10px;font-weight:900;font-size:17px;color:var(--ink)">'+(cat==="mama"?'Cho mẹ bầu':'Sản phẩm cho người lớn')+'</div><div class="pgrid">'+adults.map(card).join("")+'</div>':'')
    +(kids.length?'<div style="margin:24px 2px 10px;font-weight:900;font-size:19px;color:var(--ink)">Dành cho trẻ em</div><div style="margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#E9EEF8;font-size:13.5px;line-height:1.5"><b style="color:var(--ink)">'+esc(SME_VI)+'</b></div>'+'<div class="pgrid">'+kids.map(card).join("")+'</div>':'')

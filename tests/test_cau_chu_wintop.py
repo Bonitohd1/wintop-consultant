@@ -107,6 +107,7 @@ with sync_playwright() as p:
         k = pg.evaluate("""(()=>{const t=document.getElementById('view').innerHTML,sme=t.indexOf('Sữa mẹ là thức ăn tốt nhất');return ['colostrum','baby','ba','kaoiq'].map(id=>{const i=t.indexOf("S.openProd='"+id+"'");return [id,i>sme&&sme>=0]})})()""")
         n = pg.evaluate("document.querySelectorAll('#view .pgrid .pcard img').length")
         check(T('danh mục (anh Đức 10/12: app chỉ để tư vấn): 9 thẻ đều có ảnh lon; 4 SP trẻ em đứng SAU câu sữa mẹ'), n == 9 and all(b for _, b in k), (n, k))
+        hl = pg.evaluate("[...document.querySelectorAll('#view .hl-s')].map(e=>e.dataset.pid)"); check(T('dải Nổi bật (10/12): có SP để lướt, KHÔNG SP trẻ em (NĐ 100)'), len(hl) >= 2 and not set(hl) & {'baby','ba','kaoiq','colostrum'}, hl)
 
         # Trình khách
         pg.evaluate("openPresent();presGo('sanpham')"); pg.wait_for_timeout(300)
