@@ -233,6 +233,9 @@
  .phero-w .shadow{ position:absolute; left:50%; bottom:24px; width:56%; height:22px; transform:translateX(-50%); background:radial-gradient(closest-side, rgba(20,40,80,.30), transparent 72%); filter:blur(5px); z-index:0; }
  .phero-w img.hero{ position:relative; z-index:1; display:block; width:auto; max-width:74%; height:252px; margin:0 auto; object-fit:contain; filter:drop-shadow(0 26px 22px rgba(20,40,80,.28)); }
  .phero-w .badge{ position:absolute; top:14px; left:14px; z-index:2; display:inline-flex; align-items:center; gap:5px; background:rgba(29,78,216,.96); color:#fff; font-size:10.5px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; padding:6px 12px 6px 10px; border-radius:999px; box-shadow:0 6px 14px rgba(29,78,216,.32); }
+ /* Trang chi tiết: ảnh CÓ NỀN cỏ phủ kín khung (anh Đức 10/12 "đổi luôn cho đồng bộ" với thẻ danh mục) */
+ .phero-w.photo{ padding:0; aspect-ratio:1/1; background:#E8F0E0; }
+ .phero-w.photo img.hero{ position:absolute; inset:0; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; filter:none; }
  .phero-w .badge svg{ width:13px; height:13px; }
 
 #loader{ position:fixed; inset:0; z-index:95; display:none; align-items:center; justify-content:center; background:rgba(240,248,255,.66); backdrop-filter:blur(3px); }
@@ -2621,7 +2624,7 @@ function renderProducts(){
   if(S.guest&&GUEST_HIDE.indexOf(p.id)>=0) return guestRestricted(p);
   var hasLf=(p.id==="ba"||p.id==="baby"||p.id==="diabet");
   return '<button class="backbtn" onclick="S.openProd=null;render();window.scrollTo(0,0)">'+ic("back",18)+'Quay lại danh mục</button>'+
-   '<div class="phero-w"><div class="wm">Wintop</div><span class="badge">'+ic("shield",13)+'Chính hãng</span><div class="shadow"></div><img class="hero" src="'+pcutSrc(p.id)+'" alt="'+esc(p.name)+'" loading="eager" onerror="this.onerror=null;this.src=\''+pimg(p.id)+'\';this.style.filter=\'none\'"></div>'+
+   '<div class="phero-w photo"><span class="badge">'+ic("shield",13)+'Chính hãng</span><img class="hero" src="'+pimg(p.id)+'" alt="'+esc(p.name)+'" loading="eager" onerror="this.onerror=null;this.parentNode.classList.remove(\'photo\');this.src=\''+pcutSrc(p.id)+'\'"></div>'+
    '<h2 style="margin:8px 2px 2px">'+esc(p.name)+'</h2><div class="muted" style="margin:0 2px 6px">'+esc(p.tag)+'</div>'+(stockBadge(p.id,true)?'<div style="margin:2px 2px 8px">'+stockBadge(p.id,true)+'</div>':"")+
    secT("info","var(--pri-soft)","var(--pri)","Đối tượng sử dụng")+'<div class="facts" style="white-space:pre-line">'+esc(p.audience)+'</div>'+(S.guest?"":prodWarnBox(p.id))+
    pInfoSec(p.id)+secT("calc","var(--pri-soft)","var(--pri)","Bảng thành phần dinh dưỡng")+(p.tpImgs?p.tpImgs.map(function(im){return '<div style="border:2px solid #DCEBFB;border-radius:16px;padding:9px;background:linear-gradient(160deg,#F3F8FF,#ffffff);box-shadow:0 6px 18px rgba(29,78,216,.10);margin-bottom:9px"><img loading="lazy" src="assets/products/'+p.id+'/'+im+'" alt="Bảng thành phần '+esc(p.name)+'" style="width:100%;display:block;border-radius:11px"></div>';}).join(""):'<div style="border:2px solid #DCEBFB;border-radius:16px;padding:9px;background:linear-gradient(160deg,#F3F8FF,#ffffff);box-shadow:0 6px 18px rgba(29,78,216,.10);margin-bottom:9px"><img loading="lazy" src="assets/products/'+p.id+'/tpdd.jpg" alt="Bảng thành phần '+esc(p.name)+'" style="width:100%;display:block;border-radius:11px" onerror="this.parentNode.style.display=\'none\';var t=document.getElementById(\'tt-'+p.id+'\');if(t)t.style.display=\'\'"></div>')+'<table class="ntable" id="tt-'+p.id+'" style="display:none">'+factRows(p.facts)+(hasLf?'<tr class="lf"><td>⭐ Lactoferrin</td><td class="v">Có</td></tr>':"")+'</table>'+
