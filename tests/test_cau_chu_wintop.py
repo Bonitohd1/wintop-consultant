@@ -48,7 +48,7 @@ for bad in ('an toàn để dùng cho người tiểu đường', 'ngăn ngừa 
             'Sữa mẹ là tốt nhất cho sức khỏe trẻ sơ sinh'):
     check(f'mã nguồn không còn câu: “{bad[:55]}”', bad not in src)
 sw = open(os.path.join(REPO, 'sw.js'), encoding='utf-8').read() if len(sys.argv) < 2 else open(os.path.join(SRCDIR, 'sw.js'), encoding='utf-8').read()
-check('service worker: bản mới (wintop-v58), network-first CÓ TIMEOUT, chỉ lưu phản hồi ok', 'wintop-v58' in sw and '4000' in sw and 'res.ok' in sw, sw[:120])
+check('service worker: bản mới (wintop-v59), network-first CÓ TIMEOUT, chỉ lưu phản hồi ok', 'wintop-v59' in sw and '4000' in sw and 'res.ok' in sw, sw[:120])
 check('shine / pshine animate bằng transform (không còn "left" → ép layout liên tục)', 'left:135%' not in src and 'left:130%' not in src and 'translateX(364%)' in src)
 if len(sys.argv) < 2:   # đo ảnh thật trong kho (không đo khi chạy trên bản sao cũ)
     sz = lambda f: os.path.getsize(os.path.join(REPO, f)) // 1024
@@ -104,6 +104,9 @@ with sync_playwright() as p:
         lst = pg.evaluate("document.getElementById('view').innerText")
         check(T('KHÁCH: danh mục sản phẩm không có Baby và Kao IQ'), 'Wintop Baby' not in lst and 'Wintop KaoIQ' not in lst and 'KaoIQ' not in lst.split('Wintop BA')[0] if False else ('Wintop Baby' not in lst and 'KaoIQ' not in lst and 'Kao IQ' not in lst), lst[:200])
         pg.evaluate("S.guest=false;render()")
+        k = pg.evaluate("[...document.querySelectorAll('#view .prow')].map(e=>[e.querySelector('b').textContent,e.querySelectorAll('img').length])")
+        lst = pg.evaluate("document.getElementById('view').innerText")
+        check(T('danh mục (thiết kế 10/12): 4 SP trẻ em ở dạng dòng KHÔNG ảnh lon, sau câu sữa mẹ; 5 thẻ người lớn có ảnh'), len(k) == 4 and all(n == 0 for _, n in k) and 'Sữa mẹ là thức ăn tốt nhất' in lst and pg.evaluate("document.querySelectorAll('#view .pgrid .pcard img').length") == 5, k)
 
         # Trình khách
         pg.evaluate("openPresent();presGo('sanpham')"); pg.wait_for_timeout(300)
