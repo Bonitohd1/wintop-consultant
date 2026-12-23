@@ -1,5 +1,5 @@
 /* Wintop Consultant — Service Worker (online-first + cache offline) */
-var CACHE = "wintop-v59";
+var CACHE = "wintop-v60";
 var CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png",
   "./fonts/bvp-400.woff2", "./fonts/bvp-500.woff2", "./fonts/bvp-600.woff2", "./fonts/bvp-700.woff2", "./fonts/bvp-800.woff2"];
 self.addEventListener("install", function(e){ self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE).catch(function(){}); })); });
@@ -10,6 +10,9 @@ self.addEventListener("fetch", function(e){
   // phát lỗi khi SW trả lời thay; và file vài MB không nên nhét vào bộ nhớ đệm của máy PG.
   var d=e.request.destination;
   if(d==="audio"||d==="video"||e.request.headers.has("range")) return;
+  /* CHỈ giữ tệp của chính app. TỪNG SAI tới 22/12/2026: lưu cả câu trả lời api.wintop.vn (tồn kho, đơn, NPP cấp dưới, hồ sơ bé) -> mạng chậm
+     > 4 giây là trả số CŨ như số mới, đổi tài khoản NPP trên cùng máy còn thấy dữ liệu của NPP trước. Mất mạng thì app tự báo lỗi / dùng hàng đợi. */
+  if(new URL(e.request.url).origin!==self.location.origin) return;
   /* network-first CÓ TIMEOUT 4 giây: mạng treo thì dùng bản đã lưu (trước: chờ tới khi mạng báo lỗi). Chỉ lưu phản hồi 200. */
   e.respondWith(new Promise(function(resolve){
     var done=false;

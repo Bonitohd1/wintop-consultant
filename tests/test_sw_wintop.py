@@ -61,6 +61,11 @@ with sync_playwright() as p:
     check('ảnh mạng treo 5,5 giây: chờ rồi nhận ĐÚNG ảnh (không phải index.html)', r.get('ct', '').startswith('image/png') and r.get('n') == len(PNG), (r, round(dt, 1)))
     r = pg.evaluate(js, '/assets/dead.png')
     check('ảnh mất kết nối, chưa lưu: báo lỗi mạng, KHÔNG trả HTML', 'err' in r or not r.get('ct', '').startswith('text/html'), r)
+    # 22/12/2026: câu trả lời của máy chủ KHÁC (api.wintop.vn: tồn kho, đơn, hồ sơ bé) không được nằm trong bộ nhớ đệm
+    srv2 = S(('127.0.0.1', 0), type('H2', (H,), {'end_headers': lambda self: (self.send_header('Access-Control-Allow-Origin', '*'), http.server.SimpleHTTPRequestHandler.end_headers(self))[1]}))
+    srv2.RequestHandlerClass = functools.partial(srv2.RequestHandlerClass, directory=d); threading.Thread(target=srv2.serve_forever, daemon=True).start()
+    r = pg.evaluate("""async(u)=>{ const r=await fetch(u); await r.text(); await new Promise(x=>setTimeout(x,500)); return {ok:r.ok, luu:!!(await caches.match(u))} }""", f'http://127.0.0.1:{srv2.server_address[1]}/manifest.json')
+    check('câu trả lời từ máy chủ khác: nhận được nhưng KHÔNG lưu lại', r['ok'] and not r['luu'], r)
     ctx.set_offline(True)
     r = pg.evaluate("""async()=>{ try{ const r=await fetch('/index.html',{cache:'no-store'}); return {ok:r.ok, t:(await r.text()).includes('TRANG-GOC')} }catch(e){ return {err:String(e)} } }""")
     check('mất mạng: tệp index.html đã lưu vẫn trả được (offline vẫn dùng được app)', r.get('ok') and r.get('t'), r)

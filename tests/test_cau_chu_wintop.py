@@ -44,11 +44,13 @@ def route(r):
 html = open(SRC, encoding='utf-8').read()
 src = re.sub(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+', 'IMG', html)
 for bad in ('an toàn để dùng cho người tiểu đường', 'ngăn ngừa hiện tượng', 'giải quyết táo bón triệt để', 'bám dính lấy vi khuẩn, virus tại đường ruột và tiêu diệt chúng',
-            'Top 5 Thương hiệu hàng đầu', 'cao nhất toàn bộ dòng Wintop', 'Wintop tài trợ phẫu thuật tim cho bé Ngô', 'Nguyễn Thị Hoa', 'SẢN PHẨM PHÙ HỢP NHẤT VỚI BẠN',
+            'cao nhất toàn bộ dòng Wintop', 'Wintop tài trợ phẫu thuật tim cho bé Ngô', 'Nguyễn Thị Hoa', 'SẢN PHẨM PHÙ HỢP NHẤT VỚI BẠN',
             'Sữa mẹ là tốt nhất cho sức khỏe trẻ sơ sinh'):
     check(f'mã nguồn không còn câu: “{bad[:55]}”', bad not in src)
+# 22/12/2026 anh Đức chốt: tên giải viết ĐÚNG giấy chứng nhận (có chữ "châu Á"); câu cụt "Top 5 Thương hiệu hàng đầu" vẫn cấm
+check('tên giải Top 5 đủ chữ "châu Á" như giấy chứng nhận', not re.search('Top 5 Thương hiệu hàng đầu(?! châu Á)', src))
 sw = open(os.path.join(REPO, 'sw.js'), encoding='utf-8').read() if len(sys.argv) < 2 else open(os.path.join(SRCDIR, 'sw.js'), encoding='utf-8').read()
-check('service worker: bản mới (wintop-v59), network-first CÓ TIMEOUT, chỉ lưu phản hồi ok', 'wintop-v59' in sw and '4000' in sw and 'res.ok' in sw, sw[:120])
+check('service worker: bản mới (wintop-v60), network-first CÓ TIMEOUT, chỉ lưu phản hồi ok', 'wintop-v60' in sw and '4000' in sw and 'res.ok' in sw, sw[:120])
 check('shine / pshine animate bằng transform (không còn "left" → ép layout liên tục)', 'left:135%' not in src and 'left:130%' not in src and 'translateX(364%)' in src)
 if len(sys.argv) < 2:   # đo ảnh thật trong kho (không đo khi chạy trên bản sao cũ)
     sz = lambda f: os.path.getsize(os.path.join(REPO, f)) // 1024
@@ -106,7 +108,7 @@ with sync_playwright() as p:
         pg.evaluate("S.guest=false;render()")
         k = pg.evaluate("""(()=>{const t=document.getElementById('view').innerHTML,sme=t.indexOf('Sữa mẹ là thức ăn tốt nhất');return ['colostrum','baby','ba','kaoiq'].map(id=>{const i=t.indexOf("S.openProd='"+id+"'");return [id,i>sme&&sme>=0]})})()""")
         n = pg.evaluate("document.querySelectorAll('#view .pgrid .pcard img').length")
-        check(T('danh mục (anh Đức 10/12: app chỉ để tư vấn): 9 thẻ đều có ảnh lon; 4 SP trẻ em đứng SAU câu sữa mẹ'), n == 9 and all(b for _, b in k), (n, k))
+        check(T('danh mục (anh Đức 10/12: app chỉ để tư vấn): 10 thẻ (thêm Canxi Gold 23/12) đều có ảnh lon; 4 SP trẻ em đứng SAU câu sữa mẹ'), n == 10 and all(b for _, b in k), (n, k))
         hl = pg.evaluate("[...document.querySelectorAll('#view .hl-s')].map(e=>e.dataset.pid)"); check(T('dải Nổi bật (10/12): có SP để lướt, KHÔNG SP trẻ em (NĐ 100)'), len(hl) >= 2 and not set(hl) & {'baby','ba','kaoiq','colostrum'}, hl)
 
         # Trình khách

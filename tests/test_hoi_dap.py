@@ -237,7 +237,7 @@ with sync_playwright() as p:
         check(T("thanh bước: nhãn không chồng nhau"), pg.evaluate("(()=>{const b=[...document.querySelectorAll('.qa-steps button')];return b.every(x=>x.scrollWidth<=x.clientWidth+1)})()"))
         check(T("không tràn ngang"), pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), pg.evaluate("document.documentElement.scrollWidth"))
         check(T("bàn phím: dòng câu hỏi là nút (aria-expanded)"), pg.evaluate("(()=>{var e=document.querySelector('.qa-item.on .qa-q');return e&&e.getAttribute('aria-expanded')})()") == "true")
-        errs[:] = [e for e in errs if 'Response served by service worker is an error' not in e]   # harness chặn mạng ngoài -> SW trả lỗi (như các phép thử khác)
+        errs[:] = [e for e in errs if 'Response served by service worker is an error' not in e and not ('api.wintop.vn' in e and 'due to access control checks' in e)]   # harness chặn mạng ngoài -> SW trả lỗi (như các phép thử khác)
         check(T("không lỗi mã trang"), not errs, errs[:2])
         if eng == "chromium" and w == 390:
             os.makedirs(os.path.join(SRC, "tests", "_anh"), exist_ok=True)

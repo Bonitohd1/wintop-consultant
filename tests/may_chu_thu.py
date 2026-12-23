@@ -11,6 +11,8 @@ bản cũ). Không thay được 2 chỗ đó (index.html đổi cách viết) -
 Chỉ nghe 127.0.0.1: điện thoại thật KHÔNG vào được máy chủ này — thử điện thoại thật chỉ sau khi bản đã đẩy lên tuvan.wintop.vn."""
 import http.server, os, sys
 
+sys.stdout.reconfigure(encoding="utf-8")   # cửa sổ lệnh Windows (cp1252) từng làm máy chủ thử chết ngay lúc in dòng chào
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 5511
 API_REAL = 'WINTOP_API="https://api.wintop.vn/api/wintop"'
