@@ -1294,7 +1294,10 @@ var QUIZ = [
    nhiệt độ pha 70°C (nhãn ghi 50°C) — tự đối chiếu bằng test_cau_chu_wintop. */
 (function(){ var DROP=["Dấu hiệu lâm sàng phổ biến nhất khi trẻ sơ sinh bị thiếu Canxi","vi tảo biển so với DHA từ dầu cá","Thói quen pha sữa ở nhiệt độ quá cao","Wonder Weeks","Body Fat","Sự khác biệt ưu việt của dòng sữa đậm độ năng lượng cao Wintop BA","không thể phục hồi hoàn toàn IQ","tư duy cốt lõi","1000 ngày","SGA","20% trọng lượng"];
  try{ QUIZ.forEach(function(lv){ if(lv&&lv.qs) lv.qs=lv.qs.filter(function(q){ var s=JSON.stringify(q); return !DROP.some(function(k){ return s.indexOf(k)>=0; }); }); }); }catch(e){ if(window.console)console.warn("Lọc quiz lỗi: "+e); } })();
-var EXTRA={ ba:{price:390000,dose:"2 ly",pm:4}, colostrum:{price:520000,dose:"theo nhãn",pm:6}, gainpro:{price:430000,dose:"3 ly",pm:3}, suregold:{price:450000,dose:"3 ly",pm:3}, kaoiq:{price:410000,dose:"3 ly",pm:3}, mama:{price:420000,dose:"3 ly",pm:3}, canxinano:{price:400000,dose:"3 ly",pm:3}, canxigold:{price:0,dose:"3 ly",pm:3}, diabet:{price:460000,dose:"2–3 ly",pm:3}, baby:{price:380000,dose:"theo cữ",pm:4} };
+var EXTRA={ ba:{price:390000,dose:"2 ly",pm:4}, colostrum:{price:21000,dose:"theo nhãn",pm:6}, gainpro:{price:430000,dose:"3 ly",pm:3}, suregold:{price:450000,dose:"3 ly",pm:3}, kaoiq:{price:410000,dose:"3 ly",pm:3}, mama:{price:420000,dose:"3 ly",pm:3}, canxinano:{price:400000,dose:"3 ly",pm:3}, canxigold:{price:0,dose:"3 ly",pm:3}, diabet:{price:460000,dose:"2–3 ly",pm:3}, baby:{price:380000,dose:"theo cữ",pm:4} };
+/* Giá tạm chỉ để đếm doanh số trên máy chủ, app không hiện giá. Colostrum tính theo VỈ 4 hộp: thùng 12 vỉ là 261.000đ (110ml), 368.000đ (180ml) theo bảng giá
+   kế toán gửi 14/12/2026. TỪNG SAI (tới 27/12/2026): ghi 520.000đ một vỉ -> một thùng thành 6,24 triệu, doanh số NPP phồng khoảng 20 lần. */
+function giaTam(k){ return k==="colostrum"&&orderVar(k)==="180ml"?30000:((EXTRA[k]||{}).price||0); }
 /* ===== GIAN HÀNG SHOPEE ===== */
 /* TODO: dán URL gian hàng Shopee Wintop vào SHOP_URL (vd "https://shopee.vn/wintop_official").
    (Tuỳ chọn) link riêng từng SKU trong SHOP_LINKS để mở đúng trang sản phẩm. Để trống → nút Shopee tự ẩn. */
@@ -2062,7 +2065,7 @@ function step1(){ var u=S.user, dyn="";
  /* XIN ĐỒNG Ý TRƯỚC KHI LƯU. Trước 30/09/2026 app gán sẵn consent=true và không hỏi ai — lưu tên/SĐT khách
     mà khách không hề được hỏi. Giờ PG BẮT BUỘC chọn 1 trong 2 (không có mặc định): bỏ qua là không đi tiếp được. */
  '<label>Hỏi khách trước khi lưu thông tin *</label>'+
- '<div class="faint" style="font-size:12px;line-height:1.55;margin:-2px 0 8px">Đọc cho khách: “Wintop xin lưu tên, số điện thoại và số đo cân nặng, chiều cao của bé hôm nay để dễ dàng theo dõi biểu đồ tăng trưởng chiều cao, cân nặng của bé, từ đó đánh giá hiệu quả của tình trạng dinh dưỡng mà bé đang được áp dụng, đồng thời để chăm sóc và nhắc lịch cân đo cho bé. Anh/chị đồng ý không ạ?”</div>'+
+ '<div class="faint" style="font-size:12px;line-height:1.55;margin:-2px 0 8px">Đọc cho khách: “Wintop xin lưu tên, số điện thoại và số đo cân nặng, chiều cao của bé hôm nay để dễ dàng theo dõi biểu đồ tăng trưởng chiều cao, cân nặng của bé, từ đó đánh giá hiệu quả của tình trạng dinh dưỡng mà bé đang được áp dụng, đồng thời để chăm sóc và nhắc lịch cân đo cho bé, và để nhân viên Wintop gọi lại tư vấn khi cần. Anh/chị đồng ý không ạ?”</div>'+
  '<div class="chips" style="margin-bottom:11px">'+[["Khách đồng ý",true],["Khách không đồng ý",false]].map(function(x){return '<div class="chip '+(S.consent===x[1]?"on":"")+'" onclick="setConsent('+x[1]+')">'+x[0]+'</div>';}).join("")+'</div>'+
  (S.consent===false
   ? '<div class="faint" style="font-size:12.5px;line-height:1.55;background:#fff;border:1px dashed #cfe0fb;border-radius:10px;padding:9px 11px;margin-bottom:10px">Không lưu tên và số điện thoại của khách này. Vẫn tư vấn bình thường.</div>'
@@ -3524,11 +3527,11 @@ function replaceSessionEnc(id,obj){
 }
 
 /* ---------- HOÀN TẤT 1 PHIÊN TƯ VẤN ---------- */
-var CONSENT_V="v4-2026-10-10"; /* đổi câu xin đồng ý ở step1 thì đổi mã này, để sau biết khách đã đồng ý với câu nào */
+var CONSENT_V="v5-2026-12-27"; /* đổi câu xin đồng ý ở step1 thì đổi mã này, để sau biết khách đã đồng ý với câu nào */
 function newSessionId(){ return "S"+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36); }
 function buildSession(){
  var s=buildSessionFull();
- s.sid=newSessionId(); s.consent=(S.consent===true); s.consentV=CONSENT_V; s.consentAt=s.consent?new Date().toISOString():"";
+ s.sid=newSessionId(); s.consent=(S.consent===true); s.consentV=CONSENT_V; s.goi=s.consent; /* khách đồng ý câu có "gọi lại tư vấn" -> máy chủ chuyển Sale công ty gọi */ s.consentAt=s.consent?new Date().toISOString():"";
  if(!s.consent){
   /* Khách KHÔNG đồng ý: bỏ mọi thứ nhận ra được người (tên, SĐT, địa chỉ, số đo, bệnh sử). Chỉ giữ phần không
      định danh (PG, điểm bán, đối tượng, SP gợi ý) để vẫn đếm đúng số lượt tư vấn của PG. */
@@ -4069,7 +4072,7 @@ function renderOrders(){
 function cartAdd(sku,delta){ if(!S.cart)S.cart={}; var lvl=stockLevel(sku); var nv=(S.cart[sku]||0)+delta; if(nv<0)nv=0; if(lvl!=null&&nv>lvl){ toast("Chỉ còn "+lvl+" "+unit(sku)+" "+P(sku).name+" tại điểm bán."); nv=lvl; } var f=orderUnitFactor(sku); if(f>1){ nv=Math.floor(nv/f)*f; } S.cart[sku]=nv; if(S.tab==="makeorder"){ var v=el("view"); if(v) v.innerHTML=renderMakeOrder(); } }
 function renderMakeOrder(){
  var cart=S.cart||{}; var items=Object.keys(cart).filter(function(k){return cart[k]>0;});
- var totQty=0,totAmt=0; items.forEach(function(k){var e=EXTRA[k]||{price:0};totQty+=cart[k];totAmt+=(e.price||0)*cart[k];});
+ var totQty=0,totAmt=0; items.forEach(function(k){totQty+=cart[k];totAmt+=giaTam(k)*cart[k];});
  var b=S.orderBuyer||{name:"",phone:""};
  var qb='width:44px;height:44px;padding:0;border-radius:12px;flex-shrink:0;border:1px solid #cfe0fb;background:#fff;color:var(--pri);font-size:19px;font-weight:700;cursor:pointer;line-height:1';
  var rowFor=function(p){ var q=cart[p.id]||0; var sb=stockBadge(p.id);
@@ -4091,7 +4094,7 @@ function submitOrder(){
  if(!items.length){ toast("Chưa chọn sản phẩm nào."); return; }
  for(var i=0;i<items.length;i++){ var lvl=stockLevel(items[i]); if(lvl!=null&&cart[items[i]]>lvl){ toast("⚠ "+P(items[i]).name+" chỉ còn "+lvl+" "+unit(items[i])+" — điều chỉnh lại."); return; } }
  var b=S.orderBuyer||{name:"",phone:""}; var totQty=0,totAmt=0;
- var rows=items.map(function(k){ var e=EXTRA[k]||{price:0},qty=cart[k],amt=(e.price||0)*qty; totQty+=qty; totAmt+=amt;
+ var rows=items.map(function(k){ var qty=cart[k],amt=giaTam(k)*qty; totQty+=qty; totAmt+=amt;
    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="width:38px;height:38px;border-radius:9px;background:#fff url('+pimg(k)+') center/cover;flex-shrink:0;border:1px solid #eef2f7"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">'+esc(P(k).name)+'</div><div class="faint">'+orderPackCount(k,qty)+' '+orderPackUnit(k).u+(orderVar(k)?(' · '+esc(orderVar(k))):'')+'</div></div></div>';
  }).join("");
  var o=el("ovl"); if(!o){ doSubmitOrder(); return; }
@@ -4117,7 +4120,7 @@ function doSubmitOrder(){
  if(!items.length){ closeOvl(); return; }
  S._submitting=true; setTimeout(function(){S._submitting=false;},2000);
  var names=[],totQty=0,totAmt=0,b=S.orderBuyer||{name:"",phone:""},rowsQ=[];
- items.forEach(function(k){ var e=EXTRA[k]||{price:0}, qty=cart[k], _u=orderPackUnit(k), _cnt=orderPackCount(k,qty), _v=orderVar(k); rowsQ.push({sku:k,name:P(k).name,qty:qty,unitLabel:_u.u,unitCount:_cnt,variant:_v||"",price:e.price,amount:(e.price||0)*qty,buyer:b.name,phone:b.phone,area:S.acc.area,pg:S.acc.name,at:Date.now(),sent:false}); names.push(_cnt+" "+_u.u+(_v?(" "+_v):"")+" "+P(k).name); totQty+=qty; totAmt+=(e.price||0)*qty; });
+ items.forEach(function(k){ var _g=giaTam(k), qty=cart[k], _u=orderPackUnit(k), _cnt=orderPackCount(k,qty), _v=orderVar(k); rowsQ.push({sku:k,name:P(k).name,qty:qty,unitLabel:_u.u,unitCount:_cnt,variant:_v||"",price:_g,amount:_g*qty,buyer:b.name,phone:b.phone,area:S.acc.area,pg:S.acc.name,at:Date.now(),sent:false}); names.push(_cnt+" "+_u.u+(_v?(" "+_v):"")+" "+P(k).name); totQty+=qty; totAmt+=_g*qty; });
  /* Lưu đơn TRƯỚC, trừ tồn / xoá giỏ SAU. TỪNG SAI: bộ nhớ máy đầy mà vẫn báo "Đã tạo đơn", xoá giỏ, trừ tồn -> đơn mất hẳn. */
  if(!queueOrders(rowsQ)){ S._submitting=false; closeOvl(); toast(LS_FAIL); return; }
  rowsQ.forEach(function(o){ if(stockLevel(o.sku)!=null)stockDec(o.sku,o.qty); bumpOrder(); });
@@ -4205,7 +4208,17 @@ function showPgLink(pg){
 }
 /* Mặc định mở Zalo OA Wintop (đúng OA trên web). TỪNG SAI: chưa đặt link thì hiện hộp nhập, bắt tư vấn viên tự đi tìm link. Link riêng đã lưu trên máy vẫn được ưu tiên. */
 function openZaloOA(){ window.open(lsGet(ZALO_OA_KEY,"")||CTY.oa,"_blank","noopener"); }
-function restockAdd(sku,delta){ if(!S.rcart)S.rcart={}; var nv=(S.rcart[sku]||0)+delta; if(nv<0)nv=0; S.rcart[sku]=nv; var qs=el("rq_"+sku); if(!qs){ renderRestock(); return; } qs.textContent=nv; var row=qs.parentNode&&qs.parentNode.parentNode; if(row&&row.classList&&row.classList.contains("card")){ row.style.border=nv>0?"1px solid #cfe0fb":""; row.style.background=nv>0?"#F7FBFF":""; } var tot=0; Object.keys(S.rcart).forEach(function(k){tot+=S.rcart[k]||0;}); var b=el("rsbtn"); if(b){ b.innerHTML=ic("check",17)+"Gửi đơn ("+tot+" lon)"; b.disabled=(tot<=0); b.style.opacity=tot>0?"1":".5"; } }
+/* Đặt hàng công ty theo ĐÚNG CỠ. TỪNG SAI (tới 27/12/2026): NPP không chọn được 400g / 900g, 110ml / 180ml nên công ty không biết xuất mã nào.
+   Khoá giỏ = mã hoặc "mã|cỡ". Số trong giỏ theo đơn vị công ty xuất: Colostrum = thùng (12 vỉ), còn lại = lon. */
+var RS_ROWS=null;
+function rsRows(){ if(RS_ROWS)return RS_ROWS; RS_ROWS=[]; PRODUCTS.forEach(function(p){ var f=p.id==="colostrum"?12:1, u=f>1?"thùng":"lon";
+  (variantsOf(p.id)||[""]).forEach(function(v){ RS_ROWS.push({k:p.id+(v?"|"+v:""),id:p.id,v:v,u:u,f:f}); }); }); return RS_ROWS; }
+function rsChon(){ var c=S.rcart||{}; return rsRows().filter(function(r){return c[r.k]>0;}); }
+function rsTong(){ var t={}; rsChon().forEach(function(r){ t[r.u]=(t[r.u]||0)+S.rcart[r.k]; }); return Object.keys(t).map(function(u){return t[u]+" "+u;}).join(", "); }
+function rsPaint(k){ var i=el("rq_"+k), nv=S.rcart[k]||0; if(i){ if(+i.value!==nv) i.value=nv||""; var row=i.parentNode.parentNode; row.style.border=nv>0?"1px solid #cfe0fb":""; row.style.background=nv>0?"#F7FBFF":""; }
+ var b=el("rsbtn"), t=rsTong(); if(b){ b.innerHTML=ic("check",17)+"Gửi đơn"+(t?" ("+t+")":""); b.disabled=!t; b.style.opacity=t?"1":".5"; } }
+function restockAdd(k,delta){ if(!S.rcart)S.rcart={}; S.rcart[k]=Math.max(0,(S.rcart[k]||0)+delta); if(el("rq_"+k)) rsPaint(k); else renderRestock(); }
+function restockSet(k,v){ if(!S.rcart)S.rcart={}; var n=parseInt(v,10); S.rcart[k]=(isFinite(n)&&n>0)?Math.min(n,9999):0; rsPaint(k); }
 /* Bảng đặt hàng mở từ Quản trị: đóng thì về LẠI Quản trị (trước: đăng xuất luôn, phải gõ mật khẩu lại). */
 function closeRestock(){ if(S.adminOpen&&S.adminAuthed) renderAdmin(); else closeAdmin(); }
 function openRestock(){ if(!wtTenant()){ toast("Chưa có Mã NPP — mở Tồn kho đặt Mã NPP trước khi đặt hàng."); return; } S.rcart=S.rcart||{}; renderRestock(); }
@@ -4224,37 +4237,37 @@ function openRestockOrders(){ if(!wtTenant()){ toast("Chưa có Mã NPP."); retu
    .then(function(d){ var list=(d.items||[]); var box=el("rslist"); if(!box)return;
      if(!list.length){ box.innerHTML='<div style="padding:16px">Chưa có đơn nhập hàng nào.</div>'; box.className=""; return; }
      box.className=""; box.style.textAlign="left"; box.style.padding="0";
-     box.innerHTML=list.map(function(o){ var st=RS_STATUS[o.status]||["?","#64748B","#eee"]; var items=(o.items||[]).map(function(i){return (i.qty||0)+"× "+esc(i.name||i.sku);}).join(", ");
-       return '<div class="card" style="padding:11px 13px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:700;font-size:12.5px;color:#334155">'+relTimeRS(o.created_at)+'</div><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:'+st[2]+';color:'+st[1]+'">'+st[0]+'</span></div><div style="font-size:13px;margin-top:5px">'+esc(items)+'</div><div style="font-size:12px;color:var(--muted);margin-top:3px">'+(o.total_qty||0)+' sản phẩm</div>'+((!o.stock_applied && o.status!=='pending' && o.status!=='cancelled')?'<button class="btn ok" style="margin-top:9px;padding:9px" onclick="receiveOrder(\''+o.id+'\')">'+ic('check',16)+'Đã nhận hàng — cộng tồn kho</button>':(o.stock_applied?'<div style="margin-top:6px;font-size:11.5px;color:#0F9A6A;font-weight:600">✓ Đã nhập tồn kho</div>':''))+'</div>';
+     box.innerHTML=list.map(function(o){ var st=RS_STATUS[o.status]||["?","#64748B","#eee"]; var items=(o.items||[]).map(function(i){return (i.unitCount&&i.unitLabel?i.unitCount+" "+esc(i.unitLabel):(i.qty||0)+" lon")+" "+esc(i.name||i.sku)+(i.variant?" "+esc(i.variant):"");}).join(", ");
+       return '<div class="card" style="padding:11px 13px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:700;font-size:12.5px;color:#334155">'+relTimeRS(o.created_at)+'</div><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:'+st[2]+';color:'+st[1]+'">'+st[0]+'</span></div><div style="font-size:13px;margin-top:5px">'+esc(items)+'</div>'+(o.note?'<div style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5">'+esc(o.note)+'</div>':'')+((!o.stock_applied && o.status!=='pending' && o.status!=='cancelled')?'<button class="btn ok" style="margin-top:9px;padding:9px" onclick="receiveOrder(\''+o.id+'\')">'+ic('check',16)+'Đã nhận hàng — cộng tồn kho</button>':(o.stock_applied?'<div style="margin-top:6px;font-size:11.5px;color:#0F9A6A;font-weight:600">✓ Đã nhập tồn kho</div>':''))+'</div>';
      }).join("");
    })
    .catch(function(e){ var b=el("rslist"); if(b)b.textContent="Không tải được: "+srvErrText(e); });
 }
 function relTimeRS(iso){ if(!iso)return""; var s=Math.floor((Date.now()-new Date(iso).getTime())/1000); if(s<60)return"vừa xong"; if(s<3600)return Math.floor(s/60)+" phút trước"; if(s<86400)return Math.floor(s/3600)+" giờ trước"; return Math.floor(s/86400)+" ngày trước"; }
-function renderRestock(){ var o=el("ovl"); if(!o)return; var cart=S.rcart||{}; var totQty=0; Object.keys(cart).forEach(function(k){totQty+=cart[k]||0;});
-  var qb="width:44px;height:44px;padding:0;border-radius:12px;border:1px solid #cfe0fb;background:#fff;color:var(--pri);font-size:19px;font-weight:700;cursor:pointer;line-height:1";
-  var rows=PRODUCTS.map(function(p){ var q=cart[p.id]||0; var sb=stockBadge(p.id);
-    return '<div class="card" style="display:flex;align-items:center;gap:11px;padding:9px 11px;margin-bottom:7px'+(q>0?";border:1px solid #cfe0fb;background:#F7FBFF":"")+'"><div style="width:42px;height:42px;border-radius:11px;background:#fff url('+pimg(p.id)+') center/cover;flex-shrink:0;border:1px solid #eef2f7"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">'+esc(p.name)+'</div>'+(sb?'<div style="margin-top:3px">'+sb+'</div>':"")+'</div><div style="display:flex;align-items:center;gap:8px"><button style="'+qb+'" onclick="restockAdd(\''+p.id+'\',-1)">\u2212</button><span id="rq_'+p.id+'" style="min-width:20px;text-align:center;font-weight:700">'+q+'</span><button style="'+qb+'" onclick="restockAdd(\''+p.id+'\',1)">+</button></div></div>';
+function renderRestock(){ var o=el("ovl"); if(!o)return; var cart=S.rcart||{}, tong=rsTong();
+  var qb="width:44px;height:44px;padding:0;border-radius:12px;border:1px solid #cfe0fb;background:#fff;color:var(--pri);font-size:19px;font-weight:700;cursor:pointer;line-height:1;flex-shrink:0";
+  var rows=rsRows().map(function(r){ var q=cart[r.k]||0, ten=P(r.id).name+(r.v?" "+r.v:""), sb=r.v&&r.v!==variantsOf(r.id)[0]?"":stockBadge(r.id);
+    return '<div class="card" style="display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:7px'+(q>0?";border:1px solid #cfe0fb;background:#F7FBFF":"")+'"><div style="width:42px;height:42px;border-radius:11px;background:#fff url('+pimg(r.id)+') center/cover;flex-shrink:0;border:1px solid #eef2f7"></div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">'+esc(ten)+'</div><div class="faint" style="font-size:11.5px">'+(r.f>1?"thùng 48 hộp":"lon")+'</div>'+(sb?'<div style="margin-top:3px">'+sb+'</div>':"")+'</div><div style="display:flex;align-items:center;gap:6px"><button aria-label="Bớt '+esc(ten)+'" style="'+qb+'" onclick="restockAdd(\''+r.k+'\',-1)">\u2212</button><input id="rq_'+r.k+'" type="number" inputmode="numeric" min="0" aria-label="Số '+r.u+' '+esc(ten)+'" value="'+(q||"")+'" placeholder="0" oninput="restockSet(\''+r.k+'\',this.value)" style="width:52px;height:44px;margin:0;padding:0;text-align:center;font-weight:700;font-size:16px"><button aria-label="Thêm '+esc(ten)+'" style="'+qb+'" onclick="restockAdd(\''+r.k+'\',1)">+</button></div></div>';
   }).join("");
   o.innerHTML='<div class="modal" onclick="if(event.target===this)closeRestock()"><div class="modal-c" style="max-width:480px">'+
    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span class="ico" style="background:#0E3D2E;color:#12B981;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+ic("cart",18)+'</span><div style="font-weight:800;font-family:var(--fh);font-size:16px;flex:1">Đặt hàng công ty (nhập hàng)</div><button class="btn ghost" style="width:auto;padding:6px" onclick="closeRestock()">'+ic("x",18)+'</button></div>'+
-   '<div class="faint" style="margin:2px 0 10px">Mã NPP: <b style="color:#111">'+esc(wtTenant())+'</b> · Đơn gửi về công ty duyệt & giao.</div>'+
+   '<div class="faint" style="margin:2px 0 10px">Mã NPP: <b style="color:#111">'+esc(wtTenant())+'</b> · Công ty kiểm tồn, xác nhận rồi giao.</div>'+
    '<div style="max-height:46vh;overflow:auto">'+rows+'</div>'+
-   '<div style="display:flex;gap:9px;margin-top:12px"><button class="btn ghost" style="flex:1" onclick="openZaloOA()">'+ic("spark",16)+'Chat Zalo OA</button><button id="rsbtn" class="btn ok" style="flex:2'+(totQty>0?"":";opacity:.5")+'" '+(totQty>0?"":"disabled")+' onclick="submitRestock()">'+ic("check",17)+'Gửi đơn ('+totQty+' lon)</button></div>'+
+   '<div style="display:flex;gap:9px;margin-top:12px"><button class="btn ghost" style="flex:0 0 auto;width:auto;padding:0 14px" onclick="openZaloOA()">Zalo OA</button><button id="rsbtn" class="btn ok" style="flex:1 1 0;min-width:0;white-space:normal;line-height:1.3'+(tong?"":";opacity:.5")+'" '+(tong?"":"disabled")+' onclick="submitRestock()">'+ic("check",17)+'Gửi đơn'+(tong?" ("+tong+")":"")+'</button></div>'+
    '</div></div>';
 }
-function submitRestock(){ if(S._rsSending) return; var cart=S.rcart||{}; var items=Object.keys(cart).filter(function(k){return cart[k]>0;});
+function submitRestock(){ if(S._rsSending) return; var cart=S.rcart||{}; var items=rsChon();
   if(!items.length){ toast("Chưa chọn sản phẩm."); return; }
   /* Mã đơn GIỮ NGUYÊN tới khi gửi được: mạng chập chờn (máy chủ đã nhận mà máy không biết) rồi bấm lại vẫn là MỘT đơn. TỪNG SAI: mỗi lần
      bấm một mã mới -> bấm đúp / gửi lại là công ty nhận 2 đơn nhập. Đổi giỏ hàng thì là đơn khác -> mã mới. */
-  var sig=wtTenant()+"|"+items.map(function(k){return k+":"+cart[k];}).join(",");
+  var sig=wtTenant()+"|"+items.map(function(r){return r.k+":"+cart[r.k];}).join(",");
   if(!S._rsId||S._rsSig!==sig){ S._rsId="restock_"+Date.now()+"_"+Math.random().toString(36).slice(2,6); S._rsSig=sig; }
   S._rsSending=true; var sb=el("rsbtn"); if(sb){ sb.disabled=true; sb.textContent="Đang gửi…"; }
   var body={ order_type:"restock", tenant:wtTenant(), area:((stockData()&&stockData().area)||(S.acc&&S.acc.area)||""), pg:(S.acc&&S.acc.name)||"", client_id:S._rsId,
-    items: items.map(function(k){ var e=EXTRA[k]||{price:0}; return {sku:k,name:P(k).name,qty:cart[k],price:e.price||0,amount:(e.price||0)*cart[k]}; }) };
+    items: items.map(function(r){ var it={sku:r.id,name:P(r.id).name,qty:cart[r.k]*r.f,unitLabel:r.u,unitCount:cart[r.k]}; if(r.v) it.variant=r.v; return it; }) }; /* không gửi giá: tiền tính theo bảng giá riêng của NPP khi công ty lập phiếu */
   fetch(WT_DEF.order,{method:"POST",headers:wtHeaders(true),body:JSON.stringify(body)})
    .then(wtJson)
-   .then(function(){ S._rsSending=false; S._rsId=null; S.rcart={}; pushNotif("cart","Đã gửi đơn nhập hàng","Đơn đặt công ty đang chờ duyệt."); toast("✅ Đã gửi đơn đặt hàng công ty. Theo dõi duyệt trên hệ thống."); closeRestock(); })
+   .then(function(){ S._rsSending=false; S._rsId=null; S.rcart={}; pushNotif("cart","Đã gửi đơn nhập hàng","Công ty đang kiểm đơn, xem ở mục Đơn đã đặt."); toast("✅ Đã gửi đơn đặt hàng công ty. Công ty kiểm tồn rồi xác nhận."); closeRestock(); })
    .catch(function(e){ S._rsSending=false; toast("Chưa gửi được đơn: "+srvErrText(e)+". Giỏ hàng vẫn giữ, bấm Gửi lại sau."); if(el("rsbtn"))renderRestock(); });
 }
 function childLink(tenant,token){ return location.origin+location.pathname+"?npp="+encodeURIComponent(tenant)+(token?("&token="+encodeURIComponent(token)):""); }

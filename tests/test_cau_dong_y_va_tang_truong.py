@@ -48,7 +48,8 @@ with sync_playwright() as p:
               'theo dõi biểu đồ tăng trưởng' in txt and 'đánh giá hiệu quả của tình trạng dinh dưỡng' in txt, txt[:300])
         check(T('câu xin đồng ý có thêm mục đích "chăm sóc và nhắc lịch cân đo" (khách chốt 10/10)'), 'chăm sóc và nhắc lịch cân đo' in txt)
         check(T('câu xin đồng ý KHÔNG hứa "ưu đãi / khuyến mại" (NĐ 100 với sữa trẻ nhỏ)'), 'ưu đãi' not in txt.split('Anh/chị đồng ý')[0][-420:] and 'khuyến mại' not in txt.split('Anh/chị đồng ý')[0][-420:])
-        check(T('mã phiên bản câu đồng ý đã đổi (v4)'), pg.evaluate("CONSENT_V") == 'v4-2026-10-10', pg.evaluate("CONSENT_V"))
+        check(T('câu xin đồng ý nói rõ nhân viên gọi lại tư vấn (anh Đức chốt 27/12)'), 'nhân viên Wintop gọi lại tư vấn' in txt)
+        check(T('mã phiên bản câu đồng ý đã đổi (v5)'), pg.evaluate("CONSENT_V") == 'v5-2026-12-27', pg.evaluate("CONSENT_V"))
         # --- 2) tab Tăng trưởng, chưa có bé: vẫn có ô tìm ---
         pg.evaluate("localStorage.removeItem('nt_babies');localStorage.removeItem('nt_measures'); S.tab='growth'; render()")
         pg.wait_for_timeout(300)

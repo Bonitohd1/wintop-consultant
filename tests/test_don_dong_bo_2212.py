@@ -190,16 +190,16 @@ with sync_playwright() as p:
 
         # ---------- R1: đặt hàng công ty ----------
         reset(); API["delay"] = 1; pg.close(); pg = fresh(ctx, errs, {"wt_tenant": "npp-cu"})
-        pg.evaluate("S.rcart={ba:12};openRestock()"); pg.wait_for_timeout(300)
+        pg.evaluate("S.rcart={'ba|900g':12};openRestock()"); pg.wait_for_timeout(300)
         pg.evaluate("document.getElementById('rsbtn').click();document.getElementById('rsbtn').click()"); pg.wait_for_timeout(500)
         rs = [o for o in API["orders"] if o.get("order_type") == "restock"]
         check(T("R1 bấm Gửi 2 lần liền: chỉ 1 đơn"), len(rs) == 1, len(rs))
         API["delay"] = 0; release(500); pg.wait_for_timeout(500)
-        check(T("R1 gửi hỏng: giỏ nhập còn nguyên"), pg.evaluate("(S.rcart||{}).ba") == 12, pg.evaluate("S.rcart"))
+        check(T("R1 gửi hỏng: giỏ nhập còn nguyên"), pg.evaluate("(S.rcart||{})['ba|900g']") == 12, pg.evaluate("S.rcart"))
         pg.locator("#rsbtn").click(); pg.wait_for_timeout(600)
         rs = [o for o in API["orders"] if o.get("order_type") == "restock"]
         check(T("R1 gửi lại dùng CÙNG mã đơn"), len(rs) == 2 and rs[0]["client_id"] == rs[1]["client_id"], [o.get("client_id") for o in rs])
-        pg.evaluate("S.rcart={ba:6};openRestock()"); pg.wait_for_timeout(250); pg.locator("#rsbtn").click(); pg.wait_for_timeout(500)
+        pg.evaluate("S.rcart={'ba|900g':6};openRestock()"); pg.wait_for_timeout(250); pg.locator("#rsbtn").click(); pg.wait_for_timeout(500)
         rs = [o for o in API["orders"] if o.get("order_type") == "restock"]
         check(T("R1 đơn nhập tiếp theo có mã khác"), len(rs) == 3 and rs[2]["client_id"] != rs[1]["client_id"], [o.get("client_id") for o in rs])
 
