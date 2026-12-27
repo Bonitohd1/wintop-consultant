@@ -50,7 +50,7 @@ for bad in ('an toàn để dùng cho người tiểu đường', 'ngăn ngừa 
 # 22/12/2026 anh Đức chốt: tên giải viết ĐÚNG giấy chứng nhận (có chữ "châu Á"); câu cụt "Top 5 Thương hiệu hàng đầu" vẫn cấm
 check('tên giải Top 5 đủ chữ "châu Á" như giấy chứng nhận', not re.search('Top 5 Thương hiệu hàng đầu(?! châu Á)', src))
 sw = open(os.path.join(REPO, 'sw.js'), encoding='utf-8').read() if len(sys.argv) < 2 else open(os.path.join(SRCDIR, 'sw.js'), encoding='utf-8').read()
-check('service worker: bản mới (wintop-v61), network-first CÓ TIMEOUT, chỉ lưu phản hồi ok', 'wintop-v61' in sw and '4000' in sw and 'res.ok' in sw, sw[:120])
+check('service worker: bản mới (wintop-v62), network-first CÓ TIMEOUT, chỉ lưu phản hồi ok', 'wintop-v62' in sw and '4000' in sw and 'res.ok' in sw, sw[:120])
 check('shine / pshine animate bằng transform (không còn "left" → ép layout liên tục)', 'left:135%' not in src and 'left:130%' not in src and 'translateX(364%)' in src)
 if len(sys.argv) < 2:   # đo ảnh thật trong kho (không đo khi chạy trên bản sao cũ)
     sz = lambda f: os.path.getsize(os.path.join(REPO, f)) // 1024

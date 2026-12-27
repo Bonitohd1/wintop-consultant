@@ -26,6 +26,7 @@ MUTS = {
     "gui_gia": ("unitCount:cart[r.k]}; if", "unitCount:cart[r.k],price:520000}; if"),
     "mat_ly_do": ("(o.note?'<div", "(false?'<div"),
     "goi_ca_khong_dong_y": ("s.goi=s.consent;", "s.goi=true;"),
+    "bang_trong": ("if(!r.ok)throw r.status; return r.json(); }).then(function(d){ var rows=(d&&d.items)||[]; var w=el('lbwrap')", "return r.json(); }).then(function(d){ var rows=(d&&d.items)||[]; var w=el('lbwrap')"),
     "gia_cu": ("colostrum:{price:21000,", "colostrum:{price:520000,"),
 }
 if MUT:
@@ -44,6 +45,9 @@ URL = f"http://127.0.0.1:{srv.server_address[1]}/"; API = {"orders": [], "sess":
 CORS = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"}
 
 
+BXH = [200]
+
+
 def router(r):
     u = r.request.url
     if u.startswith(URL): return r.continue_()
@@ -52,6 +56,8 @@ def router(r):
     if r.request.method == "POST":
         for duoi, k in (("order", "orders"), ("orders", "orders"), ("session", "sess")):
             if u.endswith(duoi): API[k].append(json.loads(r.request.post_data or "{}"))
+    if "/pg-xp/leaderboard" in u:
+        return r.fulfill(status=BXH[0], content_type="application/json", headers=CORS, body='{"items":[]}')
     if "/admin/orders" in u:
         return r.fulfill(status=200, content_type="application/json", headers=CORS, body=json.dumps({"items": [
             {"id": "x1", "status": "cancelled", "total_qty": 6, "created_at": "2026-12-27T01:00:00Z", "note": "Công ty không nhận đơn: thiếu cỡ hộp", "items": [{"sku": "ba", "name": "Wintop BA", "qty": 6}]},
@@ -88,6 +94,9 @@ with sync_playwright() as p:
         check(f"khách {'đồng ý' if dy else 'không đồng ý'} -> cờ cho Sale gọi = {muon}", g.get("goi") is muon and (g.get("consentV") or "").startswith("v5"), {k: g.get(k) for k in ("goi", "consentV", "phone")})
     gia = pg.evaluate("()=>{S.orderVar={};var a=giaTam('colostrum');S.orderVar={colostrum:'180ml'};return [a,giaTam('colostrum'),giaTam('ba')]}")
     check("Colostrum tính theo vỉ: 110ml 21.000, 180ml 30.000", gia[:2] == [21000, 30000] and gia[2] > 0, gia)
+    for ma, muon in ((401, "chưa nhập mã NPP"), (500, "máy chủ đang lỗi"), (200, "Chưa có ai trên bảng")):
+        BXH[0] = ma; pg.evaluate("()=>openLeaderboard()"); pg.wait_for_timeout(700); t = pg.inner_text("#lbwrap")
+        check(f"bảng xếp hạng, máy chủ trả {ma}: nói đúng chuyện", muon in t, t)
     check("không lỗi trang", not errs, errs)
     b.close()
 srv.shutdown()
