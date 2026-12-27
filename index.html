@@ -4135,15 +4135,22 @@ function doSubmitOrder(){
 var _adminTap=0,_adminTapT=0;
 function adminTap(){ var now=Date.now(); if(now-_adminTapT>1500)_adminTap=0; _adminTapT=now; _adminTap++; if(_adminTap>=7){ _adminTap=0; if(typeof closeDrawer==="function")closeDrawer(); setTimeout(openAdmin,200); } }
 /* Lớp phủ (#ovl: trình đọc PDF, ảnh phóng to, so sánh SP...) = 1 mục lịch sử. Back / vuốt lại đóng lớp phủ, không thoát app. */
-(function(){ var o=document.getElementById("ovl"); if(!o||!window.MutationObserver) return; var open=false;
+(function(){ var o=document.getElementById("ovl"); if(!o||!window.MutationObserver) return; var open=false,lui=0;
+ /* lui = số lần CHÍNH app gọi history.back() khi đóng lớp phủ; popstate về TRỄ nên không được coi là khách bấm Back. TỪNG SAI tới 27/12/2026:
+    đóng bảng ở bước 3 tư vấn bị lùi về bước 2; đóng bảng rồi bấm ngay màn khác bị kéo về màn cũ. Lệch mục thì ghi lại mục của màn ĐANG xem. */
+ function veMuc(st){ if(open){ if(!(st&&st.ovl)) history.pushState({ovl:1},""); return; }
+  var t=S.tab, n={tab:t}; if(t==="tuvan"&&(S.step||1)>1) n.step=S.step; if(t==="sanpham"&&S.openProd) n.prod=S.openProd;
+  if(((st&&st.tab)||"home")!==t||((st&&st.step)||1)!==(n.step||1)||!!(st&&st.prod)!==!!n.prod||(st&&st.ovl)) history.pushState(n,""); }
  new MutationObserver(function(){ var has=o.innerHTML.length>0;
   if(has&&!open){ open=true; try{ history.pushState({ovl:1},""); }catch(e){} }
-  else if(!has&&open){ open=false; var z=document.getElementById("presZoom"); if(z&&z.parentNode) z.parentNode.removeChild(z); try{ if(history.state&&history.state.ovl) history.back(); }catch(e){} } }).observe(o,{childList:true});
- window.addEventListener("popstate",function(ev){ if(window._ovl2Handled&&window._ovl2Handled(ev))return;
+  else if(!has&&open){ open=false; var z=document.getElementById("presZoom"); if(z&&z.parentNode) z.parentNode.removeChild(z); if(history.state&&history.state.ovl){ lui++; try{ history.back(); }catch(e){ lui--; } } } }).observe(o,{childList:true});
+ window.addEventListener("popstate",function(ev){ if(lui>0){ lui--; try{ veMuc(ev.state); }catch(e){} return; }
+  if(window._ovl2Handled&&window._ovl2Handled(ev))return;
   /* TỪNG SAI tới 06/12/2026: ảnh phóng to của Trình khách là lớp riêng ngoài #ovl -> Back đóng Trình khách mà ảnh vẫn phủ kín màn. */
   var z=document.getElementById("presZoom"); if(z&&open){ z.parentNode.removeChild(z); try{ history.pushState({ovl:1},""); }catch(e){} return; }
   if(open){ open=false; S.notiOpen=false; S.accOpen=false; o.innerHTML=""; return; }
   var st=ev.state, want=(st&&st.tab)?st.tab:"home";
+  if(st&&st.ovl){ try{ history.back(); }catch(e){} return; } /* mục của bảng đã đóng từ trước: bỏ qua, lùi tiếp (từng rơi về Trang chủ) */
   if(want!==S.tab){ _navPop=true; try{ setTab(want); }finally{ _navPop=false; } return; }
   if(navPopSame(st)===false){ try{ history.back(); }catch(e){} } });
 })();
