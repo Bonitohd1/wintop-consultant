@@ -1413,8 +1413,8 @@ function navPopSame(st){ var t=S.tab;
 /* tabTo: đổi tab + đẩy 1 mục lịch sử (để Back lùi đúng). TỪNG SAI: nút "+" (newConsult), Chi tiết SP, Đăng xuất gán S.tab thẳng -> Back THOÁT app. */
 function tabTo(t){ if(!_navPop&&t!==_lastTab){ try{ history.pushState({tab:t},""); }catch(e){} } _lastTab=t; S.tab=t; }
 function setTab(t){ tabTo(t); if(t==="quiz")S.quiz=null; window.scrollTo(0,0); try{ render(); }finally{ hideLoader(); } pageFade(); }
-function setConsent(v){ S.consent=v; if(v===false){ S.buyer={name:"",phone:"",addr:"",rel:""}; S.user.name=""; } render(); }
-function newConsult(){ S.step=1;S.buyer={name:"",phone:"",addr:"",rel:""};S.user={name:"",obj:"",gender:"",birth:"",deliv:"",hist:[],cur:""};S.m={};S.cls=null;S.needs=[];S.rec=null;S.consent=null;S.curSessionId=null;S._saved=false;tabTo("tuvan");window.scrollTo(0,0);render(); }
+function setConsent(v){ S.consent=v; if(v===false){ S.buyer={name:"",phone:"",addr:"",rel:""}; S.user.name=""; S.orderBuyer={name:"",phone:""}; S._obSrc=""; } render(); }
+function newConsult(){ S.step=1;S.buyer={name:"",phone:"",addr:"",rel:""};S.user={name:"",obj:"",gender:"",birth:"",deliv:"",hist:[],cur:""};S.m={};S.cls=null;S.needs=[];S.rec=null;S.consent=null;S.curSessionId=null;S._saved=false;donMoi();tabTo("tuvan");window.scrollTo(0,0);render(); }
 var NAV=[{k:"home",ic:"home",l:"Trang chủ"},{k:"tuvan",ic:"stetho",l:"Tư vấn"},{c:1},{k:"sanpham",ic:"cup",l:"Sản phẩm"},{k:"hoidap",ic:"search",l:"Hỏi-Đáp"}];
 function renderTabbar(){ el("tabbar").innerHTML=NAV.map(function(t){ if(t.c) return '<div class="navc"><button onclick="newConsult()">'+ic("plus",24)+'</button></div>'; return '<button class="'+(S.tab===t.k?"on":"")+'" onclick="setTab(\''+t.k+'\')">'+ic(t.ic,22)+'<span>'+t.l+'</span></button>'; }).join(""); }
 
@@ -2451,7 +2451,9 @@ function summaryCard(){ var o=S.user.obj; var objL=objLabel(o); var age=ageText(
 function warnBox(r){ var m=((r&&r.b)||"").match(/(?:⚠️|👶|📌)[^⚠👶📌]*/g); if(!m||!m.length) return ""; return '<div class="card" style="border:none;border-left:4px solid #E0533D;background:#FDECEA;padding:12px 14px;margin-top:10px"><div style="font-weight:700;color:#9B302A;margin-bottom:4px">Lưu ý quan trọng</div>'+m.map(function(x){return '<div style="line-height:1.65;font-size:13.5px;color:#7A2A24;margin-top:5px">'+esc(x.trim())+'</div>';}).join("")+'</div>'; }
 function adviceCard(r){ if(r.freeze) return sh("alert",r.title||"Cảnh báo an toàn","#E0533D","var(--warm-soft)")+'<div class="card" style="border:none;border-left:4px solid #E0533D;background:#FDECEA;padding:14px 16px"><div style="color:#9B302A;line-height:1.7;font-size:14px;font-weight:600;white-space:pre-line">'+esc(r.b)+'</div></div>'; return sh("flame","Tư vấn khoa học","#C2691A","var(--gold-soft)")+'<div class="card" style="background:#FFFAF2;border:none;border-left:4px solid #E68A2E;padding:14px 16px"><div style="line-height:1.7;font-size:14px;color:#5C4A2E;white-space:pre-line">'+esc(sciAdvice())+'</div>'+lactoBox()+'</div>'+warnBox(r); }
 /* F04 (góp ý nghiệm thu 12/2026): "Lên đơn ngay" ở kết quả và "Lên đơn" từng SP từng cho SỐ LƯỢNG khác nhau (1 hộp / số hộp 1 tháng) và chỉ một nút mang tên + SĐT khách sang đơn. Nay CHUNG một luật: SP chính = số dùng 1 tháng (EXTRA.pm), SP kèm = 1; giỏ đã có đủ thì KHÔNG cộng thêm (bấm lại không nhân đôi); luôn mang người mua sang đơn. */
-function buyerToOrder(){ if(!S.orderBuyer)S.orderBuyer={name:"",phone:""}; if(S.buyer){ if(!S.orderBuyer.name)S.orderBuyer.name=S.buyer.name||""; if(!S.orderBuyer.phone)S.orderBuyer.phone=S.buyer.phone||""; } }
+/* Khách mới = đơn mới. TỪNG SAI (27/12/2026): khách trước lên đơn rồi bỏ dở -> đơn khách sau mang tên + SĐT khách trước (kể cả khi khách sau không đồng ý lưu). */
+function donMoi(){ S.cart={}; S.orderBuyer={name:"",phone:""}; S._obSrc=""; }
+function buyerToOrder(){ if(!S.orderBuyer)S.orderBuyer={name:"",phone:""}; if(S.consent!==true||!S.buyer)return; var k=(S.buyer.name||"")+"|"+(S.buyer.phone||""); if(k==="|"||(k===S._obSrc&&(S.orderBuyer.name||S.orderBuyer.phone)))return; S.orderBuyer={name:S.buyer.name||"",phone:S.buyer.phone||""}; S._obSrc=k; }
 function recQty(id,main){ var ex=EXTRA[id]||{pm:1}; return main?(ex.pm||1):1; }
 function cartEnsure(id,want){ if(!S.cart)S.cart={}; var cur=S.cart[id]||0; if(cur<want)cartAdd(id,want-cur); }
 function orderFromRec(){ var r=S.rec; if(!r||r.freeze||!r.prods||!r.prods.length){ toast("Chưa có sản phẩm gợi ý để lên đơn."); return; } var n=0; r.prods.forEach(function(id,i){ if(P(id)){ cartEnsure(id,recQty(id,i===0)); n++; } }); buyerToOrder(); toast("Đã đưa "+n+" SP gợi ý vào đơn (SP chính theo số dùng 1 tháng) — kiểm số lượng rồi tạo đơn."); setTab("makeorder"); }
@@ -2545,7 +2547,7 @@ function step4(){ if(S.scanState==='scanning') return stepBar()+scanLoader(); va
  (r.freeze?"":(sh("star","Giải pháp dinh dưỡng cho bạn","var(--gold)","var(--gold-soft)")+((r.prods&&r.prods.length)?prodCards:'<div class="card" data-noprod="1" style="background:#F7FAFF;border:1px solid #DCE7FF;padding:13px 15px;line-height:1.65;font-size:13.5px;color:#334155"><b>'+esc(r.title||"")+'</b><br>'+esc(r.b||"")+'</div>')))+
  summaryCard()+
  actionCard(); }
-function resetTV(){ S.step=1;S.buyer={name:"",phone:"",addr:"",rel:""};S.user={name:"",obj:"",gender:"",birth:"",deliv:"",hist:[],cur:""};S.m={};S.cls=null;S.needs=[];S.rec=null;S.consent=null;S.curSessionId=null;S._saved=false;window.scrollTo(0,0);render(); }
+function resetTV(){ S.step=1;S.buyer={name:"",phone:"",addr:"",rel:""};S.user={name:"",obj:"",gender:"",birth:"",deliv:"",hist:[],cur:""};S.m={};S.cls=null;S.needs=[];S.rec=null;S.consent=null;S.curSessionId=null;S._saved=false;donMoi();window.scrollTo(0,0);render(); }
 function exportCSV(){ var r=S.rec||{},c=S.cls||{},prods=(r.prods||[]).map(function(id){return P(id).name;}).join(" + "); var pv=(S.consent===true); var rows=[["Thời gian",new Date().toLocaleString("vi-VN")],["Người mua",pv?S.buyer.name:""],["SĐT",pv?S.buyer.phone:""],["Địa chỉ",pv?S.buyer.addr:""],["Mua cho",pv?S.buyer.rel:""],["Người dùng",pv?S.user.name:""],["Đối tượng",(OBJS.filter(function(o){return o.v===S.user.obj;})[0]||{}).l||""],["Giới tính",S.user.gender],["Tiền sử",S.user.hist.join("; ")],["Chỉ số",c.metric||""],["Trạng thái",c.label||""],["Nhu cầu",S.needs.join("; ")],["Khuyến nghị",r.freeze?"ĐÓNG BĂNG - chuyển khám bác sĩ":prods]]; var csv="\uFEFF"+rows.map(function(x){return '"'+(""+x[0]).replace(/"/g,'""')+'","'+(""+(x[1]||"")).replace(/"/g,'""')+'"';}).join("\n"); var a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);a.download="tu_van_"+((pv&&S.buyer.phone)||"kh")+".csv";document.body.appendChild(a);a.click();a.remove(); }
 
 /* ===== TAB 2: SẢN PHẨM ===== */
@@ -4120,7 +4122,7 @@ function doSubmitOrder(){
  if(!queueOrders(rowsQ)){ S._submitting=false; closeOvl(); toast(LS_FAIL); return; }
  rowsQ.forEach(function(o){ if(stockLevel(o.sku)!=null)stockDec(o.sku,o.qty); bumpOrder(); });
  pushNotif("cart","Đã tạo đơn hàng",totQty+" "+aggUnit(items)+" · "+items.length+" SP"+(b.name?(" · "+b.name):"")+" · Chờ đẩy về NPP");
- S.cart={}; S.orderBuyer={name:"",phone:""}; S.moMore=false;
+ donMoi(); S.moMore=false;
  closeOvl();
  toast("✅ Đã tạo đơn: "+names.join(", ")+". Tổng "+totQty+" "+aggUnit(items)+" · "+orderSyncShort()+"."); celebrate('Chốt đơn thành công! 🎉'); setTimeout(function(){try{if(navigator.onLine)flushOrders(true);}catch(e){}},400);
  setTab("orders");
