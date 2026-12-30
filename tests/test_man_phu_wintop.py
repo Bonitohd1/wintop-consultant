@@ -118,10 +118,10 @@ with sync_playwright() as p:
         # ---- Mascot ở 320px
         pg.set_viewport_size({'width': 320, 'height': 640}); pg.wait_for_timeout(200)
         pg.evaluate("tabTo('home');render()")
-        pg.evaluate("""()=>{var q=document.getElementById('fabhi');fabHi();q.textContent='Chào bạn, em kiểm tồn kho giúp trước khi lên đơn nhé, cần gì cứ hỏi!'}""")
-        pg.wait_for_timeout(500)
-        L = pg.evaluate("(()=>{var r=document.getElementById('fabhi').getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),innerWidth]})()")
-        check(T('bóng thoại mascot (câu dài) nằm trọn trong màn 320px'), L[0] >= 4 and L[1] <= L[2], L)
+        pg.evaluate("fabHi()"); pg.wait_for_timeout(500)
+        # 30/12/2026: linh vật nổi + bóng thoại không còn ở Trang chủ (từng che ô "Ưu đãi") -> thay phép đo "bóng nằm trọn màn 320px"
+        L = pg.evaluate("[...document.querySelectorAll('#fab,#fabhi')].map(e=>e.getBoundingClientRect().width)")
+        check(T('Trang chủ 320px: không có linh vật / bóng thoại nổi đè nội dung'), L == [0, 0], L)
         errs[:] = [e for e in errs if 'Returned response is null' not in e and 'Response served by service worker is an error' not in e]   # catalog bị harness chặn -> SW trả lỗi mạng (đã bắt .catch); trước 13/10 SW trả index.html che lỗi
         check(T('không lỗi JS'), not errs, errs)
         pg.close(); b.close()

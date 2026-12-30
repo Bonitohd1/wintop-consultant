@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Phép thử Wintop — nhóm 1 việc nhỏ từ tệp góp ý nghiệm thu "gop-y-nang-cap-app-wintop-ban-tong-quan.docx" (12/2026).
 Đi qua GIAO DIỆN thật (bấm nút, gõ ô, mở tab), đọc kết quả trên màn / trong giỏ / trong chuông:
-  F01 linh vật nổi ẩn ở màn tư vấn + đơn hàng; linh vật trên thanh đầu là nút ≥ 44 px mở trợ lý; trang chủ vẫn có linh vật nổi
+  F01 linh vật nổi ẩn ở màn tư vấn + đơn hàng; linh vật trên thanh đầu là nút ≥ 44 px mở trợ lý; trang chủ (30/12/2026) linh vật ở khối đầu, không nổi
   F04 "Lên đơn ngay" (kết quả) và "Lên đơn" (thẻ SP) cùng số lượng; mang tên + SĐT khách sang đơn; bấm lại không nhân đôi
   F05 lời chào vào chuông tối đa 1 lần / ngày; bong bóng không hiện ở màn tư vấn / đơn; tối đa 1 lần / 5 phút
   F14 tiền sử lọc theo đối tượng; đổi đối tượng thì bỏ mục không hợp (không trôi "Tiền sản giật" sang hồ sơ bé)
@@ -124,7 +124,8 @@ with sync_playwright() as p:
 
         # ---------- F01 ----------
         pg.evaluate("setTab('home')"); pg.wait_for_timeout(200)
-        check(T("F01 trang chủ: vẫn có linh vật nổi"), shown(pg, "#fab"))
+        check(T("F01 trang chủ (từ 30/12/2026): linh vật nằm trong khối đầu, bản nổi ẩn để không che lối tắt"), shown(pg, ".home-av") and not shown(pg, "#fab"))
+        pg.evaluate("setTab('sanpham')"); pg.wait_for_timeout(200); check(T("F01 màn Sản phẩm: vẫn có linh vật nổi"), shown(pg, "#fab"))
         for tab in ("tuvan", "makeorder"):
             pg.evaluate(f"setTab('{tab}')"); pg.wait_for_timeout(200)
             check(T(f"F01 màn {tab}: linh vật nổi ẩn (không che nút / ô nhập)"), not shown(pg, "#fab"))
