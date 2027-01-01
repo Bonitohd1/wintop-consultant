@@ -20,6 +20,11 @@ def chan(r):
     if not u.startswith(GOC): r.abort()
     elif r.request.resource_type == 'document': r.fulfill(body=HTML, content_type='text/html; charset=utf-8')
     else: r.continue_()
+# moc cuon lay DUNG LUC cham (trinh duyet thu tu cuon cho the lot vao man roi moi bam); cho theo dieu kien toi 6 giay, khong cho co dinh (may GitHub cham)
+def MOC(g): g.evaluate("addEventListener('click',()=>{window.__y=scrollY},{capture:true,once:true})")
+def CHO(g, y):
+    try: g.wait_for_function("y=>!S.openProd&&Math.abs(scrollY-y)<3", arg=y, timeout=6000)
+    except Exception: pass
 def mo(p, B):
     kw = dict(p.devices['iPhone 14']); kw.pop('default_browser_type', None); kw['viewport'] = {'width': 390, 'height': 750}
     b = getattr(p, B).launch(); c = b.new_context(**kw, service_workers='block'); g = c.new_page(); g.set_default_timeout(8000); c.route('**/*', chan); return b, g
@@ -37,12 +42,12 @@ for B, MD in (('chromium', ''), ('webkit', '')):
         g.locator('#tabbar button',has_text='Sản phẩm').click(); g.wait_for_timeout(700)
         D('vet chon truot theo tab',g.evaluate("getComputedStyle(document.querySelector('#tabbar')).getPropertyValue('--tx')")!=x0)
         g.evaluate("window.scrollTo(0,560)"); g.wait_for_timeout(300); y=g.evaluate("scrollY")
-        g.locator('.pcard').nth(2).click(); g.wait_for_timeout(130); g.wait_for_timeout(900)
+        MOC(g); g.locator('.pcard').nth(2).click(); y=g.evaluate('__y'); g.wait_for_timeout(130); g.wait_for_timeout(900)
         D('o dau trang',g.evaluate("scrollY")==0); D('3 o so lieu',g.locator('.pd-ba>div').count()==3)
         D('thanh tren an, thanh nut hien',g.evaluate("getComputedStyle(document.querySelector('.top')).display=='none'&&!!document.querySelector('.pd-chinh')"))
         D('khong tran ngang',g.evaluate("document.documentElement.scrollWidth<=innerWidth"))
-        g.locator('.pd-ve').click(); g.wait_for_timeout(900); D('nut lui: dung cho cu',abs(g.evaluate("scrollY")-y)<3,[y,g.evaluate("scrollY")]); D('thanh duoi tro lai',g.locator('#tabbar button').count()==5)
-        g.locator('.pcard').nth(1).click(); g.wait_for_timeout(900); g.go_back(); g.wait_for_timeout(700); D('Back cua may: dung cho cu',abs(g.evaluate("scrollY")-y)<3 and not g.evaluate("S.openProd"),[y,g.evaluate("scrollY")])
+        g.locator('.pd-ve').click(); CHO(g,y); D('nut lui: dung cho cu',abs(g.evaluate("scrollY")-y)<3,[y,g.evaluate("scrollY")]); D('thanh duoi tro lai',g.locator('#tabbar button').count()==5)
+        MOC(g); g.locator('.pcard').nth(1).click(); y=g.evaluate('__y'); g.wait_for_timeout(900); g.go_back(); CHO(g,y); D('Back cua may: dung cho cu',abs(g.evaluate("scrollY")-y)<3 and not g.evaluate("S.openProd"),[y,g.evaluate("scrollY")])
         D('khong con ten hieu ung sot',g.evaluate("![...document.querySelectorAll('*')].some(e=>e.style.viewTransitionName)"))
         g.locator('.pcard').nth(1).click(); g.wait_for_timeout(700); g.evaluate("window.scrollTo(0,document.body.scrollHeight)"); g.wait_for_timeout(300); D('cuon het van con nut lui + ten',g.evaluate("(()=>{const d=document.querySelector('.pd-dau'),r=d.getBoundingClientRect();return r.top>=-1&&r.top<2&&d.classList.contains('cuon')})()")); g.locator('.pd-chinh').click(); g.wait_for_timeout(700); D('Tu van khach mo buoc 1',g.evaluate("S.tab")=='tuvan',g.evaluate("S.tab"))
         D('khong loi ma',not L,L)
