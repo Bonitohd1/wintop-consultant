@@ -81,7 +81,7 @@ with sync_playwright() as p:
         # PG (không guest): trang sản phẩm đầy đủ + cảnh báo
         pg.evaluate("S.guest=false;S.openProd='ba';tabTo('sanpham');render()"); pg.wait_for_timeout(300)
         v = pg.evaluate("document.getElementById('view').innerText")
-        check(T('PG xem trang BA: có "Lưu ý khi tư vấn" (cảnh báo hạt óc chó, dị ứng đạm bò…), hướng dẫn chốt sale, nút lên đơn, QR'), 'Lưu ý khi tư vấn' in v and 'hạt óc chó' in v and 'Hướng dẫn chốt sale' in v and 'Lên đơn sản phẩm này' in v and 'QR tại quầy' in v, v[:120])
+        check(T('PG xem trang BA: có "Lưu ý khi tư vấn" (cảnh báo hạt óc chó, dị ứng đạm bò…), hướng dẫn chốt sale, nút lên đơn, QR'), 'Lưu ý khi tư vấn' in v and 'hạt óc chó' in v and 'Hướng dẫn chốt sale' in v and 'Lên đơn' in pg.evaluate("document.getElementById('tabbar').innerText") and 'QR tại quầy' in v, v[:120])
         pg.evaluate("S.openProd='baby';render()"); pg.wait_for_timeout(300)
         ext = pg.evaluate("[...document.querySelectorAll('#view img')].map(i=>i.getAttribute('src')).filter(s=>/^https?:/.test(s))")
         check(T('trang Baby (PG): không còn ảnh phụ thuộc Google Drive (từng vỡ trên web thật)'), not ext, ext)
@@ -106,7 +106,7 @@ with sync_playwright() as p:
         lst = pg.evaluate("document.getElementById('view').innerText")
         check(T('KHÁCH: danh mục sản phẩm không có Baby và Kao IQ'), 'Wintop Baby' not in lst and 'Wintop KaoIQ' not in lst and 'KaoIQ' not in lst.split('Wintop BA')[0] if False else ('Wintop Baby' not in lst and 'KaoIQ' not in lst and 'Kao IQ' not in lst), lst[:200])
         pg.evaluate("S.guest=false;render()")
-        k = pg.evaluate("""(()=>{const t=document.getElementById('view').innerHTML,sme=t.indexOf('Sữa mẹ là thức ăn tốt nhất');return ['colostrum','baby','ba','kaoiq'].map(id=>{const i=t.indexOf("S.openProd='"+id+"'");return [id,i>sme&&sme>=0]})})()""")
+        k = pg.evaluate("""(()=>{const t=document.getElementById('view').innerHTML,sme=t.indexOf('Sữa mẹ là thức ăn tốt nhất');return ['colostrum','baby','ba','kaoiq'].map(id=>{const i=t.indexOf("pdOpen('"+id+"'");return [id,i>sme&&sme>=0]})})()""")
         n = pg.evaluate("document.querySelectorAll('#view .pgrid .pcard img').length")
         check(T('danh mục (anh Đức 10/12: app chỉ để tư vấn): 10 thẻ (thêm Canxi Gold 23/12) đều có ảnh lon; 4 SP trẻ em đứng SAU câu sữa mẹ'), n == 10 and all(b for _, b in k), (n, k))
         hl = pg.evaluate("[...document.querySelectorAll('#view .hl-s')].map(e=>e.dataset.pid)"); check(T('dải Nổi bật (10/12): có SP để lướt, KHÔNG SP trẻ em (NĐ 100)'), len(hl) >= 2 and not set(hl) & {'baby','ba','kaoiq','colostrum'}, hl)

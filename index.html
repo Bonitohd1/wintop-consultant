@@ -709,6 +709,42 @@
  .hm .hcard-t,.hm .imgc .cap .t{ font-size:14px; } .hm .imgc .cap .d{ font-size:12px; }
  #gamefab{display:none !important;}
 </style>
+<style id="tn0101">/* 01/01/2027 — chi tiết sản phẩm: ảnh tràn lề, tấm trắng gối lên ảnh, một thanh nút dưới; vệt chọn ở thanh dưới trượt theo tab */
+.pd{margin:-14px -14px 0;padding-bottom:8px}
+.pd-anh{position:relative}
+.pd .phero-w.photo{margin:0;border-radius:0;box-shadow:none;aspect-ratio:1/.94}
+.pd .phero-w .badge{top:auto;bottom:40px;left:16px}
+.pd-dau{position:sticky;top:0;z-index:5;height:calc(60px + env(safe-area-inset-top));margin-bottom:calc(-60px - env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;gap:12px;transition:background .2s,box-shadow .2s}
+.pd-dau b{font:800 16px/1.3 var(--fh);color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-dau.cuon{background:rgba(255,255,255,.96);box-shadow:0 1px 0 #E3EBF8}.pd-dau.cuon b{opacity:1;transform:none}.pd-dau.cuon .pd-ve{box-shadow:none;background:var(--pri-soft)}
+.pd-ve{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,40,80,.22);cursor:pointer;transition:transform .15s}
+.pd-ve:active{transform:scale(.92)}.pd-ve:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.pd-tam{position:relative;z-index:2;margin-top:-26px;padding:22px 16px 12px;border-radius:26px 26px 0 0;background:var(--pd-nen,#F4F8FF)}
+.pd-tam h2{margin:0;font-weight:900;font-size:25px;line-height:1.2;color:var(--ink);text-wrap:balance}
+.pd-the{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted,#566174)}
+.pd-ba{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+.pd-ba>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E3EBF8;text-align:center}
+.pd-ba b{font:800 19px/1.2 var(--fh);color:var(--pri)}.pd-ba span{font-size:12px;line-height:1.35;color:var(--muted,#566174)}
+body.pd-on .top{display:none!important}
+body.pd-on .tabbar{left:0;right:0;bottom:0;max-width:560px;height:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -8px 26px rgba(20,40,80,.12)}
+.pd-bar{display:flex;gap:10px;width:100%}
+.tabbar .pd-bar button{flex:1;flex-direction:row;justify-content:center;gap:8px;min-height:50px;border-radius:16px;font:700 15px/1.2 var(--fh);letter-spacing:0}
+.tabbar .pd-bar button svg{width:19px;height:19px}.tabbar .pd-bar button:active{transform:scale(.97)}
+.tabbar .pd-bar .pd-phu{flex:0 0 38%;background:#fff;color:var(--pri);box-shadow:inset 0 0 0 1.5px #C9D8F5}
+.tabbar .pd-bar .pd-chinh{background:var(--pri);color:#fff}
+.tabbar::before{content:"";position:absolute;left:0;top:7px;width:50px;height:30px;border-radius:15px;background:var(--pri-soft,#E8F0FE);transform:translateX(calc(var(--tx,0px) - 25px));transition:transform .36s cubic-bezier(.3,1.25,.5,1),opacity .2s;opacity:0}
+.tabbar.co-on::before{opacity:1}body.pd-on .tabbar::before{display:none}
+.tabbar>button{position:relative}
+html.sp-bay #view{animation:none!important}
+::view-transition-group(sp-anh){animation-duration:.4s;animation-timing-function:cubic-bezier(.22,.9,.3,1)}
+::view-transition-old(sp-anh),::view-transition-new(sp-anh){width:100%;height:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.26s}
+html.sp-bay .pd-tam{view-transition-name:sp-tam}
+::view-transition-new(sp-tam):only-child{animation:spLen .4s cubic-bezier(.22,.9,.3,1) both}
+::view-transition-old(sp-tam):only-child{animation:spXuong .24s ease-in both}
+@keyframes spLen{from{transform:translateY(70px);opacity:0}}@keyframes spXuong{to{transform:translateY(70px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tabbar::before,.pd-ve{transition:none}}
+</style>
 </head>
 <body>
  <div id="splash"><div class="sp-brand"><div class="sp-w">WINTOP</div><div class="sp-sub">TƯ VẤN DINH DƯỠNG</div><div class="sp-tag">Đồng hành cùng bé · Kiến tạo tương lai</div></div><div class="sp-stage"><div class="sp-ring"></div><img class="sp-mascot" id="spmascot" src="assets/mascot_pair.png" alt="" onerror="this.style.display='none';var f=document.getElementById('spfallback');if(f)f.style.display='flex'"><div id="spfallback" class="sp-logo" style="display:none"></div><div class="orb" style="left:-2%;top:28%"><img class="ob" src="assets/icons/nz_miendich.png" alt="Miễn dịch"></div><div class="orb" style="left:-4%;top:62%"><img class="ob" src="assets/icons/nz_naobo.png" alt="Não bộ"></div><div class="orb" style="right:-2%;top:24%"><img class="ob" src="assets/icons/nz_tieuhoa.png" alt="Tiêu hóa"></div><div class="orb" style="right:-5%;top:54%"><img class="ob" src="assets/icons/nz_chieucao.png" alt="Chiều cao"></div><div class="orb" style="left:50%;bottom:-12%;transform:translateX(-50%)"><img class="ob" src="assets/icons/nz_cannang.png" alt="Cân nặng"></div></div><div class="sp-clock" id="spclock"></div><div class="sp-date" id="spdate"></div></div>
@@ -1442,23 +1478,24 @@ var _navPop=false,_lastTab="home";
 /* Back trong CÙNG tab (06/12/2026, góp ý rà soát): mỗi bước tư vấn tiến lên / mỗi lần mở chi tiết SP = 1 mục lịch sử.
    TỪNG SAI: Back ở bước 4 thoát hẳn khỏi Tư vấn, Back ở chi tiết SP về Trang chủ. Lùi bằng nút trong app thì ĐỔI mục hiện tại
    (replaceState) — các mục cũ phía trên thành "cũ", popstate gặp mục cũ thì tự lùi tiếp (navPopSame trả false). */
-var _navSeen={tab:null,step:0,prod:null};
+var _navSeen={tab:null,step:0,prod:null}, _spNgoai=0;
 function navTrack(){ var t=S.tab, st=(t==="tuvan")?(S.step||1):0, pr=(t==="sanpham")?(S.openProd||null):null, L=_navSeen;
- _navSeen={tab:t,step:st,prod:pr}; if(_navPop||L.tab!==t) return;
+ _navSeen={tab:t,step:st,prod:pr}; if(pr!==L.prod||L.tab!==t) _spNgoai=(pr&&L.tab&&L.tab!==t&&!_navPop)?history.length:0;
+ if(_navPop||L.tab!==t) return;
  try{ if(t==="tuvan"&&st!==L.step){ if(st>L.step) history.pushState({tab:t,step:st},""); else history.replaceState({tab:t,step:st},""); }
   else if(t==="sanpham"&&pr!==L.prod){ if(pr&&!L.prod) history.pushState({tab:t,prod:pr},""); else history.replaceState(pr?{tab:t,prod:pr}:{tab:t},""); } }catch(e){} }
 function navPopSame(st){ var t=S.tab;
  if(t==="tuvan"){ var ws=(st&&st.step)||1; if(ws>=(S.step||1)) return false; S.step=ws; }
  else if(t==="sanpham"){ if(!S.openProd) return false; if(st&&st.prod) return true; S.openProd=null; }
  else return true;
- _navPop=true; try{ render(); window.scrollTo(0,0); }finally{ _navPop=false; } return true; }
+ _navPop=true; try{ render(); window.scrollTo(0,t==="sanpham"?_spY:0); }finally{ _navPop=false; } return true; }
 /* tabTo: đổi tab + đẩy 1 mục lịch sử (để Back lùi đúng). TỪNG SAI: nút "+" (newConsult), Chi tiết SP, Đăng xuất gán S.tab thẳng -> Back THOÁT app. */
 function tabTo(t){ if(!_navPop&&t!==_lastTab){ try{ history.pushState({tab:t},""); }catch(e){} } _lastTab=t; S.tab=t; if(t==="home") S.ngayXem=""; }
 function setTab(t){ tabTo(t); if(t==="quiz")S.quiz=null; window.scrollTo(0,0); try{ render(); }finally{ hideLoader(); } pageFade(); }
 function setConsent(v){ S.consent=v; if(v===false){ S.buyer={name:"",phone:"",addr:"",rel:""}; S.user.name=""; S.orderBuyer={name:"",phone:""}; S._obSrc=""; } render(); }
 function newConsult(){ S.step=1;S.buyer={name:"",phone:"",addr:"",rel:""};S.user={name:"",obj:"",gender:"",birth:"",deliv:"",hist:[],cur:""};S.m={};S.cls=null;S.needs=[];S.rec=null;S.consent=null;S.curSessionId=null;S._saved=false;donMoi();tabTo("tuvan");window.scrollTo(0,0);render(); }
 var NAV=[{k:"home",ic:"home",l:"Trang chủ"},{k:"tuvan",ic:"stetho",l:"Tư vấn"},{c:1},{k:"sanpham",ic:"cup",l:"Sản phẩm"},{k:"hoidap",ic:"search",l:"Hỏi-Đáp"}];
-function renderTabbar(){ el("tabbar").innerHTML=NAV.map(function(t){ if(t.c) return '<div class="navc"><button onclick="newConsult()">'+ic("plus",24)+'</button></div>'; return '<button class="'+(S.tab===t.k?"on":"")+'" onclick="setTab(\''+t.k+'\')">'+ic(t.ic,22)+'<span>'+t.l+'</span></button>'; }).join(""); }
+function renderTabbar(){ var tb=el("tabbar"),pd=pdMan(); document.body.classList.toggle("pd-on",pd); if(pd){ tb.innerHTML=pdThanh(); return; } tb.innerHTML=NAV.map(function(t){ if(t.c) return '<div class="navc"><button onclick="newConsult()">'+ic("plus",24)+'</button></div>'; return '<button class="'+(S.tab===t.k?"on":"")+'" onclick="setTab(\''+t.k+'\')">'+ic(t.ic,22)+'<span>'+t.l+'</span></button>'; }).join(""); var on=tb.querySelector("button.on"); tb.classList.toggle("co-on",!!on); if(on) tb.style.setProperty("--tx",(on.offsetLeft+on.offsetWidth/2)+"px"); }
 
 /* ===== BIEU DO TANG TRUONG (port tu Nutritie, WHO 0-60m) ===== */
 if(typeof S!=='undefined'){if(!S.growth)S.growth={baby:'',tab:'w',range:12,addingBaby:false,editBaby:null,edit:null,q:''};if(!S.bf)S.bf={};if(!S.gf)S.gf={};}
@@ -2072,7 +2109,7 @@ function growthOnEditBaby(id,oldKey){ var bs=babies(),ms=measures(),hit=false; b
   if(b.sv&&kidKey(b.ten)!==oldKey){ var t=lsGet(GR_TOMB_KEY,[]); if(t.indexOf(b.sv)<0) t.push(b.sv); lsSet(GR_TOMB_KEY,t); b.sv=""; b.del=[]; ms.forEach(function(m){ if(m.babyId===id) m.sv=0; }); } });
  if(hit){ saveBabies(bs); saveMeasures(ms); } }
 
-function render(){ navTrack(); try{ document.body.classList.toggle("on-hoidap",S.tab==="hoidap"); document.body.classList.toggle("fab-home",S.tab==="home"); document.body.classList.add("fab-nho")/* cả Trang chủ: bản to che mất ô "Cảm nhận" ở hàng phím tắt */; document.body.classList.toggle("fab-an",S.tab==="home"||S.tab==="tuvan"||S.tab==="makeorder");/* Trang chủ: linh vật ở khối đầu là nút mở trợ lý, không cần bản nổi đè lên lối tắt */ }catch(e){} el("topmascot").innerHTML=curMascot(); var tb=el("topbar"); if(tb) tb.style.display=(S.tab==="home"?"none":"flex"); var ta=el("topactions"); if(ta) ta.innerHTML=topActions(true); var hb=document.querySelector(".top .hbtn"); if(hb&&!hb.innerHTML) hb.innerHTML=ic("menu",20); renderTabbar(); var v=el("view");
+function render(){ navTrack(); try{ document.body.classList.toggle("on-hoidap",S.tab==="hoidap"); document.body.classList.toggle("fab-home",S.tab==="home"); document.body.classList.add("fab-nho")/* cả Trang chủ: bản to che mất ô "Cảm nhận" ở hàng phím tắt */; document.body.classList.toggle("fab-an",S.tab==="home"||S.tab==="tuvan"||S.tab==="makeorder"||pdMan()/* đè lên chữ ở chi tiết sản phẩm */);/* Trang chủ: linh vật ở khối đầu là nút mở trợ lý, không cần bản nổi đè lên lối tắt */ }catch(e){} el("topmascot").innerHTML=curMascot(); var tb=el("topbar"); if(tb) tb.style.display=(S.tab==="home"?"none":"flex"); var ta=el("topactions"); if(ta) ta.innerHTML=topActions(true); var hb=document.querySelector(".top .hbtn"); if(hb&&!hb.innerHTML) hb.innerHTML=ic("menu",20); renderTabbar(); var v=el("view");
  v.innerHTML = S.tab==="home"?renderHome(): S.tab==="profile"?renderProfile(): S.tab==="stats"?renderStats(): S.tab==="orders"?renderOrders(): S.tab==="makeorder"?renderMakeOrder(): S.tab==="rank"?renderRank(): S.tab==="tuvan"?renderTuVan(): S.tab==="sanpham"?renderProducts(): S.tab==="hoidap"?renderQA(): S.tab==="quiz"?renderQuiz(): S.tab==="km"?renderPromo(): S.tab==="feedback"?renderFeedback(): S.tab==="docs"?renderDocs(): S.tab==="growth"?renderGrowth():renderCSR(); v.style.animation='none';void v.offsetHeight;v.style.animation=''; if(S.tab==="tuvan"){try{saveDraft();}catch(e){}} }
 
 /* ===== TAB 1: WIZARD ===== */
@@ -2739,7 +2776,30 @@ var P_HD={suregold:1,canxinano:1,canxigold:1,gainpro:1,mama:1};
 var P_LOOK={suregold:["#FBE3A6","#F7EDD3","#FBF3DD","#7A5400","Người lớn tuổi"],canxinano:["#BFE9E1","#DFF2EE","#E2F4F1","#0B5F55","Bổ sung canxi"],canxigold:["#F6E3A3","#FBF3D9","#E6F3E9","#1D5A31","Bổ sung canxi"],gainpro:["#FFD9AE","#FCEBD6","#FDEEDC","#8A4400","Cần tăng cân"],mama:["#F9C9D8","#FBE3EA","#FCE6ED","#A3123F","Mẹ bầu, cho con bú"],diabet:["#C9EBD7","#E4F5EC","#E4F5EC","#17673F","Người tiểu đường"],baby:["#CFE8F7","#E7F3FB","#FFF4DC","#7A5200","Bé 0–12 tháng"],ba:["#D6E6FA","#EAF2FD","#FFF4DC","#7A5200","Bé 1–10 tuổi"],kaoiq:["#E3D9F5","#F0EBFA","#FFF4DC","#7A5200","Bé 1–10 tuổi"],colostrum:["#FDE7B8","#FEF3DC","#FFF4DC","#7A5200","Từ 1 tuổi"]};
 var P_CATS=[["all","Tất cả"],["adult","Người lớn"],["mama","Mẹ bầu"],["kids","Trẻ em"]];
 function pcutSrc(id){ return "assets/products/"+id+(P_HD[id]?"-hd.webp":".png"); }
-function pOpen(id){ return 'S.openProd=\''+id+'\';render();window.scrollTo(0,0)'; }
+/* Mở / đóng chi tiết sản phẩm (01/01/2027): ảnh ở thẻ bay vào màn chi tiết rồi bay về đúng thẻ, danh mục giữ chỗ đang xem.
+   Máy không có startViewTransition (iPhone trước iOS 18) hoặc bật giảm chuyển động: đổi màn thẳng như cũ. */
+var _spY=0;
+function spBay(lam,tu,den){ var re=false; try{ re=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+ if(!document.startViewTransition||re||document.hidden) return lam();
+ var H=document.documentElement; H.classList.add("sp-bay"); if(tu) tu.style.viewTransitionName="sp-anh";
+ var t=document.startViewTransition(function(){ if(tu) tu.style.viewTransitionName=""; lam(); var d=den&&den(); if(d) d.style.viewTransitionName="sp-anh"; });
+ t.updateCallbackDone.catch(function(e){ console.error("Đổi màn sản phẩm lỗi:",e); });
+ var xong=function(){ var d=den&&den(); if(d) d.style.viewTransitionName=""; H.classList.remove("sp-bay"); }; t.finished.then(xong,xong); }
+function spThe(id){ var a=document.querySelectorAll('#view [data-sp="'+id+'"]'); for(var i=0;i<a.length;i++){ var r=a[i].getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth) return a[i]; } return null; }
+function spHero(){ return document.querySelector("#view .phero-w"); }
+function pdOpen(id,nut,doiTab){ var anh=nut&&nut.querySelector&&nut.querySelector("[data-sp]"); if(!doiTab) _spY=window.scrollY;
+ spBay(function(){ S.openProd=id; if(doiTab) setTab("sanpham"); else{ render(); window.scrollTo(0,0); } },anh,spHero); }
+function pdBack(){ var id=S.openProd, st=null; try{ st=history.state; }catch(e){}
+ if(_spNgoai&&_spNgoai===history.length&&st&&st.tab==="sanpham"&&!st.prod){ S.openProd=null; history.back(); return; }   /* vào từ màn khác (Trang chủ, kết quả tư vấn): về đúng màn đó */
+ spBay(function(){ S.openProd=null; render(); window.scrollTo(0,_spY); },spHero(),function(){ return spThe(id); }); }
+function pOpen(id){ return 'pdOpen(\''+id+'\',this)'; }
+/* 3 ô đầu trang chi tiết: đọc từ "usage" + "kcalml" của hồ sơ, không gõ tay. Sữa pha sẵn không có cách pha -> không hiện. */
+function pdBa(p){ var u=p.usage||"", m=u.match(/(\d+)\s*muỗng gạt/), n=u.match(/với\s*(\d+)\s*ml nước/), k=p.kcalml; if(!m||!n) return "";
+ var o=[[m[1],"muỗng gạt"],[n[1]+" ml","nước ấm 50°C"]]; if(k) o.push([String(Math.round(k*100)/100).replace(".",","),"kcal / ml"]);
+ return '<div class="pd-ba">'+o.map(function(x){ return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join("")+'</div>'; }
+function pdThanh(){ return '<div class="pd-bar"><button class="pd-phu" onclick="cartAdd(\''+S.openProd+'\',1);setTab(\'makeorder\')">'+ic("cart",19)+'Lên đơn</button><button class="pd-chinh" onclick="newConsult()">'+ic("stetho",19)+'Tư vấn khách</button></div>'; }
+addEventListener("scroll",function(){ var d=document.querySelector(".pd-dau"); if(d){ var h=spHero(); d.classList.toggle("cuon",!!h&&h.getBoundingClientRect().bottom<100); } },{passive:true});
+function pdMan(){ return S.tab==="sanpham"&&!!S.openProd&&!S.guest&&!!P(S.openProd); }
 function pCat(id){ return P_KIDS.indexOf(id)>=0?"kids":(id==="mama"?"mama":"adult"); }
 function hlName(id){ var p=PRODUCTS.filter(function(x){return x.id===id;})[0]; return p?p.name:''; }
 /* Dải "Nổi bật" vuốt ngang — 10/12/2026 (anh Đức: "lướt sang thêm những sản phẩm khác, hiện cố định mỗi 1 SP").
@@ -2749,7 +2809,7 @@ var HL_SLIDES=[["suregold","Cho người từ 18 tuổi cần bồi bổ, phục
 function hlCarousel(){ var sl=HL_SLIDES.filter(function(x){return !!hlName(x[0]);}); if(!sl.length) return "";
  return '<div class="hl-wrap"><div class="hl-track" role="region" aria-roledescription="dải trượt" aria-label="Sản phẩm nổi bật — vuốt ngang để xem thêm" onscroll="hlSync(this)">'
   +sl.map(function(x,i){ var nm=hlName(x[0]);
-   return '<button class="hl-s" data-pid="'+x[0]+'" aria-label="Nổi bật '+(i+1)+'/'+sl.length+': '+esc(nm)+' — xem chi tiết" style="--g1:'+x[2]+';--g2:'+x[3]+';--g3:'+x[4]+';--sh:'+x[5]+';--tx:'+x[6]+'" onclick="'+pOpen(x[0])+'"><span class="hl-t"><span class="hl-k">Nổi bật</span><b>'+esc(nm)+'</b><span class="hl-sub">'+esc(x[1])+'</span><span class="hl-go">Xem chi tiết</span></span><img src="'+pimg(x[0])+'" alt="" loading="'+(i?'lazy':'eager')+'"></button>'; }).join("")
+   return '<button class="hl-s" data-pid="'+x[0]+'" aria-label="Nổi bật '+(i+1)+'/'+sl.length+': '+esc(nm)+' — xem chi tiết" style="--g1:'+x[2]+';--g2:'+x[3]+';--g3:'+x[4]+';--sh:'+x[5]+';--tx:'+x[6]+'" onclick="'+pOpen(x[0])+'"><span class="hl-t"><span class="hl-k">Nổi bật</span><b>'+esc(nm)+'</b><span class="hl-sub">'+esc(x[1])+'</span><span class="hl-go">Xem chi tiết</span></span><img data-sp="'+x[0]+'" src="'+pimg(x[0])+'" alt="" loading="'+(i?'lazy':'eager')+'"></button>'; }).join("")
   +'</div>'+(sl.length>1?'<div class="hl-dots">'+sl.map(function(x,i){ return '<button type="button" class="hl-dot'+(i?'':' on')+'" aria-label="Xem sản phẩm nổi bật '+(i+1)+'" onclick="hlGo(this,'+i+')"></button>'; }).join("")+'</div>':'')+'</div>'; }
 function hlSync(tr){ var n=tr.children.length; if(!n) return; var w=tr.children[0].offsetWidth+10, i=Math.max(0,Math.min(n-1,Math.round(tr.scrollLeft/w)));
  var d=tr.parentNode.querySelectorAll(".hl-dot"); for(var k=0;k<d.length;k++) d[k].classList.toggle("on",k===i); }
@@ -2771,7 +2831,7 @@ function renderProdList(list,t){
   var svg=function(d){ return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'; };
   var top=!t&&cat==="all";
   var card=function(p){ var L=P_LOOK[p.id]||["#E9F0FE","#F6F8FC","#E8F0FE","#10357A",""];
-    return '<div class="pcard" role="button" tabindex="0" onclick="'+pOpen(p.id)+'"><div class="pcard-img photo"><img src="'+pimg(p.id)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.onerror=null;this.className=\'pcut\';this.src=\''+pcutSrc(p.id)+'\'"></div><div class="pcard-b"><div class="pcard-t">'+esc(p.name)+'</div>'+(L[4]?'<span class="pchip" style="background:'+L[2]+';color:'+L[3]+'">'+esc(L[4])+'</span>':'<div class="faint" style="line-height:1.35">'+esc(p.tag)+'</div>')+(stockLine(p.id)?'<div>'+stockLine(p.id)+'</div>':"")+'</div></div>'; };
+    return '<div class="pcard" role="button" tabindex="0" onclick="'+pOpen(p.id)+'"><div class="pcard-img photo"><img data-sp="'+p.id+'" src="'+pimg(p.id)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.onerror=null;this.className=\'pcut\';this.src=\''+pcutSrc(p.id)+'\'"></div><div class="pcard-b"><div class="pcard-t">'+esc(p.name)+'</div>'+(L[4]?'<span class="pchip" style="background:'+L[2]+';color:'+L[3]+'">'+esc(L[4])+'</span>':'<div class="faint" style="line-height:1.35">'+esc(p.tag)+'</div>')+(stockLine(p.id)?'<div>'+stockLine(p.id)+'</div>':"")+'</div></div>'; };
   return '<div style="display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px"><div><div style="font:800 12px/1 var(--fh);letter-spacing:.16em;color:var(--pri)">WINTOP</div><h2 style="margin:6px 0 0;font-weight:900;font-size:28px;line-height:1.05;color:var(--ink)">Sản phẩm</h2></div><span style="padding:7px 12px;border-radius:999px;background:#fff;font:700 13px/1 var(--fh);color:var(--muted);box-shadow:0 3px 0 #E2E8F0">'+list.length+' sản phẩm</span></div>'
    +'<div class="searchbox" style="background:#fff;border-radius:16px;box-shadow:0 4px 0 #E2E8F0,0 16px 24px -20px rgba(20,40,80,.4);margin-bottom:12px">'+ic("search",18)+'<input id="prodsearch" aria-label="Tìm sản phẩm" value="'+esc(S.prodTerm||"")+'" oninput="S.prodTerm=this.value;prodOnly()" placeholder="Tìm: tăng cân, tiểu đường, canxi..."/></div>'
    +'<div class="pcats" role="tablist">'+P_CATS.map(function(c){ return '<button class="pcat'+(cat===c[0]?' on':'')+'" role="tab" aria-selected="'+(cat===c[0])+'" onclick="S.prodCat=\''+c[0]+'\';prodOnly()">'+c[1]+'</button>'; }).join("")+'</div>'
@@ -2790,9 +2850,9 @@ function renderProducts(){
   var p=PRODUCTS.filter(function(x){return x.id===S.openProd;})[0]; if(!p){ S.openProd=null; return renderProducts(); }
   if(S.guest&&GUEST_QR_HIDE.indexOf(p.id)>=0) return guestRestricted(p);
   var hasLf=(p.id==="ba"||p.id==="baby"||p.id==="diabet");
-  return '<button class="backbtn" onclick="S.openProd=null;render();window.scrollTo(0,0)">'+ic("back",18)+'Quay lại danh mục</button>'+
-   '<div class="phero-w photo"><span class="badge">'+ic("shield",13)+'Chính hãng</span><img class="hero" src="'+pimg(p.id)+'" alt="'+esc(p.name)+'" loading="eager" onerror="this.onerror=null;this.parentNode.classList.remove(\'photo\');this.src=\''+pcutSrc(p.id)+'\'"></div>'+
-   '<h2 style="margin:8px 2px 2px">'+esc(p.name)+'</h2><div class="muted" style="margin:0 2px 6px">'+esc(p.tag)+'</div>'+(stockBadge(p.id,true)?'<div style="margin:2px 2px 8px">'+stockBadge(p.id,true)+'</div>':"")+
+  return '<div class="pd"><div class="pd-dau"><button class="pd-ve" onclick="pdBack()" aria-label="Quay lại danh mục">'+ic("back",21)+'</button><b aria-hidden="true">'+esc(p.name)+'</b></div><div class="pd-anh">'+
+   '<div class="phero-w photo"><span class="badge">'+ic("shield",13)+'Chính hãng</span><img class="hero" src="'+pimg(p.id)+'" alt="'+esc(p.name)+'" loading="eager" onerror="this.onerror=null;this.parentNode.classList.remove(\'photo\');this.src=\''+pcutSrc(p.id)+'\'"></div></div><div class="pd-tam">'+
+   '<h2>'+esc(p.name)+'</h2><p class="pd-the">'+esc(p.tag)+'</p>'+pdBa(p)+(stockBadge(p.id,true)?'<div style="margin:2px 2px 8px">'+stockBadge(p.id,true)+'</div>':"")+
    secT("info","var(--pri-soft)","var(--pri)","Đối tượng sử dụng")+'<div class="facts" style="white-space:pre-line">'+esc(p.audience)+'</div>'+(S.guest?"":prodWarnBox(p.id))+
    pInfoSec(p.id)+secT("calc","var(--pri-soft)","var(--pri)","Bảng thành phần dinh dưỡng")+(p.tpImgs?p.tpImgs.map(function(im){return '<div style="border:2px solid #DCEBFB;border-radius:16px;padding:9px;background:linear-gradient(160deg,#F3F8FF,#ffffff);box-shadow:0 6px 18px rgba(29,78,216,.10);margin-bottom:9px"><img loading="lazy" src="assets/products/'+p.id+'/'+im+'" alt="Bảng thành phần '+esc(p.name)+'" style="width:100%;display:block;border-radius:11px"></div>';}).join(""):'<div style="border:2px solid #DCEBFB;border-radius:16px;padding:9px;background:linear-gradient(160deg,#F3F8FF,#ffffff);box-shadow:0 6px 18px rgba(29,78,216,.10);margin-bottom:9px"><img loading="lazy" src="assets/products/'+p.id+'/tpdd.jpg" alt="Bảng thành phần '+esc(p.name)+'" style="width:100%;display:block;border-radius:11px" onerror="this.parentNode.style.display=\'none\';var t=document.getElementById(\'tt-'+p.id+'\');if(t)t.style.display=\'\'"></div>')+'<table class="ntable" id="tt-'+p.id+'" style="display:none">'+factRows(p.facts)+(hasLf?'<tr class="lf"><td>⭐ Lactoferrin</td><td class="v">Có</td></tr>':"")+'</table>'+
    secT("leaf","var(--health-soft)","var(--health)","Thành phần nguyên liệu")+'<div class="facts">'+esc(p.ingr)+'</div>'+
@@ -2808,9 +2868,7 @@ function renderProducts(){
      : "")+   /* 13/10/2026: gỡ chứng nhận nhà máy Aiwado — ISO hết hiệu lực 14/08/2025 và HSCB ghi cơ sở sản xuất là Nutriking */
    secT("trophy","var(--gold-soft)","var(--gold)","Giải thưởng & chứng nhận Wintop")+pdoc("assets/products/_cert/award.jpg","")+
    (S.guest?"":(secT("scan","var(--pri-soft)","var(--pri)","QR tại quầy")+'<div class="docwrap" style="text-align:center"><img src="assets/qr/'+p.id+'.png" alt="QR '+esc(p.name)+'" style="width:188px;height:188px;margin:6px auto;display:block;border-radius:12px" onerror="this.parentNode.style.display=\'none\'"><div class="faint">Khách quét QR để xem chi tiết sản phẩm trên điện thoại.</div></div>'))+
-   (S.guest?"":('<div class="btnrow" style="margin-top:8px"><button class="btn sec" style="flex:1" onclick="pickCompare(\''+p.id+'\')">'+ic("calc",16)+'So sánh SP</button><button class="btn sec" style="flex:1" onclick="newConsult()">'+ic("stetho",16)+'Tư vấn nhanh</button></div>'))+
-   (S.guest?"":'<button class="btn ok" style="width:auto;padding:10px 24px;margin:6px auto 10px;display:block" onclick="cartAdd(\''+p.id+'\',1);setTab(\'makeorder\')">'+ic("cart",16)+'Lên đơn sản phẩm này</button>')+'<div class="foot-note">Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ. Thông tin mang tính tham khảo khoa học về vi chất bổ sung; vui lòng hỏi ý kiến chuyên gia y tế khi cần.</div>'+
-   '<button class="backbtn" style="margin-top:12px" onclick="S.openProd=null;render();window.scrollTo(0,0)">'+ic("back",18)+'Quay lại danh mục</button>';
+   (S.guest?"":'<button class="btn sec" style="margin:10px 0 0" onclick="pickCompare(\''+p.id+'\')">'+ic("calc",16)+'So sánh với sản phẩm khác</button>')+'<div class="foot-note">Sữa mẹ là thức ăn tốt nhất cho sức khỏe và sự phát triển toàn diện của trẻ nhỏ. Thông tin mang tính tham khảo khoa học về vi chất bổ sung; vui lòng hỏi ý kiến chuyên gia y tế khi cần.</div>'+'</div></div>';
 }
 
 /* ===== TAB 3: HỎI-ĐÁP ===== */
@@ -3247,7 +3305,7 @@ function renderAsst(){ if(!asstOpen) return; var sugg=[{t:'💡 Mẹo',c:'tip'},
 /* Trang chủ "Sản phẩm nổi bật": CHỈ SP người lớn / mẹ bầu, cùng luật với dải Nổi bật màn Sản phẩm và lưới trên web (NĐ 100). TỪNG SAI tới 23/12/2026: lấy 6 SP đầu danh mục
    nên Colostrum, Baby, BA đứng đầu kèm nhãn "HOT". Bỏ luôn nhãn HOT: không có số bán nào đứng sau. */
 var H_NOIBAT=["suregold","canxigold","gainpro","mama","canxinano"];
-function hProducts(){ return '<div class="hscroll">'+H_NOIBAT.map(P).filter(Boolean).map(function(p,i){return '<div class="hcard pop" style="animation-delay:'+(i*0.06).toFixed(2)+'s" onclick="S.openProd=\''+p.id+'\';setTab(\'sanpham\')"><div class="himg"><div class="ph" style="background-image:url('+pimg(p.id)+')"></div><div class="vg"></div><span class="shine"></span></div><div class="hcard-t">'+esc(p.name)+'</div><div class="faint" style="padding:0 12px 12px;line-height:1.35">'+esc(p.tag.length>32?p.tag.slice(0,32)+"…":p.tag)+'</div></div>';}).join("")+'</div>'; }
+function hProducts(){ return '<div class="hscroll">'+H_NOIBAT.map(P).filter(Boolean).map(function(p,i){return '<div class="hcard pop" style="animation-delay:'+(i*0.06).toFixed(2)+'s" onclick="pdOpen(\''+p.id+'\',this,1)"><div class="himg"><div class="ph" data-sp="'+p.id+'" style="background-image:url('+pimg(p.id)+')"></div><div class="vg"></div><span class="shine"></span></div><div class="hcard-t">'+esc(p.name)+'</div><div class="faint" style="padding:0 12px 12px;line-height:1.35">'+esc(p.tag.length>32?p.tag.slice(0,32)+"…":p.tag)+'</div></div>';}).join("")+'</div>'; }
 /* ===== SỐNG ĐỘNG: nhiệm vụ hằng ngày + chuỗi ngày + ăn mừng chốt đơn ===== */
 /* lsGet/lsSet cũng có ở khối script sau; khai báo tại đây (khối này chạy TRƯỚC khi khởi động) để daily() dùng được ngay */
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); if(v==null) return d; var o=JSON.parse(v); if(d!==null&&d!==undefined){ if(typeof o!==typeof d) return d; if(typeof d==="object"&&(o===null||Array.isArray(o)!==Array.isArray(d))) return d; } return o; }catch(e){ return d; } }
